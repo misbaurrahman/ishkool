@@ -4927,15 +4927,50 @@ body {
 .site-header .user-account-pill {
   height: 40px;
   min-height: 0;
+  padding: 4px 13px 4px 5px;
+  gap: 8px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.88);
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.46));
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.84), rgba(255, 255, 255, 0.54));
+  color: var(--ink-main);
   backdrop-filter: blur(14px) saturate(160%);
   -webkit-backdrop-filter: blur(14px) saturate(160%);
   box-shadow:
-    0 4px 14px rgba(32, 32, 32, 0.06),
+    0 4px 14px rgba(32, 32, 32, 0.07),
     inset 0 1px 0 rgba(255, 255, 255, 0.95),
     0 0 0 1px rgba(32, 32, 32, 0.09);
+}
+.site-header .user-account-pill:hover {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(255, 238, 50, 0.24));
+  color: var(--ink-main);
+  box-shadow:
+    0 6px 18px rgba(32, 32, 32, 0.11),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 0 0 1px rgba(255, 209, 0, 0.55);
+}
+.site-header .user-account-pill .user-pill-avatar {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 209, 0, 0.7);
+}
+.site-header .user-account-pill .user-pill-meta {
+  min-width: 0;
+  gap: 1px;
+}
+.site-header .user-account-pill .user-pill-meta strong {
+  color: var(--ink-main);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.15;
+  max-width: 118px;
+}
+.site-header .user-account-pill .user-pill-meta span {
+  color: var(--ink-muted);
+  font-size: 0.68rem;
+  font-weight: 500;
+  line-height: 1.1;
 }
 
 @media (max-width: 860px) {
@@ -4987,6 +5022,18 @@ body {
   }
   .site-header .user-account-pill {
     padding: 3px 10px 3px 4px;
+    gap: 6px;
+  }
+  .site-header .user-account-pill .user-pill-avatar {
+    width: 26px;
+    height: 26px;
+  }
+  .site-header .user-account-pill .user-pill-meta strong {
+    max-width: 88px;
+    font-size: 0.76rem;
+  }
+  .site-header .user-account-pill .user-pill-meta span {
+    font-size: 0.65rem;
   }
 }
 
@@ -6106,21 +6153,31 @@ body {
       const res = await fetch(`${url}${sep}action=sync${tok}`);
       const d = await res.json();
       if (!d || !d.ok) return;
-      let changed = false;
+      let dataChanged = false;
+      let commsChanged = false;
       if (Array.isArray(d.tuitions) && d.tuitions.length) {
-        tuitions = normList(sanitizeDeep(d.tuitions), normTuition);
-        saveJSON(K_TUITIONS, tuitions);
-        changed = true;
+        const nextTuitions = normList(sanitizeDeep(d.tuitions), normTuition);
+        if (JSON.stringify(nextTuitions) !== JSON.stringify(tuitions)) {
+          tuitions = nextTuitions;
+          saveJSON(K_TUITIONS, tuitions);
+          dataChanged = true;
+        }
       }
       if (Array.isArray(d.tutors) && d.tutors.length) {
-        tutors = normList(sanitizeDeep(d.tutors), normTutor);
-        saveJSON(K_TUTORS, tutors);
-        changed = true;
+        const nextTutors = normList(sanitizeDeep(d.tutors), normTutor);
+        if (JSON.stringify(nextTutors) !== JSON.stringify(tutors)) {
+          tutors = nextTutors;
+          saveJSON(K_TUTORS, tutors);
+          dataChanged = true;
+        }
       }
       if (Array.isArray(d.users) && d.users.length) {
-        users = sanitizeDeep(d.users);
-        saveJSON(K_USERS, users);
-        changed = true;
+        const nextUsers = sanitizeDeep(d.users);
+        if (JSON.stringify(nextUsers) !== JSON.stringify(users)) {
+          users = nextUsers;
+          saveJSON(K_USERS, users);
+          dataChanged = true;
+        }
       }
       if (Array.isArray(d.chats)) {
         const incoming = sanitizeDeep(d.chats).filter((c) => c && c.id);
@@ -6133,9 +6190,12 @@ body {
             map.set(c.id, { ...c, lastReadBy: { ...(c.lastReadBy || {}), ...(prev?.lastReadBy || {}) } });
           }
         });
-        chatThreads = [...map.values()].sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
-        saveJSON(K_CHAT_THREADS, chatThreads);
-        changed = true;
+        const nextChats = [...map.values()].sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
+        if (JSON.stringify(nextChats) !== JSON.stringify(chatThreads)) {
+          chatThreads = nextChats;
+          saveJSON(K_CHAT_THREADS, chatThreads);
+          commsChanged = true;
+        }
       }
       if (Array.isArray(d.notifications)) {
         const incoming = sanitizeDeep(d.notifications).filter((n) => n && n.id);
@@ -6144,17 +6204,24 @@ body {
           const prev = map.get(n.id);
           map.set(n.id, prev ? { ...n, read: Boolean(prev.read || n.read) } : n);
         });
-        notifications = [...map.values()].sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
-        saveJSON(K_NOTIFS, notifications);
-        changed = true;
+        const nextNotifs = [...map.values()].sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+        if (JSON.stringify(nextNotifs) !== JSON.stringify(notifications)) {
+          notifications = nextNotifs;
+          saveJSON(K_NOTIFS, notifications);
+          commsChanged = true;
+        }
       }
-      if (changed) {
+      if (dataChanged || commsChanged) {
         const activeTag = document.activeElement?.tagName;
-        if (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT') {
+        const isTyping = activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT';
+        if (isTyping || (!dataChanged && state.view !== 'chat')) {
           syncHeader();
           if (state.view === 'chat' && typeof refreshChatMessagesOnly === 'function') refreshChatMessagesOnly();
+        } else if (!dataChanged && state.view === 'chat') {
+          syncHeader();
+          if (typeof refreshChatMessagesOnly === 'function') refreshChatMessagesOnly();
         } else {
-          render();
+          render({ silent: true });
         }
       }
     } catch {
@@ -9465,14 +9532,15 @@ body {
   };
 
   /* ---------- Master Render ---------- */
-  const render = () => {
+  const render = (opts = {}) => {
     try {
-      renderInner();
+      renderInner(opts);
     } catch (err) {
       appMain.innerHTML = '<section class="wrap" style="padding:64px 0;text-align:center"><h2>পেজটি লোড করা যায়নি</h2><p>অনুগ্রহ করে পেজ রিফ্রেশ করুন অথবা হোমে ফিরে যান।</p><a class="btn btn-dark" href="#home" data-nav="home">হোমে ফিরুন</a></section>';
     }
   };
-  const renderInner = () => {
+  const renderInner = (opts = {}) => {
+    const silent = Boolean(opts && opts.silent);
     syncHeader();
     switch (state.view) {
       case 'auth':
@@ -9502,10 +9570,15 @@ body {
       default:
         renderHomeView();
     }
-    appMain.classList.remove('view-enter');
-    void appMain.offsetWidth;
-    appMain.classList.add('view-enter');
+    if (!silent) {
+      appMain.classList.remove('view-enter');
+      void appMain.offsetWidth;
+      appMain.classList.add('view-enter');
+    }
     initScrollReveal();
+    if (silent) {
+      appMain.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
+    }
     initTypewriter();
     initRoleRotator();
     initAyatQuote();
