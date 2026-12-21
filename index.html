@@ -4393,6 +4393,225 @@ button, a, .subject-card, .tutor-mini-card, .tuition-strip-card, .role-radio-car
   font-weight: 600;
   color: var(--ink-muted, #444);
 }
+
+/* ==========================================================================
+   Comprehensive Mobile View Polish (360px - 959px)
+   ========================================================================== */
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+@media (max-width: 959px) {
+  /* Put Registration/Login card immediately visible first on mobile */
+  .auth-hero-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .auth-card--hero {
+    order: -1;
+    width: 100%;
+  }
+  .auth-copy-editorial {
+    order: 1;
+  }
+  .auth-hero {
+    padding-top: 18px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .header-inner {
+    gap: 8px;
+  }
+
+  .header-actions {
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .user-account-pill {
+    max-width: 172px;
+    padding: 4px 10px 4px 4px;
+    gap: 7px;
+  }
+
+  .user-pill-meta {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .user-pill-meta strong,
+  .user-pill-meta span {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Prevent iOS Safari zoom on all inputs including Profile Update form */
+  .profile-field input[type='text'],
+  .profile-field input[type='tel'],
+  .profile-field input[type='email'],
+  .profile-field input[type='number'],
+  .profile-field select,
+  .profile-field textarea {
+    font-size: 16px;
+    min-height: 44px;
+  }
+
+  /* Keep toast cleanly above mobile bottom navigation */
+  .toast {
+    bottom: calc(80px + env(safe-area-inset-bottom, 0px)) !important;
+    max-width: calc(100vw - 24px);
+    width: max-content;
+    text-align: center;
+    line-height: 1.4;
+    padding: 10px 16px;
+  }
+
+  /* Clean Directory Card stacking on mobile */
+  .dir-card {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+    padding: 15px !important;
+  }
+
+  .dir-card-main {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .dir-card-info {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .dir-title-row {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .dir-card-aside {
+    width: 100% !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    text-align: left !important;
+    padding-top: 10px;
+    border-top: 1px solid rgba(32, 32, 32, 0.08);
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* Tutor / Tuition Profile Hero on mobile */
+  .profile-hero-card {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 14px !important;
+    padding: 16px !important;
+  }
+
+  .profile-hero-left {
+    width: 100%;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .profile-hero-left > div {
+    min-width: 0;
+    flex: 1;
+    word-break: break-word;
+  }
+
+  /* Dashboard KPI orphan-cell prevention */
+  .dash-kpi-grid > .dash-kpi:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .dash-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .profile-chip {
+    min-height: 36px;
+    padding: 7px 12px;
+    font-size: 0.84rem;
+  }
+
+  .profile-summary-meta {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .profile-summary-meta h2,
+  .profile-summary-meta p {
+    word-break: break-word;
+  }
+
+  .profile-save-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .profile-save-bar > div {
+    width: 100%;
+  }
+
+  .profile-save-bar .btn {
+    width: 100%;
+  }
+
+  .site-footer {
+    padding-bottom: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .wrap {
+    padding-inline: 12px;
+  }
+
+  .user-account-pill {
+    max-width: 138px;
+  }
+
+  .profile-avatar-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .profile-avatar-btns {
+    width: 100%;
+  }
+
+  .profile-avatar-btns .btn,
+  .profile-avatar-btns label.btn {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+
+  .auth-bottom-links {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .section-bar h1 {
+    font-size: 1.45rem !important;
+  }
+}
   </style>
 </head>
 <body>
