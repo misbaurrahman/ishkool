@@ -5586,6 +5586,263 @@ body {
     height: 15px;
   }
 }
+
+/* Full-Width Auto-Sliding Hero Web Banner */
+.hero-banner--fullslider {
+  padding: clamp(18px, 2.6vh, 28px) 0 clamp(24px, 3.2vh, 36px);
+}
+.hero-banner-stage {
+  position: relative;
+  width: 100%;
+  min-height: clamp(380px, 36vw, 460px);
+  border-radius: 28px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid rgba(32, 32, 32, 0.09);
+  box-shadow: 0 24px 56px -24px rgba(32, 32, 32, 0.18), 0 4px 14px rgba(32, 32, 32, 0.04);
+}
+.hero-banner-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.hero-banner-slide {
+  position: relative;
+  flex: 0 0 100%;
+  width: 100%;
+  min-height: clamp(380px, 36vw, 460px);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: clamp(28px, 4.4vw, 56px) clamp(24px, 4.6vw, 60px) clamp(64px, 6vw, 76px);
+}
+.hero-banner-slide > img.hero-banner-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.hero-banner-slide--glass {
+  background:
+    radial-gradient(520px 340px at 88% 18%, rgba(255, 238, 50, 0.36), transparent 68%),
+    radial-gradient(420px 300px at 10% 88%, rgba(255, 209, 0, 0.18), transparent 66%),
+    linear-gradient(135deg, #ffffff 0%, #f6f6f2 100%);
+  color: #202020;
+}
+.hero-banner-slide--dark {
+  background:
+    radial-gradient(520px 340px at 86% 20%, rgba(255, 238, 50, 0.24), transparent 66%),
+    linear-gradient(135deg, #1d1e1d 0%, #2e302e 100%);
+  color: #ffffff;
+}
+.hero-banner-slide--sun {
+  background:
+    radial-gradient(520px 340px at 86% 16%, rgba(255, 255, 255, 0.56), transparent 68%),
+    linear-gradient(135deg, #ffee32 0%, #ffd100 100%);
+  color: #202020;
+}
+.hero-banner-slide::after {
+  content: '';
+  position: absolute;
+  right: -20px;
+  bottom: -20px;
+  width: 280px;
+  height: 280px;
+  background-image: radial-gradient(currentColor 1.4px, transparent 1.4px);
+  background-size: 13px 13px;
+  opacity: 0.08;
+  pointer-events: none;
+}
+.hbs-wide-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+.hbs-wide-copy {
+  max-width: 620px;
+}
+.hbs-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: rgba(32, 32, 32, 0.08);
+  color: inherit;
+  margin-bottom: 14px;
+}
+.hero-banner-slide--dark .hbs-kicker {
+  background: rgba(255, 238, 50, 0.16);
+  color: #ffee32;
+}
+.hbs-wide-copy h1,
+.hbs-wide-copy h2 {
+  margin: 0 0 12px;
+  font-size: clamp(1.9rem, 3.8vw, 3.15rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: inherit;
+}
+.hbs-wide-copy p {
+  margin: 0 0 22px;
+  font-size: clamp(0.94rem, 1.25vw, 1.06rem);
+  line-height: 1.55;
+  opacity: 0.84;
+  max-width: 52ch;
+}
+.hbs-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.hbs-metrics {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 16px 22px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(32, 32, 32, 0.08);
+}
+.hero-banner-slide--dark .hbs-metrics {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+.hbs-metric-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: 16px;
+  border-left: 1.5px solid rgba(32, 32, 32, 0.14);
+}
+.hero-banner-slide--dark .hbs-metric-item {
+  border-left-color: rgba(255, 255, 255, 0.2);
+}
+.hbs-metric-item:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.hbs-metric-item strong {
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.hbs-metric-item span {
+  font-size: 0.78rem;
+  opacity: 0.76;
+}
+.hero-banner-controls {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 18px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+}
+.hbs-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: rgba(32, 32, 32, 0.56);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  pointer-events: auto;
+}
+.hbs-dot {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  transition: width 0.25s ease, background 0.2s ease;
+}
+.hbs-dot.is-active {
+  width: 24px;
+  background: #ffee32;
+}
+.hbs-nav-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: auto;
+}
+.hbs-ctrl-btn {
+  appearance: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(32, 32, 32, 0.56);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #ffffff;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.16s ease, transform 0.14s ease;
+}
+.hbs-ctrl-btn:hover {
+  background: rgba(32, 32, 32, 0.84);
+}
+.hbs-ctrl-btn:active {
+  transform: scale(0.94);
+}
+@media (max-width: 768px) {
+  .hero-banner--fullslider {
+    padding: 12px 0 20px;
+  }
+  .hero-banner-stage,
+  .hero-banner-slide {
+    min-height: 310px;
+    border-radius: 22px;
+  }
+  .hero-banner-slide {
+    padding: 24px 20px 66px;
+  }
+  .hbs-metrics {
+    width: 100%;
+    justify-content: space-between;
+    padding: 12px 14px;
+    gap: 10px;
+  }
+  .hbs-metric-item {
+    padding-left: 10px;
+  }
+  .hbs-metric-item strong {
+    font-size: 1.1rem;
+  }
+  .hero-banner-controls {
+    left: 14px;
+    right: 14px;
+    bottom: 12px;
+  }
+}
   </style>
 </head>
 <body>
@@ -7641,72 +7898,72 @@ body {
 
 
     appMain.innerHTML = `
-      <!-- Remodeled Blurry-White Glassmorphic Editorial Hero -->
-      <section class="hero-banner hero-banner--light">
-        ${ED_ICONS.ambient()}
-        <div class="wrap hero-grid hero-grid--remodeled">
-          <div class="hero-copy-editorial">
-            <span class="hero-pill hero-pill--light"><span class="live-dot" aria-hidden="true"></span>চট্টগ্রাম • যাচাইকৃত টিউশন মার্কেটপ্লেস</span>
-            <h1 class="hero-title pf-hero-h1 pf-hero-h1--light" aria-label="সঠিক টিউটর সঠিক টিউশন">
-              <span class="pf-hero-line"><span class="g-light">সঠিক টিউটর</span></span>
-              <span class="pf-hero-line"><span class="g-light">সঠিক টিউশন</span></span>
-            </h1>
-            ${SWOOSH_SVG}
-            <div class="pf-role-row pf-role-row--light">
-              <span>ইস্কুল মানেই —</span>
-              <span class="pf-role-rotator g-light" data-role-rotator>${HERO_ROLES[0]}</span>
-            </div>
-            <p class="hero-sub hero-sub--light">আপনার প্রয়োজনের শিক্ষক, আপনার পছন্দের টিউশনি — সব এক জায়গায়। অভিভাবক ও শিক্ষার্থীরা খুঁজে নিন যোগ্য টিউটর, আর টিউটররা পান আসল টিউশনের সুযোগ।</p>
-            <div class="hero-btns">
-              <button type="button" class="btn btn-dark hero-cta-pill" data-nav="tutors">টিউটর খুঁজুন ↗</button>
-              <button type="button" class="btn btn-outline hero-cta-pill" data-nav="tuitions">টিউশন খুঁজুন</button>
-            </div>
-            <div class="hero-trust-strip">
-              <div class="hero-stat-pill"><strong>২৪+</strong><span>সকল বিষয়</span></div>
-              <div class="hero-stat-pill"><strong>১৬+</strong><span>চট্টগ্রামের থানা</span></div>
-              <div class="hero-stat-pill"><strong>১০০%</strong><span>OTP যাচাইকৃত</span></div>
-            </div>
-          </div>
+      <!-- Full-Width Auto-Sliding Hero Web Banner (Drop future <img class="hero-banner-img" src="..." /> directly inside any .hero-banner-slide) -->
+      <section class="hero-banner hero-banner--light hero-banner--fullslider">
+        <div class="wrap">
+          <div class="hero-banner-stage" id="heroBannerStage" aria-roledescription="carousel" aria-label="ইস্কুল ওয়েব ব্যানার">
+            <div class="hero-banner-track" id="heroBannerTrack">
+              <!-- Slide 1 -->
+              <div class="hero-banner-slide hero-banner-slide--glass">
+                <div class="hbs-wide-inner">
+                  <div class="hbs-wide-copy">
+                    <span class="hbs-kicker"><span class="live-dot" aria-hidden="true"></span>চট্টগ্রাম · যাচাইকৃত টিউশন মার্কেটপ্লেস</span>
+                    <h1>সঠিক টিউটর, সঠিক টিউশন</h1>
+                    <p>চট্টগ্রামের অভিভাবক ও শিক্ষার্থীদের জন্য যাচাইকৃত টিউটর, আর টিউটরদের জন্য নির্ভরযোগ্য টিউশন — সব এক প্ল্যাটফর্মে।</p>
+                    <div class="hbs-actions">
+                      <button type="button" class="btn btn-dark hero-cta-pill" data-nav="tutors">টিউটর খুঁজুন ↗</button>
+                      <button type="button" class="btn btn-outline hero-cta-pill" data-nav="tuitions">টিউশন খুঁজুন</button>
+                    </div>
+                  </div>
+                  <div class="hbs-metrics">
+                    <div class="hbs-metric-item"><strong>২৪+</strong><span>সকল বিষয়</span></div>
+                    <div class="hbs-metric-item"><strong>১৬+</strong><span>চট্টগ্রামের থানা</span></div>
+                    <div class="hbs-metric-item"><strong>১০০%</strong><span>OTP যাচাইকৃত</span></div>
+                  </div>
+                </div>
+              </div>
 
-          <div class="quick-search-card quick-search-card--hero">
-            <div class="quick-search-head">
-              <span class="ed-icon-tile ed-icon-tile--sm" aria-hidden="true">${ED_ICONS.search}</span>
-              <div>
-                <h2>দ্রুত খুঁজুন</h2>
-                <p class="qs-subtitle">বিষয়, শ্রেণি ও এলাকা দিয়ে তাৎক্ষণিক ফলাফল</p>
+              <!-- Slide 2 -->
+              <div class="hero-banner-slide hero-banner-slide--dark">
+                <div class="hbs-wide-inner">
+                  <div class="hbs-wide-copy">
+                    <span class="hbs-kicker">অভিভাবক ও শিক্ষার্থী</span>
+                    <h2>বিনামূল্যে টিউশন পোস্ট করুন মাত্র ১ মিনিটে</h2>
+                    <p>আপনার পছন্দের বিষয়, শ্রেণি, এলাকা ও সম্মানী উল্লেখ করে পোস্ট করুন এবং যাচাইকৃত টিউটরদের আবেদন গ্রহণ করুন।</p>
+                    <div class="hbs-actions">
+                      <button type="button" class="btn btn-accent hero-cta-pill" data-nav="post-tuition">টিউশন পোস্ট করুন ↗</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 3 -->
+              <div class="hero-banner-slide hero-banner-slide--sun">
+                <div class="hbs-wide-inner">
+                  <div class="hbs-wide-copy">
+                    <span class="hbs-kicker">চট্টগ্রাম এক্সক্লুসিভ</span>
+                    <h2>যাচাইকৃত সেরা টিউটর ও সরাসরি ইন-অ্যাপ চ্যাট</h2>
+                    <p>খুলশী, পাঁচলাইশ, নাসিরাবাদ, চকবাজার ও আগ্রাবাদসহ চট্টগ্রামের প্রতিটি এলাকায় নিরাপদে টিউটর খুঁজুন ও কথা বলুন।</p>
+                    <div class="hbs-actions">
+                      <button type="button" class="btn btn-dark hero-cta-pill" data-nav="tutors">টিউটর ডিরেক্টরি দেখুন ↗</button>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
-            <form id="homeQuickSearch" class="form-grid">
-              <input type="hidden" id="qsType" value="tutors" />
-              <div class="qs-segment" role="tablist" aria-label="খোঁজার ধরন">
-                <button type="button" class="qs-seg-btn is-active" data-qs-type="tutors" role="tab" aria-selected="true">টিউটর খুঁজুন</button>
-                <button type="button" class="qs-seg-btn" data-qs-type="tuitions" role="tab" aria-selected="false">টিউশন খুঁজুন</button>
+
+            <div class="hero-banner-controls">
+              <div class="hbs-dots" id="heroBannerDots" role="tablist" aria-label="ব্যানার স্লাইড">
+                <button type="button" class="hbs-dot is-active" data-banner-go="0" aria-label="স্লাইড ১"></button>
+                <button type="button" class="hbs-dot" data-banner-go="1" aria-label="স্লাইড ২"></button>
+                <button type="button" class="hbs-dot" data-banner-go="2" aria-label="স্লাইড ৩"></button>
               </div>
-              <div class="form-grid form-grid-2">
-                <div class="field">
-                  <label for="qsSubject">বিষয়</label>
-                  <select id="qsSubject">
-                    <option value="">সব বিষয়</option>
-                    ${SUBJECTS.map((s) => `<option value="${s}">${s}</option>`).join('')}
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="qsClass">শ্রেণি</label>
-                  <select id="qsClass">
-                    <option value="">সব শ্রেণি</option>
-                    ${CLASSES.map((c) => `<option value="${c}">${c}</option>`).join('')}
-                  </select>
-                </div>
+              <div class="hbs-nav-group">
+                <button type="button" class="hbs-ctrl-btn" id="heroBannerPrev" aria-label="আগের স্লাইড">‹</button>
+                <button type="button" class="hbs-ctrl-btn" id="heroBannerPause" aria-label="বিরতি বা চালু">❚❚</button>
+                <button type="button" class="hbs-ctrl-btn" id="heroBannerNext" aria-label="পরের স্লাইড">›</button>
               </div>
-              <div class="field">
-                <label for="qsArea">থানা / এলাকা</label>
-                <select id="qsArea">
-                  <option value="">চট্টগ্রাম — সব এলাকা</option>
-                  ${AREAS.map((a) => `<option value="${a}">${a}, চট্টগ্রাম</option>`).join('')}
-                </select>
-              </div>
-              <button type="submit" class="btn btn-accent btn-block hero-cta-pill">এখনই খুঁজুন ↗</button>
-            </form>
+            </div>
           </div>
         </div>
       </section>
@@ -7910,37 +8167,60 @@ body {
       </section>
     `;
 
-    const qs = document.getElementById('homeQuickSearch');
-    if (qs) {
-      const qsTypeInput = document.getElementById('qsType');
-      qs.querySelectorAll('[data-qs-type]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          qs.querySelectorAll('[data-qs-type]').forEach((b) => {
-            b.classList.remove('is-active');
-            b.setAttribute('aria-selected', 'false');
-          });
-          btn.classList.add('is-active');
-          btn.setAttribute('aria-selected', 'true');
-          if (qsTypeInput) qsTypeInput.value = btn.getAttribute('data-qs-type');
-        });
-      });
-      qs.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const type = document.getElementById('qsType').value;
-        const subject = document.getElementById('qsSubject').value;
-        const classLevel = document.getElementById('qsClass').value;
-        const area = document.getElementById('qsArea').value;
+    /* Hero Auto-Sliding Banner Controller (ready for future image banners) */
+    if (window.__ishkoolBannerTimer) {
+      clearInterval(window.__ishkoolBannerTimer);
+      window.__ishkoolBannerTimer = null;
+    }
+    const stage = document.getElementById('heroBannerStage');
+    const track = document.getElementById('heroBannerTrack');
+    if (stage && track) {
+      const slides = track.querySelectorAll('.hero-banner-slide');
+      const dots = stage.querySelectorAll('[data-banner-go]');
+      const prevBtn = document.getElementById('heroBannerPrev');
+      const nextBtn = document.getElementById('heroBannerNext');
+      const pauseBtn = document.getElementById('heroBannerPause');
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let idx = 0;
+      let paused = reducedMotion;
+      let hovered = false;
 
-        if (type === 'tutors') {
-          state.tutorFilters = { ...state.tutorFilters, subject, classLevel, area };
-          state.tutorPage = 1;
-          navigate('tutors');
-        } else {
-          state.tuitionFilters = { ...state.tuitionFilters, subject, classLevel, area };
-          state.tuitionPage = 1;
-          navigate('tuitions');
+      const syncSlide = (nextIdx) => {
+        idx = (nextIdx + slides.length) % slides.length;
+        track.style.transform = `translateX(-${idx * 100}%)`;
+        dots.forEach((d, i) => d.classList.toggle('is-active', i === idx));
+      };
+
+      const updatePauseUI = () => {
+        if (pauseBtn) pauseBtn.textContent = paused ? '▶' : '❚❚';
+      };
+
+      dots.forEach((d) => d.addEventListener('click', () => syncSlide(Number(d.dataset.bannerGo) || 0)));
+      if (prevBtn) prevBtn.addEventListener('click', () => syncSlide(idx - 1));
+      if (nextBtn) nextBtn.addEventListener('click', () => syncSlide(idx + 1));
+      if (pauseBtn) {
+        updatePauseUI();
+        pauseBtn.addEventListener('click', () => {
+          paused = !paused;
+          updatePauseUI();
+        });
+      }
+      stage.addEventListener('mouseenter', () => { hovered = true; });
+      stage.addEventListener('mouseleave', () => { hovered = false; });
+      let touchStartX = 0;
+      stage.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
+      stage.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 42) syncSlide(dx < 0 ? idx + 1 : idx - 1);
+      }, { passive: true });
+      window.__ishkoolBannerTimer = setInterval(() => {
+        if (!document.body.contains(stage)) {
+          clearInterval(window.__ishkoolBannerTimer);
+          window.__ishkoolBannerTimer = null;
+          return;
         }
-      });
+        if (!paused && !hovered) syncSlide(idx + 1);
+      }, 4500);
     }
   };
 
