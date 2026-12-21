@@ -11,359 +11,1224 @@
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <style>
     :root {
-      --bg-page: #f5f5f3;
-      --surface: rgba(255, 255, 255, 0.96);
-      --ink: #202020;
-      --ink-muted: #575856;
-      --border: rgba(32, 32, 32, 0.1);
-      --sun: #ffee32;
-      --sun-deep: #ffd100;
-      --charcoal: #333533;
-      --ok: #1f7a3f;
-      --ok-bg: #e7f6ec;
-      --warn: #8a5a00;
-      --warn-bg: #fff5d6;
-      --danger: #b42318;
-      --danger-bg: #feeceb;
-      --radius: 16px;
+      /* Reference-driven Soft Bento Palette + ISHKOOL Brand Harmony */
+      --canvas: #eaedf3;
+      --canvas-deep: #dfe4ee;
+      --card: #ffffff;
+      --card-muted: #f6f7fa;
+      --ink: #171923;
+      --ink-soft: #4e5566;
+      --ink-muted: #7f8799;
+      --hairline: rgba(23, 25, 35, 0.07);
+      --hairline-strong: rgba(23, 25, 35, 0.13);
+
+      /* Semantic & Reference Accents */
+      --accent-blue: #5c94cc;
+      --accent-blue-soft: #eaf2fa;
+      --accent-coral: #d95027;
+      --accent-coral-soft: #fcece7;
+      --accent-ok: #1b7a43;
+      --accent-ok-soft: #e6f6ec;
+      --brand-sun: #ffee32;
+      --brand-sun-deep: #ffd100;
+
+      /* Elevation & Radius */
+      --radius-card: 26px;
+      --radius-sub: 18px;
+      --radius-pill: 999px;
+      --shadow-card: 0 18px 42px -18px rgba(23, 25, 35, 0.12), 0 2px 6px rgba(23, 25, 35, 0.03);
+      --shadow-soft: 0 8px 22px -12px rgba(23, 25, 35, 0.10);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * { box-sizing: border-box; }
-    body {
+
+    html, body {
       margin: 0;
-      font-family: 'Hind Siliguri', 'Noto Sans Bengali', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      padding: 0;
+      min-height: 100%;
+    }
+
+    body {
+      font-family: 'Hind Siliguri', 'Noto Sans Bengali', 'Segoe UI', system-ui, -apple-system, sans-serif;
       color: var(--ink);
       background:
-        radial-gradient(640px 380px at 10% 0%, rgba(255, 238, 50, 0.24), transparent 70%),
-        radial-gradient(520px 360px at 92% 10%, rgba(255, 209, 0, 0.18), transparent 70%),
-        var(--bg-page);
-      min-height: 100vh;
+        radial-gradient(900px 540px at 8% -10%, rgba(255, 238, 50, 0.13), transparent 62%),
+        radial-gradient(760px 480px at 94% 4%, rgba(92, 148, 204, 0.14), transparent 62%),
+        linear-gradient(180deg, #eceff5 0%, #e5e9f1 100%);
       -webkit-font-smoothing: antialiased;
+      text-wrap: pretty;
+      font-variant-numeric: tabular-nums;
     }
 
-    .wrap {
-      max-width: 1120px;
+    button, input, select {
+      font-family: inherit;
+    }
+
+    .shell {
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 0 16px;
+      padding: 0 20px;
     }
 
-    /* Header */
-    .admin-header {
+    /* ---------- Floating Top Bar ---------- */
+    .topbar-wrap {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(255, 255, 255, 0.96);
-      border-bottom: 1px solid var(--border);
-      box-shadow: 0 2px 10px rgba(32, 32, 32, 0.05);
+      padding: 14px 0 8px;
+      background: linear-gradient(180deg, rgba(236, 239, 245, 0.92) 68%, rgba(236, 239, 245, 0));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
-    .admin-header-inner {
+
+    .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      min-height: 64px;
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 10px 28px -14px rgba(23, 25, 35, 0.14), 0 1px 2px rgba(23, 25, 35, 0.04);
+      border-radius: var(--radius-pill);
+      padding: 8px 10px 8px 12px;
       flex-wrap: wrap;
-      padding: 8px 0;
     }
+
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 10px;
       text-decoration: none;
       color: var(--ink);
+      flex-shrink: 0;
     }
-    .brand-mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, var(--sun), var(--sun-deep));
-      border: 1.5px solid var(--ink);
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      overflow: hidden;
       display: grid;
       place-items: center;
-      font-weight: 800;
-      font-size: 1.05rem;
+      background: linear-gradient(180deg, var(--brand-sun), var(--brand-sun-deep));
+      box-shadow: 0 3px 10px rgba(23, 25, 35, 0.08);
+      flex-shrink: 0;
     }
-    .brand-text strong { display: block; font-size: 1.02rem; line-height: 1.15; }
-    .brand-text span { font-size: 0.76rem; color: var(--ink-muted); }
 
-    .header-right {
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-meta strong {
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-meta span {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .nav-pills {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--card-muted);
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--hairline);
+    }
+
+    .nav-pill {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.18s var(--ease), color 0.18s var(--ease), transform 0.14s var(--ease);
+      white-space: nowrap;
+    }
+
+    .nav-pill:hover {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .nav-pill.is-active {
+      background: var(--ink);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(23, 25, 35, 0.18);
+    }
+
+    .nav-pill .pill-count {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: var(--radius-pill);
+      background: rgba(23, 25, 35, 0.08);
+      color: var(--ink-soft);
+    }
+
+    .nav-pill.is-active .pill-count {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+
+    .topbar-actions {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
 
-    .conn-pill {
+    .status-chip {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      border: 1px solid var(--border);
-      background: #fff;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: var(--card-muted);
+      color: var(--ink-soft);
+      border: 1px solid var(--hairline);
     }
-    .conn-pill.is-live { background: var(--ok-bg); color: var(--ok); border-color: rgba(31, 122, 63, 0.25); }
-    .conn-pill.is-local { background: var(--warn-bg); color: var(--warn); border-color: rgba(138, 90, 0, 0.25); }
-    .conn-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
 
-    /* Buttons */
+    .status-chip.is-live {
+      background: var(--accent-ok-soft);
+      color: var(--accent-ok);
+      border-color: rgba(27, 122, 67, 0.16);
+    }
+
+    .status-chip.is-local {
+      background: #fff7df;
+      color: #8a5a00;
+      border-color: rgba(138, 90, 0, 0.18);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    /* ---------- Buttons ---------- */
     .btn {
       appearance: none;
       border: 1px solid transparent;
-      border-radius: 999px;
-      padding: 9px 16px;
-      font-family: inherit;
-      font-size: 0.86rem;
-      font-weight: 700;
+      border-radius: var(--radius-pill);
+      padding: 8px 16px;
+      font-size: 0.84rem;
+      font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
       text-decoration: none;
-      transition: transform 0.12s ease, background 0.14s ease, border-color 0.14s ease;
+      transition: transform 0.14s var(--ease), background 0.16s var(--ease), border-color 0.16s var(--ease), box-shadow 0.16s var(--ease);
       touch-action: manipulation;
+      white-space: nowrap;
     }
-    .btn:active { transform: scale(0.98); }
-    .btn-primary { background: var(--sun); color: var(--ink); border-color: var(--ink); }
-    .btn-primary:hover { background: var(--sun-deep); }
-    .btn-dark { background: var(--ink); color: #fff; }
-    .btn-dark:hover { background: var(--charcoal); }
-    .btn-outline { background: #fff; color: var(--ink); border-color: rgba(32, 32, 32, 0.22); }
-    .btn-outline:hover { border-color: var(--ink); background: #f8f8f6; }
-    .btn-danger { background: var(--danger-bg); color: var(--danger); border-color: rgba(180, 35, 24, 0.25); }
-    .btn-danger:hover { background: #fcd8d5; }
-    .btn-sm { padding: 6px 12px; font-size: 0.8rem; }
-    .btn-block { width: 100%; }
 
-    /* Login Gate */
+    .btn:active { transform: scale(0.97); }
+
+    .btn-dark {
+      background: var(--ink);
+      color: #ffffff;
+    }
+    .btn-dark:hover {
+      background: #282c3a;
+      box-shadow: 0 6px 16px rgba(23, 25, 35, 0.18);
+    }
+
+    .btn-sun {
+      background: linear-gradient(180deg, var(--brand-sun), var(--brand-sun-deep));
+      color: var(--ink);
+      border-color: rgba(23, 25, 35, 0.14);
+      font-weight: 700;
+    }
+    .btn-sun:hover {
+      filter: brightness(0.98);
+      box-shadow: 0 6px 16px rgba(255, 209, 0, 0.32);
+    }
+
+    .btn-ghost {
+      background: #ffffff;
+      color: var(--ink);
+      border-color: var(--hairline-strong);
+    }
+    .btn-ghost:hover {
+      background: var(--card-muted);
+      border-color: rgba(23, 25, 35, 0.24);
+    }
+
+    .btn-danger {
+      background: var(--accent-coral-soft);
+      color: var(--accent-coral);
+      border-color: rgba(217, 80, 39, 0.18);
+    }
+    .btn-danger:hover {
+      background: #fadcd3;
+    }
+
+    .btn-sm { padding: 6px 12px; font-size: 0.78rem; }
+    .btn-block { width: 100%; padding: 12px 18px; font-size: 0.92rem; }
+
+    .icon-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--hairline-strong);
+      background: #ffffff;
+      color: var(--ink);
+      display: inline-grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.16s var(--ease), transform 0.14s var(--ease), border-color 0.16s var(--ease);
+      flex-shrink: 0;
+    }
+
+    .icon-circle:hover {
+      background: var(--card-muted);
+      border-color: rgba(23, 25, 35, 0.24);
+    }
+
+    .icon-circle:active { transform: scale(0.94); }
+
+    .icon-circle.is-muted {
+      background: #eef1f6;
+      border-color: transparent;
+      color: var(--ink-soft);
+    }
+
+    .icon-circle.is-muted:hover {
+      background: #e2e7f0;
+      color: var(--ink);
+    }
+
+    .icon-circle.is-done {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    .spin {
+      animation: spin360 0.85s linear infinite;
+    }
+    @keyframes spin360 { to { transform: rotate(360deg); } }
+
+    /* ---------- Login Gate ---------- */
     .gate-wrap {
-      min-height: calc(100vh - 64px);
+      min-height: calc(100vh - 96px);
       display: grid;
       place-items: center;
-      padding: 28px 16px;
+      padding: 28px 16px 48px;
     }
-    .gate-card {
-      width: 100%;
-      max-width: 420px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 26px 24px;
-      box-shadow: 0 12px 32px rgba(32, 32, 32, 0.08);
-    }
-    .gate-card h1 { margin: 0 0 6px; font-size: 1.45rem; }
-    .gate-card p { margin: 0 0 18px; font-size: 0.88rem; color: var(--ink-muted); }
 
-    /* Main Dashboard */
-    .main-pad { padding: 22px 0 48px; }
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
+    .gate-card {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      max-width: 430px;
+      background: var(--card);
+      border-radius: 28px;
+      padding: 32px 28px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .gate-card::after {
+      content: '';
+      position: absolute;
+      right: -36px;
+      top: -36px;
+      width: 180px;
+      height: 180px;
+      background-image: radial-gradient(rgba(23, 25, 35, 0.09) 1.4px, transparent 1.4px);
+      background-size: 10px 10px;
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0.65;
+    }
+
+    .gate-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: linear-gradient(180deg, var(--brand-sun), var(--brand-sun-deep));
+      box-shadow: 0 8px 20px rgba(255, 209, 0, 0.28);
       margin-bottom: 18px;
     }
-    .kpi-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: 0 3px 10px rgba(32, 32, 32, 0.04);
-    }
-    .kpi-card strong { display: block; font-size: 1.65rem; line-height: 1.15; margin-bottom: 4px; }
-    .kpi-card span { font-size: 0.82rem; color: var(--ink-muted); font-weight: 600; }
 
-    .tabs-bar {
+    .gate-badge img { width: 100%; height: 100%; display: block; object-fit: cover; }
+    .gate-card h1 { margin: 0 0 6px; font-size: 1.55rem; font-weight: 700; letter-spacing: -0.02em; }
+    .gate-card p { margin: 0 0 22px; font-size: 0.9rem; color: var(--ink-muted); line-height: 1.5; }
+
+    /* ---------- Bento Workspace ---------- */
+    .main-space {
+      padding: 16px 0 56px;
+    }
+
+    .bento-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .bento-bottom {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 0.82fr) minmax(0, 1.26fr);
+      gap: 18px;
+    }
+
+    .bento-card {
+      background: var(--card);
+      border-radius: var(--radius-card);
+      padding: 24px 26px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid rgba(255, 255, 255, 0.9);
       display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
+      flex-direction: column;
+      min-width: 0;
+      animation: cardEnter 0.34s var(--ease) both;
     }
-    .tab-btn {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: #fff;
+
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .card-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .title-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: var(--card-muted);
+      border: 1px solid var(--hairline);
+      display: grid;
+      place-items: center;
+      color: var(--ink-soft);
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .card-title.is-hero {
+      font-size: 1.65rem;
+      font-weight: 500;
+      letter-spacing: -0.025em;
+    }
+
+    .card-sub {
+      margin: 4px 0 0;
+      font-size: 0.84rem;
       color: var(--ink-muted);
-      padding: 9px 16px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
+      line-height: 1.45;
+      max-width: 44ch;
     }
-    .tab-btn.is-active {
-      background: var(--ink);
-      color: #fff;
+
+    .link-subtle {
+      appearance: none;
+      border: 0;
+      background: none;
+      padding: 4px 0;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-color: rgba(23, 25, 35, 0.22);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+    .link-subtle:hover { color: var(--ink); text-decoration-color: var(--ink); }
+
+    .pill-select {
+      appearance: none;
+      background: #ffffff;
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-pill);
+      padding: 7px 30px 7px 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%234e5566' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 11px center;
+      transition: border-color 0.15s ease;
+    }
+    .pill-select:hover, .pill-select:focus {
+      outline: none;
       border-color: var(--ink);
     }
 
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: 0 3px 12px rgba(32, 32, 32, 0.04);
-      margin-bottom: 16px;
+    /* ---------- Lollipop Activity Tracker (Reference Top-Left) ---------- */
+    .tracker-body {
+      display: grid;
+      grid-template-columns: 148px minmax(0, 1fr);
+      gap: 16px;
+      align-items: end;
+      margin-top: auto;
+      padding-top: 22px;
+      min-height: 220px;
     }
-    .card-head {
+
+    .tracker-kpi {
+      padding-bottom: 6px;
+    }
+
+    .tracker-kpi strong {
+      display: block;
+      font-size: 2.35rem;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .tracker-kpi span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .lollipop-chart {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+      align-items: end;
+      height: 205px;
+      padding-top: 34px;
+    }
+
+    .lolli-col {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      cursor: pointer;
+      padding: 8px 2px 6px;
+      border-radius: 22px;
+      transition: background 0.2s var(--ease);
+    }
+
+    .lolli-col:hover {
+      background: rgba(234, 237, 243, 0.55);
+    }
+
+    .lolli-col.is-active {
+      background: linear-gradient(180deg, rgba(234, 237, 243, 0.3) 0%, rgba(234, 237, 243, 0.92) 100%);
+    }
+
+    .lolli-tip {
+      position: absolute;
+      top: -26px;
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s var(--ease), transform 0.18s var(--ease);
+      box-shadow: 0 6px 14px rgba(23, 25, 35, 0.2);
+      z-index: 4;
+    }
+
+    .lolli-col.is-active .lolli-tip,
+    .lolli-col:hover .lolli-tip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .lolli-track {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      margin-bottom: 10px;
+    }
+
+    .lolli-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(92, 148, 204, 0.16);
+      margin-bottom: 4px;
+      transition: transform 0.2s var(--ease), background 0.2s ease;
+    }
+
+    .lolli-col.is-active .lolli-dot {
+      background: var(--ink);
+      box-shadow: 0 0 0 4px rgba(255, 209, 0, 0.45);
+      transform: scale(1.18);
+    }
+
+    .lolli-stem {
+      width: 2px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, rgba(23, 25, 35, 0.22), rgba(23, 25, 35, 0.06));
+      transition: height 0.35s var(--ease), background 0.2s ease;
+    }
+
+    .lolli-col.is-active .lolli-stem {
+      background: linear-gradient(180deg, rgba(23, 25, 35, 0.42), rgba(23, 25, 35, 0.09));
+    }
+
+    .lolli-node {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #e9edf4;
+      color: var(--ink-soft);
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      transition: background 0.18s var(--ease), color 0.18s var(--ease), transform 0.16s var(--ease);
+    }
+
+    .lolli-col.is-active .lolli-node {
+      background: var(--ink);
+      color: #ffffff;
+      box-shadow: 0 5px 12px rgba(23, 25, 35, 0.22);
+    }
+
+    /* ---------- Recent Tuitions Accordion (Reference Top-Right) ---------- */
+    .project-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-item {
+      padding: 13px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .project-item:first-child { padding-top: 4px; }
+    .project-item:last-child { border-bottom: 0; padding-bottom: 0; }
+
+    .project-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
+      cursor: pointer;
     }
-    .card-head h2 { margin: 0; font-size: 1.12rem; }
 
+    .project-main {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .app-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .app-icon--coral { background: #d95027; }
+    .app-icon--slate { background: #d6dde8; color: var(--ink); }
+    .app-icon--blue { background: #6aa0d8; }
+    .app-icon--sun { background: linear-gradient(135deg, var(--brand-sun), var(--brand-sun-deep)); color: var(--ink); }
+
+    .project-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .project-title {
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .project-rate {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.45;
+      white-space: nowrap;
+    }
+
+    .status-pill--dark { background: var(--ink); color: #ffffff; }
+    .status-pill--muted { background: #e8ecf3; color: var(--ink-soft); }
+    .status-pill--coral { background: var(--accent-coral); color: #ffffff; }
+    .status-pill--blue { background: var(--accent-blue); color: #ffffff; }
+    .status-pill--ok { background: var(--accent-ok-soft); color: var(--accent-ok); }
+
+    .project-detail {
+      margin-top: 12px;
+      padding-left: 54px;
+      display: none;
+    }
+
+    .project-item.is-open .project-detail {
+      display: block;
+    }
+
+    .tag-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 9px;
+    }
+
+    .soft-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      background: #eef1f6;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .project-desc {
+      margin: 0 0 10px;
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      line-height: 1.45;
+    }
+
+    .meta-inline {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
+
+    .meta-inline span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .action-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    /* ---------- Tutor Verification Card (Reference Bottom-Left "Let's Connect") ---------- */
+    .connect-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .connect-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: var(--radius-sub);
+      border: 1px solid var(--hairline);
+      background: #ffffff;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .connect-row:hover {
+      border-color: var(--hairline-strong);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .connect-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--brand-sun), var(--brand-sun-deep));
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1.5px solid rgba(23, 25, 35, 0.1);
+    }
+
+    .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .connect-name-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .connect-name {
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--ink);
+    }
+
+    .connect-role {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 170px;
+    }
+
+    /* ---------- Halftone Sync Feature Card (Reference Bottom-Center) ---------- */
+    .sync-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(155deg, #eef1f7 0%, #dde3ee 100%);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      justify-content: space-between;
+      min-height: 224px;
+    }
+
+    .sync-card::before {
+      content: '';
+      position: absolute;
+      right: -24px;
+      bottom: -24px;
+      width: 210px;
+      height: 210px;
+      background-image: radial-gradient(rgba(23, 25, 35, 0.14) 1.5px, transparent 1.5px);
+      background-size: 9px 9px;
+      mask-image: radial-gradient(circle at 75% 75%, #000 18%, transparent 72%);
+      -webkit-mask-image: radial-gradient(circle at 75% 75%, #000 18%, transparent 72%);
+      pointer-events: none;
+    }
+
+    .sync-card-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .sync-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .sync-card p {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      line-height: 1.48;
+    }
+
+    .sync-cta {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #ffffff;
+      color: var(--ink);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: var(--radius-pill);
+      padding: 11px 16px 11px 18px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 22px -12px rgba(23, 25, 35, 0.22);
+      transition: transform 0.14s var(--ease), box-shadow 0.16s var(--ease);
+    }
+
+    .sync-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 26px -12px rgba(23, 25, 35, 0.28);
+    }
+
+    .sync-cta:active { transform: scale(0.98); }
+
+    /* ---------- Segmented Tick Progress Card (Reference Bottom-Right "Proposal Progress") ---------- */
+    .progress-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: auto;
+      padding-top: 8px;
+    }
+
+    .progress-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-left: 12px;
+      border-left: 1.5px solid var(--hairline-strong);
+      min-height: 112px;
+    }
+
+    .progress-col--coral { border-left-color: var(--accent-coral); }
+    .progress-col--dark { border-left-color: var(--ink); }
+
+    .progress-label {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .progress-val {
+      font-size: 1.95rem;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .tick-bar {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 30px;
+      overflow: hidden;
+    }
+
+    .tick {
+      width: 2.5px;
+      height: 26px;
+      border-radius: 99px;
+      background: #d5dbe6;
+      flex-shrink: 0;
+    }
+
+    .tick--coral { background: var(--accent-coral); }
+    .tick--dark { background: var(--ink); }
+
+    /* ---------- Full Tab Views (Tuitions / Tutors / Users / Settings) ---------- */
     .toolbar {
       display: flex;
+      align-items: center;
       gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
-    .input, select {
-      padding: 9px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(32, 32, 32, 0.18);
-      background: #fff;
+
+    .search-field {
+      flex: 1 1 260px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-field svg {
+      position: absolute;
+      left: 14px;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .input, .select-box {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--hairline-strong);
+      background: var(--card-muted);
       color: var(--ink);
-      font-family: inherit;
       font-size: 0.88rem;
       outline: none;
+      transition: background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
-    .input:focus, select:focus {
-      border-color: var(--ink);
-      box-shadow: 0 0 0 3px rgba(255, 238, 50, 0.35);
-    }
-    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
-    .field label { font-size: 0.84rem; font-weight: 700; }
 
-    .row-list { display: flex; flex-direction: column; gap: 10px; }
-    .item-row {
+    .search-field .input {
+      padding-left: 38px;
+    }
+
+    .select-box {
+      width: auto;
+      min-width: 170px;
+      cursor: pointer;
+    }
+
+    .input:focus, .select-box:focus {
+      background: #ffffff;
+      border-color: var(--ink);
+      box-shadow: 0 0 0 3px rgba(255, 209, 0, 0.28);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .field .input {
+      border-radius: 14px;
+      background: #ffffff;
+    }
+
+    .list-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .data-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
       flex-wrap: wrap;
-      padding: 13px 14px;
-      border-radius: 13px;
-      border: 1px solid var(--border);
-      background: #fff;
+      padding: 14px 16px;
+      border-radius: var(--radius-sub);
+      border: 1px solid var(--hairline);
+      background: #ffffff;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
     }
-    .item-left {
+
+    .data-row:hover {
+      border-color: var(--hairline-strong);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .data-row-left {
       display: flex;
       align-items: center;
       gap: 12px;
       min-width: 0;
-      flex: 1 1 300px;
+      flex: 1 1 320px;
     }
-    .avatar {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--sun), var(--sun-deep));
+
+    .data-title {
+      font-weight: 600;
+      font-size: 0.94rem;
       color: var(--ink);
-      font-weight: 700;
-      font-size: 0.95rem;
       display: flex;
       align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      flex-shrink: 0;
-      border: 1.5px solid rgba(32, 32, 32, 0.16);
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 2px;
     }
-    .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .item-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 2px; }
-    .item-sub { font-size: 0.82rem; color: var(--ink-muted); line-height: 1.4; }
-    .item-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
 
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 700;
+    .data-sub {
+      font-size: 0.81rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
     }
-    .badge--ok { background: var(--ok-bg); color: var(--ok); }
-    .badge--warn { background: var(--warn-bg); color: var(--warn); }
-    .badge--danger { background: var(--danger-bg); color: var(--danger); }
-    .badge--neutral { background: #efefe9; color: #333533; }
+
+    .data-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .settings-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 18px;
+    }
+
+    .guide-list {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+      line-height: 1.7;
+    }
+
+    .guide-list code {
+      background: var(--card-muted);
+      border: 1px solid var(--hairline);
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      color: var(--ink);
+    }
 
     .empty-state {
       text-align: center;
-      padding: 28px 14px;
+      padding: 32px 16px;
       color: var(--ink-muted);
       font-size: 0.9rem;
     }
 
+    /* ---------- Toast ---------- */
     .toast {
       position: fixed;
-      bottom: 20px;
+      bottom: 22px;
       left: 50%;
-      transform: translateX(-50%) translateY(20px);
+      transform: translateX(-50%) translateY(18px);
       background: var(--ink);
-      color: #fff;
+      color: #ffffff;
       padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 0.86rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
       font-weight: 600;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.18s ease, transform 0.18s ease;
+      transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
       z-index: 90;
+      box-shadow: 0 12px 28px rgba(23, 25, 35, 0.24);
     }
     .toast.is-show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    .guide-box {
-      background: rgba(255, 238, 50, 0.16);
-      border: 1px solid rgba(32, 32, 32, 0.12);
-      border-radius: 14px;
-      padding: 14px 16px;
-      font-size: 0.85rem;
-      line-height: 1.6;
-    }
-    .guide-box ol { margin: 8px 0 0; padding-left: 18px; }
-
-    @media (max-width: 780px) {
-      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .input, select { font-size: 16px; min-height: 44px; }
-      .btn { min-height: 40px; }
-      .tabs-bar {
-        flex-wrap: nowrap;
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1020px) {
+      .bento-top,
+      .bento-bottom,
+      .settings-grid {
+        grid-template-columns: 1fr;
+      }
+      .topbar {
+        border-radius: 22px;
+        padding: 10px 12px;
+      }
+      .nav-pills {
+        order: 3;
+        width: 100%;
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
-        padding-bottom: 4px;
       }
-      .tab-btn { flex: 0 0 auto; white-space: nowrap; }
-      .item-row { flex-direction: column; align-items: stretch; gap: 10px; }
-      .item-left { flex: 1 1 auto; }
-      .item-actions {
+    }
+
+    @media (max-width: 640px) {
+      .shell { padding: 0 12px; }
+      .bento-card { padding: 18px 16px; border-radius: 22px; }
+      .tracker-body {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .lollipop-chart { height: 175px; }
+      .project-detail { padding-left: 0; }
+      .progress-grid { grid-template-columns: 1fr; gap: 14px; }
+      .progress-col { min-height: auto; padding-bottom: 4px; }
+      .input, .select-box { font-size: 16px; min-height: 44px; }
+      .data-row { flex-direction: column; align-items: stretch; }
+      .data-actions {
         width: 100%;
-        padding-top: 8px;
-        border-top: 1px solid var(--border);
+        padding-top: 10px;
+        border-top: 1px solid var(--hairline);
       }
-      .header-right { width: 100%; justify-content: flex-start; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
 <body>
-  <header class="admin-header">
-    <div class="wrap admin-header-inner">
-      <a class="brand" href="./index.html">
-        <span class="brand-mark">ই</span>
-        <span class="brand-text">
-          <strong>ইস্কুল অ্যাডমিন পোর্টাল</strong>
-          <span>ISHKOOL · চট্টগ্রাম মডারেশন সেন্টার</span>
-        </span>
-      </a>
-      <div class="header-right" id="headerRight"></div>
+  <div class="topbar-wrap">
+    <div class="shell">
+      <header class="topbar">
+        <a class="brand" href="./index.html">
+          <span class="brand-logo"><img src="favicon.png" alt="ISHKOOL" /></span>
+          <span class="brand-meta">
+            <strong>ইস্কুল অ্যাডমিন</strong>
+            <span>ISHKOOL · চট্টগ্রাম</span>
+          </span>
+        </a>
+        <div id="topbarNav"></div>
+        <div class="topbar-actions" id="headerRight"></div>
+      </header>
     </div>
-  </header>
+  </div>
 
   <main id="adminRoot"></main>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -401,6 +1266,22 @@
       const renderAvatar = (url, name) =>
         url ? `<img src="${url}" alt="" />` : escHtml(getInitial(name));
 
+      /* ---------- Crisp Inline SVG Icons ---------- */
+      const IC = {
+        wallet: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M16 12h5"/><path d="M3 9h18"/></svg>`,
+        sync: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>`,
+        chevDown: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>`,
+        chevUp: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>`,
+        chevRight: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>`,
+        plus: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`,
+        check: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
+        pin: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
+        phone: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`,
+        search: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`,
+        calendar: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`,
+        book: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`
+      };
+
       let toastTimer = null;
       const showToast = (msg) => {
         const el = document.getElementById('toast');
@@ -413,7 +1294,7 @@
       /* ---------- Config & State ---------- */
       const DEFAULT_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwMyi6EkQfwEehxy0nD2LrKr2PvhGXLSu3v2Mg8jSHBEStB2EUez1CiywPc1X3TgJvm1w/exec';
       let config = loadJSON(K_ADMIN_CFG, { scriptUrl: DEFAULT_SCRIPT_URL });
-      delete config.adminSecret; // never keep the secret in localStorage
+      delete config.adminSecret;
       config.adminSecret = sessionStorage.getItem(K_ADMIN_AUTH) || '';
       if (!config.scriptUrl) {
         config.scriptUrl = DEFAULT_SCRIPT_URL;
@@ -421,11 +1302,15 @@
 
       let state = {
         authed: Boolean(sessionStorage.getItem(K_ADMIN_AUTH)),
-        tab: 'tuitions',
+        tab: 'overview',
         search: '',
         statusFilter: 'all',
+        trackerMode: 'area',
+        activeBarIdx: 0,
+        openTuitionId: null,
         syncing: false,
         liveConnected: false,
+        lastSyncTime: null,
         tuitions: loadJSON(K_TUITIONS, []),
         tutors: loadJSON(K_TUTORS, []),
         users: loadJSON(K_USERS, [])
@@ -454,6 +1339,7 @@
             state.tuitions = Array.isArray(data.tuitions) ? data.tuitions : [];
             state.tutors = Array.isArray(data.tutors) ? data.tutors : [];
             state.users = Array.isArray(data.users) ? data.users : [];
+            state.lastSyncTime = new Date();
             saveJSON(K_TUITIONS, state.tuitions);
             saveJSON(K_TUTORS, state.tutors);
             saveJSON(K_USERS, state.users);
@@ -516,7 +1402,7 @@
         render();
         const r = await apiPost({ action: 'toggleTutorVerify', id });
         if (!r.ok) showToast('Google Sheets আপডেট ব্যর্থ (Admin Secret যাচাই করুন)');
-        else showToast(target.verified ? `${target.name} এখন যাচাইকৃত টিউটর ✓` : `${target.name}-এর যাচাই ব্যাজ সরানো হয়েছে`);
+        else showToast(target.verified ? `${target.name} এখন যাচাইকৃত টিউটর` : `${target.name}-এর যাচাই ব্যাজ সরানো হয়েছে`);
       };
 
       const toggleTutorAvailable = async (id) => {
@@ -539,37 +1425,122 @@
         else showToast('টিউটর প্রোফাইল মুছে ফেলা হয়েছে');
       };
 
-      /* ---------- Renderers ---------- */
+      /* ---------- Helpers for Bento Visualizations ---------- */
+      const statusPill = (st) => {
+        if (st === 'প্রকাশিত' || st === 'খোলা') return `<span class="status-pill status-pill--dark">${escHtml(st)}</span>`;
+        if (st === 'প্রত্যাখ্যাত') return `<span class="status-pill status-pill--coral">${escHtml(st)}</span>`;
+        return `<span class="status-pill status-pill--muted">${escHtml(st || 'পর্যালোচনায় আছে')}</span>`;
+      };
+
+      const buildTrackerSeries = () => {
+        const buckets = new Map();
+        if (state.trackerMode === 'area') {
+          state.tuitions.forEach((t) => {
+            const key = (t.area || 'চট্টগ্রাম').trim();
+            buckets.set(key, (buckets.get(key) || 0) + 1);
+          });
+          if (!buckets.size) {
+            ['পাঁচলাইশ', 'নাসিরাবাদ', 'চকবাজার', 'আগ্রাবাদ', 'হালিশহর', 'জিইসি', 'কোতোয়ালী'].forEach((a) => buckets.set(a, 0));
+          }
+        } else if (state.trackerMode === 'class') {
+          state.tuitions.forEach((t) => {
+            const key = (t.classLevel || 'অন্যান্য').trim();
+            buckets.set(key, (buckets.get(key) || 0) + 1);
+          });
+          if (!buckets.size) {
+            ['এইচএসসি', 'এসএসসি', 'নবম', 'অষ্টম', 'সপ্তম', 'ষষ্ঠ', 'প্রাথমিক'].forEach((c) => buckets.set(c, 0));
+          }
+        } else {
+          const roles = [
+            ['প্রকাশিত', state.tuitions.filter((x) => x.status === 'প্রকাশিত' || x.status === 'খোলা').length],
+            ['অপেক্ষমাণ', state.tuitions.filter((x) => x.status === 'পর্যালোচনায় আছে' || !x.status).length],
+            ['বাতিল', state.tuitions.filter((x) => x.status === 'প্রত্যাখ্যাত').length],
+            ['টিউটর', state.tutors.length],
+            ['যাচাইকৃত', state.tutors.filter((x) => x.verified).length],
+            ['সদস্য', state.users.length],
+            ['উপলব্ধ', state.tutors.filter((x) => x.available !== false).length]
+          ];
+          roles.forEach(([k, v]) => buckets.set(k, v));
+        }
+
+        const sorted = [...buckets.entries()]
+          .sort((a, b) => (state.trackerMode === 'summary' ? 0 : b[1] - a[1]))
+          .slice(0, 7);
+
+        while (sorted.length < 7) {
+          sorted.push(['—', 0]);
+        }
+        return sorted.map(([label, count]) => ({
+          label,
+          short: label === '—' ? '·' : label.slice(0, 2),
+          count
+        }));
+      };
+
+      const renderTicks = (count, total, variant) => {
+        const maxTicks = 12;
+        const filled = total > 0 ? Math.max(count > 0 ? 2 : 0, Math.round((count / total) * maxTicks)) : 0;
+        let html = '';
+        for (let i = 0; i < maxTicks; i++) {
+          const cls = i < filled ? (variant ? `tick tick--${variant}` : 'tick') : 'tick';
+          const opacity = i < filled ? '1' : '0.28';
+          html += `<span class="${cls}" style="opacity:${opacity};"></span>`;
+        }
+        return html;
+      };
+
+      /* ---------- Render Header ---------- */
       const renderHeader = () => {
-        const slot = document.getElementById('headerRight');
+        const navSlot = document.getElementById('topbarNav');
+        const rightSlot = document.getElementById('headerRight');
+
         if (!state.authed) {
-          slot.innerHTML = `<a class="btn btn-outline btn-sm" href="./index.html">← মূল সাইটে ফিরুন</a>`;
+          navSlot.innerHTML = '';
+          rightSlot.innerHTML = `<a class="btn btn-ghost btn-sm" href="./index.html">← মূল সাইটে ফিরুন</a>`;
           return;
         }
+
+        const pendingCount = state.tuitions.filter((x) => x.status === 'পর্যালোচনায় আছে').length;
+
+        navSlot.innerHTML = `
+          <nav class="nav-pills" role="tablist" aria-label="অ্যাডমিন নেভিগেশন">
+            <button type="button" class="nav-pill ${state.tab === 'overview' ? 'is-active' : ''}" data-tab="overview">ওভারভিউ</button>
+            <button type="button" class="nav-pill ${state.tab === 'tuitions' ? 'is-active' : ''}" data-tab="tuitions">টিউশন ${pendingCount ? `<span class="pill-count">${toBn(pendingCount)}</span>` : ''}</button>
+            <button type="button" class="nav-pill ${state.tab === 'tutors' ? 'is-active' : ''}" data-tab="tutors">টিউটর <span class="pill-count">${toBn(state.tutors.length)}</span></button>
+            <button type="button" class="nav-pill ${state.tab === 'users' ? 'is-active' : ''}" data-tab="users">ব্যবহারকারী</button>
+            <button type="button" class="nav-pill ${state.tab === 'settings' ? 'is-active' : ''}" data-tab="settings">সেটিংস</button>
+          </nav>
+        `;
+
         const connHtml = state.liveConnected
-          ? `<span class="conn-pill is-live"><span class="conn-dot"></span>Google Sheets লাইভ</span>`
-          : `<span class="conn-pill is-local"><span class="conn-dot"></span>লোকাল মোড</span>`;
-        slot.innerHTML = `
+          ? `<span class="status-chip is-live"><span class="status-dot"></span>Sheets লাইভ</span>`
+          : `<span class="status-chip is-local"><span class="status-dot"></span>লোকাল মোড</span>`;
+
+        rightSlot.innerHTML = `
           ${connHtml}
-          <button type="button" class="btn btn-outline btn-sm" id="syncNowBtn">${state.syncing ? 'সিঙ্ক হচ্ছে...' : 'সিঙ্ক করুন ↻'}</button>
-          <a class="btn btn-outline btn-sm" href="./index.html">মূল সাইট ↗</a>
+          <button type="button" class="icon-circle" id="syncNowBtn" title="সিঙ্ক করুন" aria-label="Google Sheets সিঙ্ক করুন">
+            <span class="${state.syncing ? 'spin' : ''}" style="display:grid;place-items:center;">${IC.sync}</span>
+          </button>
+          <a class="btn btn-ghost btn-sm" href="./index.html">মূল সাইট ↗</a>
           <button type="button" class="btn btn-dark btn-sm" id="adminLogoutBtn">লগ-আউট</button>
         `;
       };
 
+      /* ---------- Render Login Gate ---------- */
       const renderLoginGate = () => {
         const root = document.getElementById('adminRoot');
         root.innerHTML = `
           <section class="gate-wrap">
             <div class="gate-card">
-              <h1>অ্যাডমিন লগইন</h1>
-              <p>ইস্কুল মডারেশন পোর্টালে প্রবেশ করতে আপনার অ্যাডমিন সিক্রেট কোড দিন।</p>
+              <div class="gate-badge"><img src="favicon.png" alt="ISHKOOL" /></div>
+              <h1>অ্যাডমিন পোর্টাল</h1>
+              <p>ইস্কুল চট্টগ্রাম মডারেশন ড্যাশবোর্ডে প্রবেশ করতে আপনার অ্যাডমিন সিক্রেট কোড দিন।</p>
               <form id="adminLoginForm">
                 <div class="field">
                   <label for="adminSecretInput">অ্যাডমিন সিক্রেট কোড</label>
-                  <input class="input" id="adminSecretInput" type="password" required autocomplete="current-password" />
+                  <input class="input" id="adminSecretInput" type="password" required autocomplete="current-password" placeholder="সিক্রেট কোড লিখুন..." />
                 </div>
-                <button type="submit" class="btn btn-primary btn-block">অ্যাডমিন পোর্টালে প্রবেশ করুন</button>
+                <button type="submit" class="btn btn-dark btn-block">ড্যাশবোর্ডে প্রবেশ করুন</button>
               </form>
             </div>
           </section>
@@ -593,22 +1564,233 @@
         });
       };
 
-      const statusBadge = (st) => {
-        if (st === 'প্রকাশিত' || st === 'খোলা') return `<span class="badge badge--ok">${escHtml(st)}</span>`;
-        if (st === 'প্রত্যাখ্যাত') return `<span class="badge badge--danger">${escHtml(st)}</span>`;
-        return `<span class="badge badge--warn">${escHtml(st || 'পর্যালোচনায় আছে')}</span>`;
-      };
-
-      const renderDashboard = () => {
-        const root = document.getElementById('adminRoot');
+      /* ---------- Overview Bento View (Reference Layout) ---------- */
+      const renderOverviewBento = () => {
+        const totalTuitions = state.tuitions.length;
         const pendingCount = state.tuitions.filter((x) => x.status === 'পর্যালোচনায় আছে').length;
         const publishedCount = state.tuitions.filter((x) => x.status === 'প্রকাশিত' || x.status === 'খোলা').length;
         const verifiedTutors = state.tutors.filter((x) => x.verified).length;
-        const q = state.search.trim().toLowerCase();
+        const publishRate = totalTuitions > 0 ? Math.round((publishedCount / totalTuitions) * 100) : 0;
 
+        // Lollipop series
+        const series = buildTrackerSeries();
+        const maxVal = Math.max(1, ...series.map((s) => s.count));
+        if (state.activeBarIdx >= series.length) state.activeBarIdx = 0;
+
+        // Default open first recent tuition if none selected
+        const recentTuitions = state.tuitions.slice(0, 3);
+        if (!state.openTuitionId && recentTuitions.length) {
+          state.openTuitionId = String(recentTuitions[0].id);
+        }
+
+        // Prioritize unverified tutors in Quick Verify card
+        const quickTutors = [...state.tutors]
+          .sort((a, b) => Number(Boolean(a.verified)) - Number(Boolean(b.verified)))
+          .slice(0, 2);
+
+        const iconTones = ['app-icon--coral', 'app-icon--slate', 'app-icon--blue'];
+        const todayLabel = new Intl.DateTimeFormat('bn-BD', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
+        const denomProgress = Math.max(1, totalTuitions, state.tutors.length, state.users.length);
+
+        return `
+          <div class="bento-top">
+            <!-- Top-Left: Activity Lollipop Tracker -->
+            <section class="bento-card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title-group">
+                    <span class="title-icon">${IC.wallet}</span>
+                    <h1 class="card-title is-hero">টিউশন ট্র্যাকার</h1>
+                  </div>
+                  <p class="card-sub">চট্টগ্রামের এলাকা, শ্রেণি ও স্ট্যাটাস অনুযায়ী সক্রিয় টিউশন ও প্ল্যাটফর্মের সার্বিক চিত্র দেখুন</p>
+                </div>
+                <select class="pill-select" id="trackerModeSelect" aria-label="চার্ট মোড">
+                  <option value="area" ${state.trackerMode === 'area' ? 'selected' : ''}>এলাকা</option>
+                  <option value="class" ${state.trackerMode === 'class' ? 'selected' : ''}>শ্রেণি</option>
+                  <option value="summary" ${state.trackerMode === 'summary' ? 'selected' : ''}>সারাংশ</option>
+                </select>
+              </div>
+
+              <div class="tracker-body">
+                <div class="tracker-kpi">
+                  <strong>${toBn(publishRate)}%</strong>
+                  <span>মোট ${toBn(totalTuitions)}টি পোস্টের মধ্যে ${toBn(publishedCount)}টি বর্তমানে প্রকাশিত</span>
+                </div>
+                <div class="lollipop-chart" role="list" aria-label="টিউশন বিশ্লেষণ">
+                  ${series
+                    .map((bar, idx) => {
+                      const pct = Math.max(16, Math.round((bar.count / maxVal) * 100));
+                      const stemPx = Math.round((pct / 100) * 104);
+                      const active = idx === state.activeBarIdx;
+                      return `
+                        <div class="lolli-col ${active ? 'is-active' : ''}" data-bar-idx="${idx}" role="listitem" title="${escHtml(bar.label)}: ${toBn(bar.count)}">
+                          <span class="lolli-tip">${escHtml(bar.label)} · ${toBn(bar.count)}</span>
+                          <div class="lolli-track">
+                            <span class="lolli-dot"></span>
+                            <span class="lolli-stem" style="height:${stemPx}px;"></span>
+                          </div>
+                          <span class="lolli-node">${escHtml(bar.short)}</span>
+                        </div>
+                      `;
+                    })
+                    .join('')}
+                </div>
+              </div>
+            </section>
+
+            <!-- Top-Right: Recent Tuitions Accordion -->
+            <section class="bento-card">
+              <div class="card-header">
+                <h2 class="card-title">সাম্প্রতিক টিউশন</h2>
+                <button type="button" class="link-subtle" data-tab="tuitions">সব দেখুন</button>
+              </div>
+              <div class="project-list">
+                ${
+                  recentTuitions.length
+                    ? recentTuitions
+                        .map((item, i) => {
+                          const isOpen = String(state.openTuitionId) === String(item.id);
+                          const tone = iconTones[i % iconTones.length];
+                          const salaryStr = item.negotiable ? 'আলোচনা সাপেক্ষে' : `৳${toBn(item.salary || 0)}/মাস`;
+                          return `
+                            <article class="project-item ${isOpen ? 'is-open' : ''}">
+                              <div class="project-head" data-toggle-tuition="${escHtml(item.id)}">
+                                <div class="project-main">
+                                  <span class="app-icon ${tone}">${IC.book}</span>
+                                  <div style="min-width:0;">
+                                    <div class="project-title-row">
+                                      <span class="project-title">${escHtml(item.classLevel || 'টিউশন')}</span>
+                                      ${statusPill(item.status)}
+                                    </div>
+                                    <div class="project-rate">${salaryStr}</div>
+                                  </div>
+                                </div>
+                                <button type="button" class="icon-circle is-muted" aria-label="বিস্তারিত দেখুন">${isOpen ? IC.chevUp : IC.chevDown}</button>
+                              </div>
+
+                              <div class="project-detail">
+                                <div class="tag-row">
+                                  ${(item.subjects || []).slice(0, 3).map((s) => `<span class="soft-tag">${escHtml(s)}</span>`).join('')}
+                                  <span class="soft-tag">${escHtml(item.id)}</span>
+                                </div>
+                                <p class="project-desc">পোস্টদাতা: ${escHtml(item.guardianName || 'অভিভাবক')} — ${escHtml(item.area || 'চট্টগ্রাম')} এলাকায় টিউটর প্রয়োজন।</p>
+                                <div class="meta-inline">
+                                  <span>${IC.pin} ${escHtml(item.area || 'চট্টগ্রাম')}</span>
+                                  <span>${IC.phone} ${escHtml(item.guardianPhone || 'নম্বর নেই')}</span>
+                                </div>
+                                <div class="action-row">
+                                  ${item.status !== 'প্রকাশিত' ? `<button type="button" class="btn btn-dark btn-sm" data-t-status="${escHtml(item.id)}:প্রকাশিত">অনুমোদন</button>` : ''}
+                                  ${item.status !== 'প্রত্যাখ্যাত' ? `<button type="button" class="btn btn-ghost btn-sm" data-t-status="${escHtml(item.id)}:প্রত্যাখ্যাত">বাতিল</button>` : ''}
+                                  <button type="button" class="btn btn-danger btn-sm" data-t-delete="${escHtml(item.id)}">মুছুন</button>
+                                </div>
+                              </div>
+                            </article>
+                          `;
+                        })
+                        .join('')
+                    : `<div class="empty-state">এখনো কোনো টিউশন পোস্ট নেই।</div>`
+                }
+              </div>
+            </section>
+          </div>
+
+          <div class="bento-bottom">
+            <!-- Bottom-Left: Tutor Quick Verification (Reference "Let's Connect") -->
+            <section class="bento-card">
+              <div class="card-header">
+                <h2 class="card-title">টিউটর যাচাই</h2>
+                <button type="button" class="link-subtle" data-tab="tutors">সব দেখুন</button>
+              </div>
+              <div class="connect-list">
+                ${
+                  quickTutors.length
+                    ? quickTutors
+                        .map(
+                          (t) => `
+                          <div class="connect-row">
+                            <div class="connect-left">
+                              <span class="avatar">${renderAvatar(t.avatar, t.name)}</span>
+                              <div style="min-width:0;">
+                                <div class="connect-name-line">
+                                  <span class="connect-name">${escHtml(t.name)}</span>
+                                  <span class="status-pill ${t.verified ? 'status-pill--blue' : 'status-pill--coral'}">${t.verified ? 'যাচাইকৃত' : 'অযাচাইকৃত'}</span>
+                                </div>
+                                <div class="connect-role">${escHtml(t.institution || t.area || 'চট্টগ্রাম')}</div>
+                              </div>
+                            </div>
+                            <button type="button" class="icon-circle ${t.verified ? 'is-done' : 'is-muted'}" data-tutor-verify="${escHtml(t.id)}" title="${t.verified ? 'যাচাই সরান' : 'যাচাই করুন'}" aria-label="${t.verified ? 'যাচাই সরান' : 'যাচাই করুন'}">
+                              ${t.verified ? IC.check : IC.plus}
+                            </button>
+                          </div>
+                        `
+                        )
+                        .join('')
+                    : `<div class="empty-state" style="padding:18px 8px;">কোনো টিউটর প্রোফাইল নেই।</div>`
+                }
+              </div>
+            </section>
+
+            <!-- Bottom-Center: Halftone Sync Card (Reference "Unlock Premium Features") -->
+            <section class="bento-card sync-card">
+              <div class="sync-card-inner">
+                <div>
+                  <h3>Google Sheets সিঙ্ক</h3>
+                  <p>${state.liveConnected ? 'লাইভ ডেটাবেস সংযুক্ত আছে। যেকোনো সময় সর্বশেষ টিউশন ও টিউটর ডেটা আপডেট করুন।' : 'লোকাল মোড চালু আছে। লাইভ সিঙ্ক চালু করতে Apps Script সংযোগ যাচাই করুন।'}</p>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                  <button type="button" class="sync-cta" id="cardSyncBtn">
+                    <span>${state.syncing ? 'সিঙ্ক হচ্ছে...' : 'এখনই সিঙ্ক করুন'}</span>
+                    <span>${IC.chevRight}</span>
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Bottom-Right: Segmented Tick Progress (Reference "Proposal Progress") -->
+            <section class="bento-card">
+              <div class="card-header">
+                <h2 class="card-title">প্ল্যাটফর্ম অগ্রগতি</h2>
+                <span style="display:inline-flex;align-items:center;gap:6px;font-size:0.8rem;color:var(--ink-soft);font-weight:600;">
+                  ${IC.calendar} ${todayLabel}
+                </span>
+              </div>
+              <div class="progress-grid">
+                <div class="progress-col">
+                  <div>
+                    <div class="progress-label">মোট টিউশন</div>
+                    <div class="progress-val">${toBn(totalTuitions)}</div>
+                  </div>
+                  <div class="tick-bar">${renderTicks(totalTuitions, denomProgress, '')}</div>
+                </div>
+                <div class="progress-col progress-col--coral">
+                  <div>
+                    <div class="progress-label">অপেক্ষমাণ</div>
+                    <div class="progress-val">${toBn(pendingCount)}</div>
+                  </div>
+                  <div class="tick-bar">${renderTicks(pendingCount, denomProgress, 'coral')}</div>
+                </div>
+                <div class="progress-col progress-col--dark">
+                  <div>
+                    <div class="progress-label">যাচাইকৃত টিউটর</div>
+                    <div class="progress-val">${toBn(verifiedTutors)}</div>
+                  </div>
+                  <div class="tick-bar">${renderTicks(verifiedTutors, denomProgress, 'dark')}</div>
+                </div>
+              </div>
+            </section>
+          </div>
+        `;
+      };
+
+      /* ---------- Render Dashboard ---------- */
+      const renderDashboard = () => {
+        const root = document.getElementById('adminRoot');
+        const q = state.search.trim().toLowerCase();
         let bodyHtml = '';
 
-        if (state.tab === 'tuitions') {
+        if (state.tab === 'overview') {
+          bodyHtml = renderOverviewBento();
+        } else if (state.tab === 'tuitions') {
           const filtered = state.tuitions.filter((t) => {
             if (state.statusFilter !== 'all' && t.status !== state.statusFilter) return false;
             if (!q) return true;
@@ -616,37 +1798,47 @@
             return hay.includes(q);
           });
           bodyHtml = `
-            <div class="card">
-              <div class="card-head">
-                <h2>টিউশন পোস্ট মডারেশন (${toBn(filtered.length)})</h2>
+            <section class="bento-card">
+              <div class="card-header">
+                <div>
+                  <h1 class="card-title is-hero">টিউশন পোস্ট মডারেশন</h1>
+                  <p class="card-sub">মোট ${toBn(filtered.length)}টি পোস্ট প্রদর্শিত হচ্ছে</p>
+                </div>
+                <button type="button" class="link-subtle" data-tab="overview">← ওভারভিউ</button>
               </div>
               <div class="toolbar">
-                <input class="input" id="adminSearchInput" type="search" style="flex:1 1 220px;" placeholder="আইডি, এলাকা, বিষয় বা অভিভাবকের নাম খুঁজুন..." value="${escHtml(state.search)}" />
-                <select id="adminStatusFilter">
+                <div class="search-field">
+                  ${IC.search}
+                  <input class="input" id="adminSearchInput" type="search" placeholder="আইডি, এলাকা, বিষয় বা অভিভাবকের নাম খুঁজুন..." value="${escHtml(state.search)}" />
+                </div>
+                <select class="select-box" id="adminStatusFilter" aria-label="স্ট্যাটাস ফিল্টার">
                   <option value="all" ${state.statusFilter === 'all' ? 'selected' : ''}>সব স্ট্যাটাস</option>
                   <option value="পর্যালোচনায় আছে" ${state.statusFilter === 'পর্যালোচনায় আছে' ? 'selected' : ''}>পর্যালোচনায় আছে</option>
                   <option value="প্রকাশিত" ${state.statusFilter === 'প্রকাশিত' ? 'selected' : ''}>প্রকাশিত</option>
                   <option value="প্রত্যাখ্যাত" ${state.statusFilter === 'প্রত্যাখ্যাত' ? 'selected' : ''}>প্রত্যাখ্যাত</option>
                 </select>
               </div>
-              <div class="row-list">
+              <div class="list-stack">
                 ${
                   filtered.length
                     ? filtered
                         .map(
                           (item) => `
-                          <div class="item-row">
-                            <div class="item-left">
+                          <div class="data-row">
+                            <div class="data-row-left">
                               <span class="avatar">${renderAvatar(item.authorAvatar, item.guardianName || 'অ')}</span>
-                              <div>
-                                <div class="item-title">${escHtml(item.classLevel)} · ${escHtml((item.subjects || []).join(', '))} <span style="color:var(--ink-muted);font-weight:600;">(${escHtml(item.id)})</span></div>
-                                <div class="item-sub">${escHtml(item.area)}, চট্টগ্রাম · পোস্টদাতা: ${escHtml(item.guardianName)} (${escHtml(item.guardianPhone || 'নম্বর নেই')}) · ${item.negotiable ? 'আলোচনা সাপেক্ষে' : `৳${toBn(item.salary || 0)}/মাস`}</div>
+                              <div style="min-width:0;">
+                                <div class="data-title">
+                                  <span>${escHtml(item.classLevel)} · ${escHtml((item.subjects || []).join(', '))}</span>
+                                  ${statusPill(item.status)}
+                                  <span class="soft-tag">${escHtml(item.id)}</span>
+                                </div>
+                                <div class="data-sub">${escHtml(item.area)}, চট্টগ্রাম · পোস্টদাতা: ${escHtml(item.guardianName)} (${escHtml(item.guardianPhone || 'নম্বর নেই')}) · ${item.negotiable ? 'আলোচনা সাপেক্ষে' : `৳${toBn(item.salary || 0)}/মাস`}</div>
                               </div>
                             </div>
-                            <div class="item-actions">
-                              ${statusBadge(item.status)}
-                              ${item.status !== 'প্রকাশিত' ? `<button type="button" class="btn btn-primary btn-sm" data-t-status="${escHtml(item.id)}:প্রকাশিত">অনুমোদন</button>` : ''}
-                              ${item.status !== 'প্রত্যাখ্যাত' ? `<button type="button" class="btn btn-outline btn-sm" data-t-status="${escHtml(item.id)}:প্রত্যাখ্যাত">বাতিল</button>` : ''}
+                            <div class="data-actions">
+                              ${item.status !== 'প্রকাশিত' ? `<button type="button" class="btn btn-dark btn-sm" data-t-status="${escHtml(item.id)}:প্রকাশিত">অনুমোদন</button>` : ''}
+                              ${item.status !== 'প্রত্যাখ্যাত' ? `<button type="button" class="btn btn-ghost btn-sm" data-t-status="${escHtml(item.id)}:প্রত্যাখ্যাত">বাতিল</button>` : ''}
                               <button type="button" class="btn btn-danger btn-sm" data-t-delete="${escHtml(item.id)}">মুছুন</button>
                             </div>
                           </div>
@@ -656,7 +1848,7 @@
                     : `<div class="empty-state">কোনো টিউশন পোস্ট পাওয়া যায়নি।</div>`
                 }
               </div>
-            </div>
+            </section>
           `;
         } else if (state.tab === 'tutors') {
           const filtered = state.tutors.filter((t) => {
@@ -665,30 +1857,41 @@
             return hay.includes(q);
           });
           bodyHtml = `
-            <div class="card">
-              <div class="card-head">
-                <h2>টিউটর ডিরেক্টরি ও ভেরিফিকেশন (${toBn(filtered.length)})</h2>
+            <section class="bento-card">
+              <div class="card-header">
+                <div>
+                  <h1 class="card-title is-hero">টিউটর ডিরেক্টরি ও ভেরিফিকেশন</h1>
+                  <p class="card-sub">মোট ${toBn(filtered.length)}জন টিউটর</p>
+                </div>
+                <button type="button" class="link-subtle" data-tab="overview">← ওভারভিউ</button>
               </div>
               <div class="toolbar">
-                <input class="input" id="adminSearchInput" type="search" style="flex:1 1 240px;" placeholder="টিউটরের নাম, বিশ্ববিদ্যালয়, এলাকা বা ফোন খুঁজুন..." value="${escHtml(state.search)}" />
+                <div class="search-field">
+                  ${IC.search}
+                  <input class="input" id="adminSearchInput" type="search" placeholder="টিউটরের নাম, বিশ্ববিদ্যালয়, এলাকা বা ফোন খুঁজুন..." value="${escHtml(state.search)}" />
+                </div>
               </div>
-              <div class="row-list">
+              <div class="list-stack">
                 ${
                   filtered.length
                     ? filtered
                         .map(
                           (t) => `
-                          <div class="item-row">
-                            <div class="item-left">
+                          <div class="data-row">
+                            <div class="data-row-left">
                               <span class="avatar">${renderAvatar(t.avatar, t.name)}</span>
-                              <div>
-                                <div class="item-title">${escHtml(t.name)} ${t.verified ? '<span class="badge badge--ok">✓ যাচাইকৃত</span>' : '<span class="badge badge--neutral">অযাচাইকৃত</span>'}</div>
-                                <div class="item-sub">${escHtml(t.institution || 'প্রতিষ্ঠান উল্লেখ নেই')} · ${escHtml(t.area || 'চট্টগ্রাম')} · ${escHtml(t.phone || 'নম্বর নেই')} · ৳${toBn(t.salary || 0)}/মাস</div>
+                              <div style="min-width:0;">
+                                <div class="data-title">
+                                  <span>${escHtml(t.name)}</span>
+                                  <span class="status-pill ${t.verified ? 'status-pill--blue' : 'status-pill--muted'}">${t.verified ? 'যাচাইকৃত' : 'অযাচাইকৃত'}</span>
+                                  ${t.available === false ? `<span class="status-pill status-pill--coral">অনুপলব্ধ</span>` : ''}
+                                </div>
+                                <div class="data-sub">${escHtml(t.institution || 'প্রতিষ্ঠান উল্লেখ নেই')} · ${escHtml(t.area || 'চট্টগ্রাম')} · ${escHtml(t.phone || 'নম্বর নেই')} · ৳${toBn(t.salary || 0)}/মাস</div>
                               </div>
                             </div>
-                            <div class="item-actions">
-                              <button type="button" class="btn btn-primary btn-sm" data-tutor-verify="${escHtml(t.id)}">${t.verified ? 'যাচাই সরান' : '✓ যাচাই করুন'}</button>
-                              <button type="button" class="btn btn-outline btn-sm" data-tutor-avail="${escHtml(t.id)}">${t.available === false ? 'উপলব্ধ করুন' : 'অনুপলব্ধ'}</button>
+                            <div class="data-actions">
+                              <button type="button" class="btn ${t.verified ? 'btn-ghost' : 'btn-sun'} btn-sm" data-tutor-verify="${escHtml(t.id)}">${t.verified ? 'যাচাই সরান' : 'যাচাই করুন'}</button>
+                              <button type="button" class="btn btn-ghost btn-sm" data-tutor-avail="${escHtml(t.id)}">${t.available === false ? 'উপলব্ধ করুন' : 'অনুপলব্ধ'}</button>
                               <button type="button" class="btn btn-danger btn-sm" data-tutor-delete="${escHtml(t.id)}">মুছুন</button>
                             </div>
                           </div>
@@ -698,7 +1901,7 @@
                     : `<div class="empty-state">কোনো টিউটর পাওয়া যায়নি।</div>`
                 }
               </div>
-            </div>
+            </section>
           `;
         } else if (state.tab === 'users') {
           const filtered = state.users.filter((u) => {
@@ -707,25 +1910,35 @@
             return hay.includes(q);
           });
           bodyHtml = `
-            <div class="card">
-              <div class="card-head">
-                <h2>নিবন্ধিত ব্যবহারকারী (${toBn(filtered.length)})</h2>
+            <section class="bento-card">
+              <div class="card-header">
+                <div>
+                  <h1 class="card-title is-hero">নিবন্ধিত ব্যবহারকারী</h1>
+                  <p class="card-sub">মোট ${toBn(filtered.length)}জন সদস্য</p>
+                </div>
+                <button type="button" class="link-subtle" data-tab="overview">← ওভারভিউ</button>
               </div>
               <div class="toolbar">
-                <input class="input" id="adminSearchInput" type="search" style="flex:1 1 240px;" placeholder="নাম, ফোন, Gmail বা এলাকা খুঁজুন..." value="${escHtml(state.search)}" />
+                <div class="search-field">
+                  ${IC.search}
+                  <input class="input" id="adminSearchInput" type="search" placeholder="নাম, ফোন, Gmail বা এলাকা খুঁজুন..." value="${escHtml(state.search)}" />
+                </div>
               </div>
-              <div class="row-list">
+              <div class="list-stack">
                 ${
                   filtered.length
                     ? filtered
                         .map(
                           (u) => `
-                          <div class="item-row">
-                            <div class="item-left">
+                          <div class="data-row">
+                            <div class="data-row-left">
                               <span class="avatar">${renderAvatar(u.avatar, u.name)}</span>
-                              <div>
-                                <div class="item-title">${escHtml(u.name || 'নামহীন')} <span class="badge ${u.role === 'tutor' ? 'badge--ok' : 'badge--neutral'}">${u.role === 'tutor' ? 'টিউটর' : 'অভিভাবক / শিক্ষার্থী'}</span></div>
-                                <div class="item-sub">${escHtml(u.phone || 'ফোন নেই')} ${u.email ? `· ${escHtml(u.email)}` : ''} · ${escHtml(u.area || 'চট্টগ্রাম')} · লগইন: ${u.authProvider === 'gmail-password' ? 'Gmail ও পাসওয়ার্ড' : 'Gmail OTP'}</div>
+                              <div style="min-width:0;">
+                                <div class="data-title">
+                                  <span>${escHtml(u.name || 'নামহীন')}</span>
+                                  <span class="status-pill ${u.role === 'tutor' ? 'status-pill--dark' : 'status-pill--muted'}">${u.role === 'tutor' ? 'টিউটর' : 'অভিভাবক / শিক্ষার্থী'}</span>
+                                </div>
+                                <div class="data-sub">${escHtml(u.phone || 'ফোন নেই')} ${u.email ? `· ${escHtml(u.email)}` : ''} · ${escHtml(u.area || 'চট্টগ্রাম')} · লগইন: ${u.authProvider === 'gmail-password' ? 'Gmail ও পাসওয়ার্ড' : 'Gmail OTP'}</div>
                               </div>
                             </div>
                           </div>
@@ -735,59 +1948,61 @@
                     : `<div class="empty-state">এখনো কোনো নিবন্ধিত ব্যবহারকারী নেই।</div>`
                 }
               </div>
-            </div>
+            </section>
           `;
         } else {
           bodyHtml = `
-            <div class="card">
-              <div class="card-head">
-                <h2>Google Sheets (Apps Script) সংযোগ সেটিংস</h2>
-              </div>
-              <form id="adminConfigForm">
-                <div class="field">
-                  <label for="cfgScriptUrl">Google Apps Script Web App URL</label>
-                  <input class="input" id="cfgScriptUrl" type="url" placeholder="Deploy করা Apps Script Web App URL এখানে পেস্ট করুন" value="${escHtml(config.scriptUrl)}" />
+            <div class="settings-grid">
+              <section class="bento-card">
+                <div class="card-header">
+                  <div>
+                    <h1 class="card-title is-hero">Google Sheets সংযোগ</h1>
+                    <p class="card-sub">Apps Script Web App URL ও সিক্রেট কোড পরিচালনা করুন</p>
+                  </div>
                 </div>
-                <div class="field">
-                  <label for="cfgSecret">অ্যাডমিন সিক্রেট কোড (Apps Script-এর ADMIN_SECRET-এর সাথে মিলতে হবে)</label>
-                  <input class="input" id="cfgSecret" type="password" autocomplete="new-password" placeholder="অপরিবর্তিত রাখতে ফাঁকা রাখুন" />
+                <form id="adminConfigForm">
+                  <div class="field">
+                    <label for="cfgScriptUrl">Google Apps Script Web App URL</label>
+                    <input class="input" id="cfgScriptUrl" type="url" placeholder="Deploy করা Apps Script Web App URL এখানে পেস্ট করুন" value="${escHtml(config.scriptUrl)}" />
+                  </div>
+                  <div class="field">
+                    <label for="cfgSecret">অ্যাডমিন সিক্রেট কোড (Apps Script-এর ADMIN_SECRET-এর সাথে মিলতে হবে)</label>
+                    <input class="input" id="cfgSecret" type="password" autocomplete="new-password" placeholder="অপরিবর্তিত রাখতে ফাঁকা রাখুন" />
+                  </div>
+                  <div class="action-row" style="margin-top:16px;">
+                    <button type="submit" class="btn btn-sun">সেটিংস সংরক্ষণ ও সিঙ্ক করুন</button>
+                    <button type="button" class="btn btn-dark" id="pushLocalToSheetsBtn">লোকাল ডেটা আপলোড করুন</button>
+                  </div>
+                </form>
+              </section>
+
+              <section class="bento-card sync-card">
+                <div class="sync-card-inner">
+                  <div>
+                    <h3>কানেক্ট করার ৩টি ধাপ</h3>
+                    <ol class="guide-list">
+                      <li>Google Drive-এ নতুন <strong>Google Sheet</strong> খুলে <strong>Extensions → Apps Script</strong> ওপেন করুন।</li>
+                      <li><code>apps-script-backend.gs</code> কোড পেস্ট করে <strong>Deploy → Web app</strong> সিলেক্ট করুন (Execute as: <em>Me</em>, Access: <em>Anyone</em>)।</li>
+                      <li>প্রাপ্ত <strong>Web App URL</strong>-টি বাম পাশের ঘরে সেভ করুন এবং <code>index.html</code>-এর <code>APPS_SCRIPT_URL</code>-এ বসিয়ে দিন।</li>
+                    </ol>
+                  </div>
                 </div>
-                <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
-                  <button type="submit" class="btn btn-primary">সেটিংস সংরক্ষণ ও সিঙ্ক করুন</button>
-                  <button type="button" class="btn btn-dark" id="pushLocalToSheetsBtn">লোকাল ডেটা Google Sheets-এ আপলোড করুন</button>
-                </div>
-              </form>
-            </div>
-            <div class="guide-box">
-              <strong>Google Sheets কানেক্ট করার ৩টি সহজ ধাপ:</strong>
-              <ol>
-                <li>Google Drive-এ একটি নতুন <strong>Google Sheet</strong> খুলুন → মেনু থেকে <strong>Extensions → Apps Script</strong> ওপেন করুন।</li>
-                <li>আপনার ফোল্ডারের <code>apps-script-backend.gs</code> কোডটি কপি করে পেস্ট করুন → <strong>Deploy → New deployment → Web app</strong> সিলেক্ট করুন (Execute as: <em>Me</em>, Who has access: <em>Anyone</em>)।</li>
-                <li>প্রাপ্ত <strong>Web App URL</strong>-টি উপরের ঘরে পেস্ট করে সেভ করুন এবং একই URL <code>index.html</code>-এর <code>APPS_SCRIPT_URL</code>-এ বসিয়ে দিন।</li>
-              </ol>
+              </section>
             </div>
           `;
         }
 
-        root.innerHTML = `
-          <div class="wrap main-pad">
-            <div class="kpi-grid">
-              <div class="kpi-card"><strong>${toBn(pendingCount)}</strong><span>অনুমোদনের অপেক্ষায়</span></div>
-              <div class="kpi-card"><strong>${toBn(publishedCount)}</strong><span>প্রকাশিত টিউশন</span></div>
-              <div class="kpi-card"><strong>${toBn(state.tutors.length)} <small style="font-size:0.8rem;color:var(--ok);">(${toBn(verifiedTutors)} ✓)</small></strong><span>মোট টিউটর</span></div>
-              <div class="kpi-card"><strong>${toBn(state.users.length)}</strong><span>নিবন্ধিত ব্যবহারকারী</span></div>
-            </div>
+        root.innerHTML = `<div class="shell main-space">${bodyHtml}</div>`;
 
-            <div class="tabs-bar" role="tablist">
-              <button type="button" class="tab-btn ${state.tab === 'tuitions' ? 'is-active' : ''}" data-tab="tuitions">টিউশন মডারেশন</button>
-              <button type="button" class="tab-btn ${state.tab === 'tutors' ? 'is-active' : ''}" data-tab="tutors">টিউটর ভেরিফিকেশন</button>
-              <button type="button" class="tab-btn ${state.tab === 'users' ? 'is-active' : ''}" data-tab="users">ব্যবহারকারী</button>
-              <button type="button" class="tab-btn ${state.tab === 'settings' ? 'is-active' : ''}" data-tab="settings">Google Sheets সেটিংস</button>
-            </div>
-
-            ${bodyHtml}
-          </div>
-        `;
+        /* ---------- Bind Dynamic Controls ---------- */
+        const modeSel = document.getElementById('trackerModeSelect');
+        if (modeSel) {
+          modeSel.addEventListener('change', (e) => {
+            state.trackerMode = e.target.value;
+            state.activeBarIdx = 0;
+            renderDashboard();
+          });
+        }
 
         const searchEl = document.getElementById('adminSearchInput');
         if (searchEl) {
@@ -801,6 +2016,7 @@
             }
           });
         }
+
         const statusEl = document.getElementById('adminStatusFilter');
         if (statusEl) {
           statusEl.addEventListener('change', (e) => {
@@ -815,7 +2031,10 @@
             e.preventDefault();
             config.scriptUrl = document.getElementById('cfgScriptUrl').value.trim();
             const newSecret = document.getElementById('cfgSecret').value.trim();
-            if (newSecret) { config.adminSecret = newSecret; sessionStorage.setItem(K_ADMIN_AUTH, newSecret); }
+            if (newSecret) {
+              config.adminSecret = newSecret;
+              sessionStorage.setItem(K_ADMIN_AUTH, newSecret);
+            }
             saveJSON(K_ADMIN_CFG, { scriptUrl: config.scriptUrl });
             if (config.scriptUrl) {
               const ok = await apiGetSync();
@@ -862,12 +2081,26 @@
         }
       };
 
+      /* ---------- Delegated Event Handlers ---------- */
       document.addEventListener('click', async (e) => {
         const tabBtn = e.target.closest('[data-tab]');
         if (tabBtn) {
           state.tab = tabBtn.dataset.tab;
           state.search = '';
           render();
+          return;
+        }
+        const barCol = e.target.closest('[data-bar-idx]');
+        if (barCol) {
+          state.activeBarIdx = Number(barCol.dataset.barIdx) || 0;
+          renderDashboard();
+          return;
+        }
+        const toggleT = e.target.closest('[data-toggle-tuition]');
+        if (toggleT) {
+          const id = toggleT.dataset.toggleTuition;
+          state.openTuitionId = String(state.openTuitionId) === String(id) ? null : id;
+          renderDashboard();
           return;
         }
         const tStatus = e.target.closest('[data-t-status]');
@@ -896,7 +2129,7 @@
           await deleteTutor(td.dataset.tutorDelete);
           return;
         }
-        if (e.target.closest('#syncNowBtn')) {
+        if (e.target.closest('#syncNowBtn') || e.target.closest('#cardSyncBtn')) {
           const ok = await apiGetSync();
           render();
           if (ok) showToast('Google Sheets থেকে সর্বশেষ ডেটা সিঙ্ক হয়েছে!');
@@ -906,7 +2139,7 @@
         if (e.target.closest('#adminLogoutBtn')) {
           state.authed = false;
           sessionStorage.removeItem(K_ADMIN_AUTH);
-        config.adminSecret = '';
+          config.adminSecret = '';
           showToast('অ্যাডমিন সেশন লগ-আউট হয়েছে');
           render();
         }
