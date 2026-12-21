@@ -4090,6 +4090,371 @@ button, a, .subject-card, .tutor-mini-card, .tuition-strip-card, .role-radio-car
     will-change: auto !important;
   }
 }
+
+/* ===== Profile Update & Avatar Photo Styles ===== */
+.avatar,
+.user-pill-avatar {
+  overflow: hidden;
+}
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: inherit;
+}
+.profile-summary-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 16px 20px;
+  margin-bottom: 18px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(32, 32, 32, 0.08);
+  box-shadow: 0 4px 16px rgba(32, 32, 32, 0.05);
+}
+.profile-summary-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.profile-summary-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FFEE32, #FFD100);
+  color: #202020;
+  font-weight: 700;
+  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  border: 2px solid rgba(32, 32, 32, 0.12);
+}
+.profile-summary-meta h2 {
+  margin: 0 0 3px;
+  font-size: 1.08rem;
+  color: var(--deep-navy, #202020);
+  line-height: 1.3;
+}
+.profile-summary-meta p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-muted, #555);
+}
+.profile-completion-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: rgba(255, 238, 50, 0.35);
+  color: #202020;
+  border: 1px solid rgba(32, 32, 32, 0.12);
+}
+.profile-edit-card {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(32, 32, 32, 0.08);
+  border-radius: 18px;
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 16px rgba(32, 32, 32, 0.05);
+}
+.profile-edit-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(32, 32, 32, 0.08);
+}
+.profile-edit-head h2 {
+  margin: 0 0 4px;
+  font-size: 1.15rem;
+  color: var(--deep-navy, #202020);
+}
+.profile-edit-head p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-muted, #555);
+}
+.profile-avatar-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(214, 214, 214, 0.18);
+  border: 1px dashed rgba(32, 32, 32, 0.18);
+  margin-bottom: 18px;
+}
+.profile-avatar-preview {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FFEE32, #FFD100);
+  color: #202020;
+  font-size: 1.45rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  border: 2px solid #202020;
+}
+.profile-avatar-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.profile-avatar-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.profile-avatar-hint {
+  font-size: 0.78rem;
+  color: var(--ink-muted, #555);
+}
+.profile-section-label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #202020;
+  margin: 16px 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(32, 32, 32, 0.07);
+}
+.profile-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 14px;
+}
+.profile-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.profile-field--full {
+  grid-column: 1 / -1;
+}
+.profile-field label {
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: #202020;
+}
+.profile-field input[type='text'],
+.profile-field input[type='tel'],
+.profile-field input[type='email'],
+.profile-field input[type='number'],
+.profile-field select,
+.profile-field textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(32, 32, 32, 0.16);
+  background: #ffffff;
+  color: #202020;
+  font-family: inherit;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.profile-field input:focus,
+.profile-field select:focus,
+.profile-field textarea:focus {
+  border-color: #202020;
+  box-shadow: 0 0 0 3px rgba(255, 238, 50, 0.4);
+}
+.profile-field textarea {
+  min-height: 78px;
+  resize: vertical;
+}
+.profile-chips-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.profile-chip {
+  appearance: none;
+  border: 1px solid rgba(32, 32, 32, 0.16);
+  background: #ffffff;
+  color: #333533;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.81rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+  touch-action: manipulation;
+}
+.profile-chip:hover {
+  border-color: #202020;
+}
+.profile-chip.is-selected {
+  background: #FFEE32;
+  border-color: #202020;
+  color: #202020;
+  font-weight: 700;
+}
+.profile-checks-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 22px;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 238, 50, 0.14);
+  border: 1px solid rgba(32, 32, 32, 0.08);
+}
+.profile-check-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #202020;
+  cursor: pointer;
+}
+.profile-check-item input {
+  width: 17px;
+  height: 17px;
+  accent-color: #202020;
+}
+.profile-save-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(32, 32, 32, 0.08);
+}
+.profile-saved-note {
+  font-size: 0.82rem;
+  color: #2e6f40;
+  font-weight: 600;
+}
+@media (max-width: 680px) {
+  .profile-form-grid {
+    grid-template-columns: 1fr;
+  }
+  .profile-edit-card {
+    padding: 15px;
+  }
+  .profile-summary-strip {
+    padding: 14px;
+  }
+}
+
+/* ===== Post Author Avatar & Continue with Google ===== */
+.post-author-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+.post-author-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FFEE32, #FFD100);
+  color: #202020;
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1.5px solid rgba(32, 32, 32, 0.14);
+}
+.post-author-avatar--md {
+  width: 42px;
+  height: 42px;
+  font-size: 0.92rem;
+}
+.post-author-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-muted, #444);
+}
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0 12px;
+  color: var(--ink-muted, #666);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(32, 32, 32, 0.12);
+}
+.btn-google {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(32, 32, 32, 0.18);
+  background: #ffffff;
+  color: #202020;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  touch-action: manipulation;
+}
+.btn-google:hover {
+  background: #f8f8f6;
+  border-color: #202020;
+  box-shadow: 0 3px 10px rgba(32, 32, 32, 0.08);
+}
+.google-saved-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.google-account-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(32, 32, 32, 0.14);
+  background: #ffffff;
+  cursor: pointer;
+  font-family: inherit;
+}
+.google-account-row:hover {
+  border-color: #202020;
+  background: rgba(255, 238, 50, 0.16);
+}
   </style>
 </head>
 <body>
@@ -4111,8 +4476,7 @@ button, a, .subject-card, .tutor-mini-card, .tuition-strip-card, .role-radio-car
       </nav>
 
       <div class="header-actions" id="headerAuthSlot">
-        <button type="button" class="btn btn-outline btn-sm" data-nav="auth" data-auth-mode="login">লগইন</button>
-        <button type="button" class="btn btn-dark btn-sm" data-nav="auth" data-auth-mode="signup">রেজিস্ট্রেশন</button>
+        <button type="button" class="btn btn-dark btn-sm" data-nav="auth" data-auth-mode="login">লগইন</button>
       </div>
 
       <button type="button" class="menu-btn" id="menuBtn" aria-label="মেনু খুলুন" aria-expanded="false" aria-controls="mobileDrawer">
@@ -4657,6 +5021,248 @@ button, a, .subject-card, .tutor-mini-card, .tuition-strip-card, .role-radio-car
   const toBn = (n) => String(n).replace(/\d/g, (d) => ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'][Number(d)]);
   const fmtMoney = (n) => `৳${toBn(Number(n).toLocaleString('en-US'))}/মাস`;
   const getInitial = (name = '') => (name.trim() ? name.trim().slice(0, 2) : 'ই');
+  const escHtml = (str = '') =>
+    String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  const renderAvatarInner = (avatarUrl, fallbackText) =>
+    avatarUrl ? `<img src="${avatarUrl}" alt="" class="avatar-img" />` : escHtml(fallbackText);
+  const compressAvatarFile = (file, maxSize = 200) =>
+    new Promise((resolve, reject) => {
+      if (!file || !file.type || !file.type.startsWith('image/')) {
+        reject(new Error('invalid'));
+        return;
+      }
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('read'));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error('decode'));
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = maxSize;
+          canvas.height = maxSize;
+          const ctx = canvas.getContext('2d');
+          const side = Math.min(img.width, img.height);
+          const sx = Math.floor((img.width - side) / 2);
+          const sy = Math.floor((img.height - side) / 2);
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, maxSize, maxSize);
+          ctx.drawImage(img, sx, sy, side, side, 0, 0, maxSize, maxSize);
+          resolve(canvas.toDataURL('image/jpeg', 0.78));
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  const getProfileCompletion = (u, roleKey) => {
+    if (!u) return 0;
+    const sp = u.studentProfile || {};
+    const tp = u.tutorProfile || {};
+    const sharedChecks = [u.name, u.phone, u.avatar, u.area || u.thana, u.address, u.bio];
+    const roleChecks =
+      roleKey === 'tutor'
+        ? [tp.institution, tp.department, tp.experienceYears !== undefined && tp.experienceYears !== '', (tp.subjects || []).length, (tp.classes || []).length, tp.salary]
+        : [sp.guardianType, sp.studentClass, sp.schoolName, sp.curriculum];
+    const all = sharedChecks.concat(roleChecks);
+    const filled = all.filter((v) => Boolean(v)).length;
+    return Math.round((filled / all.length) * 100);
+  };
+  const GOOGLE_CLIENT_ID = '';
+  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwMyi6EkQfwEehxy0nD2LrKr2PvhGXLSu3v2Mg8jSHBEStB2EUez1CiywPc1X3TgJvm1w/exec';
+  const getActiveScriptUrl = () => {
+    if (APPS_SCRIPT_URL) return APPS_SCRIPT_URL;
+    try {
+      const cfg = JSON.parse(localStorage.getItem('ishkool_admin_config_v1') || '{}');
+      return cfg.scriptUrl || '';
+    } catch {
+      return '';
+    }
+  };
+  const pushToSheets = (action, data) => {
+    const url = getActiveScriptUrl();
+    if (!url || !data) return;
+    fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action, data })
+    }).catch(() => {});
+  };
+  const hydrateFromSheets = async () => {
+    const url = getActiveScriptUrl();
+    if (!url) return;
+    try {
+      const sep = url.includes('?') ? '&' : '?';
+      const res = await fetch(`${url}${sep}action=sync`);
+      const d = await res.json();
+      if (!d || !d.ok) return;
+      let changed = false;
+      if (Array.isArray(d.tuitions) && d.tuitions.length) {
+        tuitions = d.tuitions;
+        saveJSON(K_TUITIONS, tuitions);
+        changed = true;
+      }
+      if (Array.isArray(d.tutors) && d.tutors.length) {
+        tutors = d.tutors;
+        saveJSON(K_TUTORS, tutors);
+        changed = true;
+      }
+      if (Array.isArray(d.users) && d.users.length) {
+        users = d.users;
+        saveJSON(K_USERS, users);
+        changed = true;
+      }
+      if (changed) render();
+    } catch {
+      // silent offline fallback
+    }
+  };
+  const getPostAvatar = (item) => {
+    if (!item) return '';
+    if (item.authorAvatar) return item.authorAvatar;
+    const matchedUser = users.find(
+      (u) => (item.authorId && u.id === item.authorId) || (item.guardianPhone && u.phone === item.guardianPhone)
+    );
+    if (matchedUser?.avatar) return matchedUser.avatar;
+    const matchedTutor = tutors.find(
+      (t) => (item.guardianPhone && t.phone === item.guardianPhone) || (item.guardianName && t.name === item.guardianName)
+    );
+    return matchedTutor?.avatar || '';
+  };
+  const completeGoogleAuth = ({ name, email, avatar = '', role }) => {
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    const cleanName = String(name || '').trim() || cleanEmail.split('@')[0] || 'ইস্কুল ব্যবহারকারী';
+    const existing = users.find((u) => (u.email || '').toLowerCase() === cleanEmail);
+    const resolvedRole = existing ? existing.role : role || state.authRole || 'student';
+    const user = existing
+      ? { ...existing, name: existing.name || cleanName, email: cleanEmail, avatar: existing.avatar || avatar, authProvider: 'google', verified: true }
+      : {
+          id: `u-g-${Date.now()}`,
+          name: cleanName,
+          email: cleanEmail,
+          phone: '',
+          role: resolvedRole,
+          avatar,
+          authProvider: 'google',
+          verified: true,
+          area: 'খুলশী'
+        };
+    users = [user, ...users.filter((u) => u.id !== user.id && (u.email || '').toLowerCase() !== cleanEmail)];
+    currentUser = user;
+    state.dashTab = user.role === 'tutor' ? 'tutor' : 'student';
+    saveJSON(K_USERS, users);
+    saveJSON(K_USER, user);
+    pushToSheets('upsertUser', user);
+    state.authGateMsg = '';
+    closeModal();
+    showToast(`Google অ্যাকাউন্টে স্বাগতম, ${user.name}!`);
+    if (state.pendingAction) {
+      const fn = state.pendingAction;
+      state.pendingAction = null;
+      fn();
+    } else {
+      navigate('home');
+    }
+  };
+  const openGoogleAuthModal = () => {
+    const googleUsers = users.filter((u) => u.email);
+    const defaultRole = state.authRole || 'tutor';
+    openModal(`
+      <div class="modal-head">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>
+          <h2 style="margin:0;font-size:1.15rem;">Google দিয়ে চালিয়ে যান</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="বন্ধ করুন">✕</button>
+      </div>
+      ${
+        googleUsers.length
+          ? `<p style="font-size:0.84rem;color:var(--ink-muted);margin:0 0 10px;">আগের Google অ্যাকাউন্ট নির্বাচন করুন:</p>
+             <div class="google-saved-list">
+               ${googleUsers
+                 .slice(0, 4)
+                 .map(
+                   (gu) => `
+                   <button type="button" class="google-account-row" data-pick-google-email="${escHtml(gu.email)}">
+                     <span class="post-author-avatar post-author-avatar--md">${renderAvatarInner(gu.avatar, getInitial(gu.name))}</span>
+                     <div>
+                       <div style="font-weight:700;font-size:0.9rem;color:#202020;">${escHtml(gu.name)}</div>
+                       <div style="font-size:0.8rem;color:var(--ink-muted);">${escHtml(gu.email)} · ${gu.role === 'tutor' ? 'টিউটর' : 'অভিভাবক / শিক্ষার্থী'}</div>
+                     </div>
+                   </button>`
+                 )
+                 .join('')}
+             </div>`
+          : ''
+      }
+      <form id="googleContinueForm" class="form-grid">
+        <div class="field">
+          <label for="gAccountRole">অ্যাকাউন্টের ধরন</label>
+          <select id="gAccountRole" required>
+            <option value="tutor" ${defaultRole === 'tutor' ? 'selected' : ''}>টিউটর হিসেবে</option>
+            <option value="student" ${defaultRole === 'student' ? 'selected' : ''}>অভিভাবক / শিক্ষার্থী হিসেবে</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="gAccountName">আপনার নাম (Google অ্যাকাউন্ট)</label>
+          <input id="gAccountName" type="text" required placeholder="যেমন: মিসবাউর রহমান" />
+        </div>
+        <div class="field">
+          <label for="gAccountEmail">Gmail ঠিকানা</label>
+          <input id="gAccountEmail" type="email" required placeholder="আপনার Gmail ঠিকানা লিখুন" />
+        </div>
+        <button type="submit" class="btn btn-dark btn-block">Google অ্যাকাউন্ট দিয়ে চালিয়ে যান</button>
+      </form>
+    `);
+    modalPanel.querySelectorAll('[data-pick-google-email]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const picked = users.find((u) => (u.email || '').toLowerCase() === btn.dataset.pickGoogleEmail.toLowerCase());
+        if (picked) completeGoogleAuth(picked);
+      });
+    });
+    const gForm = document.getElementById('googleContinueForm');
+    if (gForm) {
+      gForm.addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        const name = document.getElementById('gAccountName').value.trim();
+        const email = document.getElementById('gAccountEmail').value.trim();
+        const role = document.getElementById('gAccountRole').value;
+        if (!email || !email.includes('@')) {
+          showToast('সঠিক Gmail ঠিকানা দিন');
+          return;
+        }
+        completeGoogleAuth({ name, email, role });
+      });
+    }
+  };
+  const startGoogleAuthFlow = () => {
+    const gObj = window['google'];
+    const gId = gObj && gObj['accounts'] && gObj['accounts']['id'];
+    if (GOOGLE_CLIENT_ID && gId) {
+      gId.initialize({
+        client_id: GOOGLE_CLIENT_ID,
+        callback: (resp) => {
+          try {
+            const payload = JSON.parse(atob(resp.credential.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+            completeGoogleAuth({
+              name: payload.name,
+              email: payload.email,
+              avatar: payload.picture || '',
+              role: state.authRole || 'student'
+            });
+          } catch {
+            openGoogleAuthModal();
+          }
+        }
+      });
+      gId.prompt();
+      return;
+    }
+    openGoogleAuthModal();
+  };
   const statusClass = (st) => {
     if (st === 'প্রকাশিত' || st === 'খোলা') return 'badge--published';
     if (st === 'শর্টলিস্টেড') return 'badge--shortlisted';
@@ -4727,9 +5333,9 @@ button, a, .subject-card, .tutor-mini-card, .tuition-strip-card, .role-radio-car
       const roleTxt = currentUser.role === 'tutor' ? 'টিউটর' : 'অভিভাবক / শিক্ষার্থী';
       headerAuthSlot.innerHTML = `
         <button type="button" class="user-account-pill" data-nav="dashboard">
-          <span class="user-pill-avatar">${getInitial(currentUser.name)}</span>
+          <span class="user-pill-avatar">${renderAvatarInner(currentUser.avatar, getInitial(currentUser.name))}</span>
           <span class="user-pill-meta">
-            <strong>${currentUser.name}</strong>
+            <strong>${escHtml(currentUser.name)}</strong>
             <span>${roleTxt}</span>
           </span>
         </button>
@@ -4740,12 +5346,10 @@ button, a, .subject-card, .tutor-mini-card, .tuition-strip-card, .role-radio-car
       `;
     } else {
       headerAuthSlot.innerHTML = `
-        <button type="button" class="btn btn-outline btn-sm" data-nav="auth" data-auth-mode="login">লগইন</button>
-        <button type="button" class="btn btn-dark btn-sm" data-nav="auth" data-auth-mode="signup">রেজিস্ট্রেশন</button>
+        <button type="button" class="btn btn-dark btn-sm" data-nav="auth" data-auth-mode="login">লগইন</button>
       `;
       mobileAuthSlot.innerHTML = `
-        <button type="button" class="btn btn-primary btn-block" data-nav="auth" data-auth-mode="signup">রেজিস্ট্রেশন করুন</button>
-        <button type="button" class="btn btn-outline btn-block" data-nav="auth" data-auth-mode="login">লগইন</button>
+        <button type="button" class="btn btn-dark btn-block" data-nav="auth" data-auth-mode="login">লগইন</button>
       `;
     }
   };
@@ -5129,6 +5733,12 @@ button, a, .subject-card, .tutor-mini-card, .tuition-strip-card, .role-radio-car
               `
             }
 
+            <div class="auth-divider"><span>অথবা</span></div>
+            <button type="button" class="btn-google" id="continueWithGoogleBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>
+              <span>Google দিয়ে চালিয়ে যান</span>
+            </button>
+
             <div class="auth-bottom-links">
               <span>${isSignup ? 'ইতিমধ্যে অ্যাকাউন্ট আছে?' : 'নতুন ব্যবহারকারী?'}
                 <button type="button" class="text-link" data-set-auth-mode="${isSignup ? 'login' : 'signup'}">${isSignup ? 'লগইন করুন' : 'রেজিস্ট্রেশন করুন'}</button>
@@ -5185,6 +5795,7 @@ button, a, .subject-card, .tutor-mini-card, .tuition-strip-card, .role-radio-car
         const user = { id: `u-${Date.now()}`, name, phone, role: state.authRole, verified: true, area: 'খুলশী' };
         users = [user, ...users.filter((u) => u.phone !== phone)];
         currentUser = user;
+        state.dashTab = user.role === 'tutor' ? 'tutor' : 'student';
         saveJSON(K_USERS, users);
         saveJSON(K_USER, user);
         generatedOTP = null;
@@ -5219,6 +5830,7 @@ button, a, .subject-card, .tutor-mini-card, .tuition-strip-card, .role-radio-car
           area: 'খুলশী'
         };
         currentUser = found;
+        state.dashTab = found.role === 'tutor' ? 'tutor' : 'student';
         saveJSON(K_USER, found);
         generatedOTP = null;
         state.authGateMsg = '';
@@ -5232,6 +5844,9 @@ button, a, .subject-card, .tutor-mini-card, .tuition-strip-card, .role-radio-car
         }
       });
     }
+
+    const googleBtn = document.getElementById('continueWithGoogleBtn');
+    if (googleBtn) googleBtn.addEventListener('click', startGoogleAuthFlow);
   };
 
   /* ---------- View 2: Homepage (Pages 1 & 2) ---------- */
@@ -5327,7 +5942,7 @@ button, a, .subject-card, .tutor-mini-card, .tuition-strip-card, .role-radio-car
                 (t) => `
                 <article class="tutor-mini-card reveal" data-open-tutor="${t.id}">
                   <div class="tutor-mini-head">
-                    <span class="avatar">${t.initials}</span>
+                    <span class="avatar">${renderAvatarInner(t.avatar, t.initials)}</span>
                     <div class="tutor-mini-info">
                       <h3>${t.name}</h3>
                       <p>${t.institution}</p>
@@ -5375,6 +5990,10 @@ button, a, .subject-card, .tutor-mini-card, .tuition-strip-card, .role-radio-car
                   <div class="tuition-strip-info">
                     <h3>${item.classLevel} · ${item.subjects.join(', ')}</h3>
                     <p>${item.area}, চট্টগ্রাম · সপ্তাহে ${toBn(item.daysPerWeek)} দিন</p>
+                    <div class="post-author-row">
+                      <span class="post-author-avatar">${renderAvatarInner(getPostAvatar(item), getInitial(item.guardianName || 'ই'))}</span>
+                      <span class="post-author-name">${escHtml(item.guardianName || 'পোস্টদাতা')}</span>
+                    </div>
                   </div>
                   <div class="tuition-strip-right">
                     <span class="salary-strong">${item.negotiable ? 'আলোচনা সাপেক্ষে' : fmtMoney(item.salary)}</span>
@@ -5685,7 +6304,7 @@ button, a, .subject-card, .tutor-mini-card, .tuition-strip-card, .role-radio-car
                           (t) => `
                         <article class="dir-card">
                           <div class="dir-card-main">
-                            <span class="avatar">${t.initials}</span>
+                            <span class="avatar">${renderAvatarInner(t.avatar, t.initials)}</span>
                             <div class="dir-card-info">
                               <div class="dir-title-row">
                                 <h3>${t.name}</h3>
@@ -5795,7 +6414,7 @@ button, a, .subject-card, .tutor-mini-card, .tuition-strip-card, .role-radio-car
 
           <div class="profile-hero-card">
             <div class="profile-hero-left">
-              <span class="avatar avatar--xl">${t.initials}</span>
+              <span class="avatar avatar--xl">${renderAvatarInner(t.avatar, t.initials)}</span>
               <div>
                 <div class="dir-title-row">
                   <h1 style="font-size:1.5rem;color:var(--deep-navy);">${t.name}</h1>
@@ -6104,6 +6723,10 @@ button, a, .subject-card, .tutor-mini-card, .tuition-strip-card, .role-radio-car
                               <span class="badge badge--open">খোলা</span>
                             </div>
                             <p class="dir-meta-sub">${item.area}, চট্টগ্রাম · ${item.postedAt} পোস্ট করা হয়েছে</p>
+                            <div class="post-author-row" style="margin:2px 0 8px;">
+                              <span class="post-author-avatar">${renderAvatarInner(getPostAvatar(item), getInitial(item.guardianName || 'ই'))}</span>
+                              <span class="post-author-name">${escHtml(item.guardianName || 'পোস্টদাতা')}</span>
+                            </div>
                             <div class="chip-row">
                               <span class="chip-tag">সপ্তাহে ${toBn(item.daysPerWeek)} দিন</span>
                               <span class="chip-tag">${item.mode}</span>
@@ -6254,7 +6877,13 @@ button, a, .subject-card, .tutor-mini-card, .tuition-strip-card, .role-radio-car
 
               <article class="info-card">
                 <h2>পোস্টদাতা</h2>
-                <p style="font-weight:700;color:var(--deep-navy);margin-bottom:12px;">অভিভাবক · ${item.guardianName}</p>
+                <div class="post-author-row" style="margin:0 0 14px;">
+                  <span class="post-author-avatar post-author-avatar--md">${renderAvatarInner(getPostAvatar(item), getInitial(item.guardianName || 'ই'))}</span>
+                  <div>
+                    <div style="font-weight:700;color:var(--deep-navy);">${escHtml(item.guardianName)}</div>
+                    <div style="font-size:0.8rem;color:var(--ink-muted);">${item.authorRole === 'tutor' ? 'টিউটর' : 'অভিভাবক / শিক্ষার্থী'}</div>
+                  </div>
+                </div>
                 <button type="button" class="btn btn-outline btn-block" id="revealGuardianPhone">ফোন নম্বর দেখুন</button>
                 <div style="margin-top:12px;">
                   <button type="button" class="text-link" id="reportPostBtn" style="font-size:0.84rem;">এই পোস্ট রিপোর্ট করুন</button>
@@ -6437,6 +7066,9 @@ button, a, .subject-card, .tutor-mini-card, .tuition-strip-card, .role-radio-car
           genderPref: document.getElementById('ptGender').value,
           guardianName: currentUser.name,
           guardianPhone: currentUser.phone,
+          authorId: currentUser.id,
+          authorRole: currentUser.role,
+          authorAvatar: currentUser.avatar || '',
           details: document.getElementById('ptDetails').value.trim() || 'যোগ্য ও নিয়মিত টিউটর প্রয়োজন।',
           status: 'পর্যালোচনায় আছে',
           postedAt: 'এইমাত্র',
@@ -6444,16 +7076,252 @@ button, a, .subject-card, .tutor-mini-card, .tuition-strip-card, .role-radio-car
         };
         tuitions.unshift(newPost);
         saveJSON(K_TUITIONS, tuitions);
-        showToast('পোস্ট জমা হয়েছে — অ্যাডমিন অনুমোদনের জন্য পর্যালোচনায় আছে');
-        navigate('dashboard', { dashTab: 'student' });
+        pushToSheets('upsertTuition', newPost);
+        showToast('পোস্ট জমা হয়েছে — অনুমোদনের জন্য পর্যালোচনায় আছে');
+        navigate('dashboard', { dashTab: currentUser.role === 'tutor' ? 'tutor' : 'student' });
       });
     });
   };
 
   /* ---------- View 8: Role-Based Dashboard ---------- */
+  const renderProfileUpdateForm = (roleKey) => {
+    const u = currentUser || {};
+    const sp = u.studentProfile || {};
+    const tp = u.tutorProfile || {};
+    const isTutor = roleKey === 'tutor';
+    const completion = getProfileCompletion(u, roleKey);
+    const selectedSubjects = new Set(tp.subjects || []);
+    const selectedClasses = new Set(tp.classes || []);
+    const selectedAreas = new Set(tp.preferredAreas || (u.area ? [u.area] : []));
+    const publishChecked = tp.publishToDirectory !== false;
+    const availableChecked = tp.available !== false;
+
+    const optList = (arr, selectedVal, placeholder) =>
+      `<option value="">${placeholder}</option>` +
+      arr.map((v) => `<option value="${escHtml(v)}" ${selectedVal === v ? 'selected' : ''}>${escHtml(v)}</option>`).join('');
+
+    return `
+      <article class="profile-edit-card" id="profileEditCard">
+        <div class="profile-edit-head">
+          <div>
+            <h2>${isTutor ? 'টিউটর প্রোফাইল আপডেট' : 'অভিভাবক / শিক্ষার্থী প্রোফাইল আপডেট'}</h2>
+            <p>${isTutor ? 'আপনার ছবি, শিক্ষাগত যোগ্যতা, অভিজ্ঞতা, এলাকা ও পড়ানোর তথ্য হালনাগাদ করুন' : 'আপনার ছবি, যোগাযোগের নম্বর, এলাকা ও শিক্ষার্থীর তথ্য হালনাগাদ করুন'}</p>
+          </div>
+          <span class="profile-completion-pill">প্রোফাইল সম্পূর্ণতা: ${toBn(completion)}%</span>
+        </div>
+
+        <form id="profileUpdateForm" data-profile-role="${roleKey}" data-avatar="${escHtml(u.avatar || '')}">
+          <div class="profile-avatar-row">
+            <div class="profile-avatar-preview" id="profileAvatarPreview">${renderAvatarInner(u.avatar, getInitial(u.name || (isTutor ? 'টি' : 'অ')))}</div>
+            <div class="profile-avatar-actions">
+              <div class="profile-avatar-btns">
+                <label class="btn btn-dark btn-sm" style="cursor:pointer;">
+                  প্রোফাইল ছবি আপলোড
+                  <input type="file" id="profileAvatarInput" accept="image/*" style="display:none;" />
+                </label>
+                <button type="button" class="btn btn-outline btn-sm" id="removeAvatarBtn" style="${u.avatar ? '' : 'display:none;'}">ছবি মুছুন</button>
+              </div>
+              <span class="profile-avatar-hint">JPG বা PNG · স্বয়ংক্রিয়ভাবে ২০০×২০০ পিক্সেলে অপ্টিমাইজ হবে</span>
+            </div>
+          </div>
+
+          <div class="profile-section-label">ব্যক্তিগত ও যোগাযোগের তথ্য</div>
+          <div class="profile-form-grid">
+            <div class="profile-field">
+              <label for="pfName">পূর্ণ নাম *</label>
+              <input type="text" id="pfName" name="name" required placeholder="আপনার পূর্ণ নাম লিখুন" value="${escHtml(u.name || '')}" />
+            </div>
+            <div class="profile-field">
+              <label for="pfPhone">মোবাইল নম্বর *</label>
+              <input type="tel" id="pfPhone" name="phone" required placeholder="০১৭XX-XXXXXX" value="${escHtml(u.phone || '')}" />
+            </div>
+            <div class="profile-field">
+              <label for="pfEmail">ইমেইল (ঐচ্ছিক)</label>
+              <input type="email" id="pfEmail" name="email" placeholder="name@example.com" value="${escHtml(u.email || '')}" />
+            </div>
+            <div class="profile-field">
+              <label for="pfGender">লিঙ্গ</label>
+              <select id="pfGender" name="gender">
+                ${optList(['পুরুষ', 'নারী', 'অন্যান্য'], u.gender || '', 'নির্বাচন করুন')}
+              </select>
+            </div>
+            <div class="profile-field">
+              <label for="pfThana">থানা (চট্টগ্রাম)</label>
+              <select id="pfThana" name="thana">
+                ${optList(THANAS, u.thana || '', 'থানা নির্বাচন করুন')}
+              </select>
+            </div>
+            <div class="profile-field">
+              <label for="pfArea">এলাকা (চট্টগ্রাম)</label>
+              <select id="pfArea" name="area">
+                ${optList(AREAS, u.area || '', 'এলাকা নির্বাচন করুন')}
+              </select>
+            </div>
+            <div class="profile-field profile-field--full">
+              <label for="pfAddress">বিস্তারিত ঠিকানা</label>
+              <input type="text" id="pfAddress" name="address" placeholder="রোড নং, বাসা নং, নিকটবর্তী ল্যান্ডমার্ক (চট্টগ্রাম)" value="${escHtml(u.address || '')}" />
+            </div>
+          </div>
+
+          ${
+            isTutor
+              ? `
+            <div class="profile-section-label">শিক্ষাগত যোগ্যতা ও অভিজ্ঞতা</div>
+            <div class="profile-form-grid">
+              <div class="profile-field">
+                <label for="pfInstitution">বিশ্ববিদ্যালয় / কলেজ</label>
+                <input type="text" id="pfInstitution" name="institution" placeholder="যেমন: চুয়েট / চট্টগ্রাম বিশ্ববিদ্যালয় / চমেক" value="${escHtml(tp.institution || '')}" />
+              </div>
+              <div class="profile-field">
+                <label for="pfDepartment">বিভাগ / ডিগ্রি</label>
+                <input type="text" id="pfDepartment" name="department" placeholder="যেমন: সিএসই / ইইই / ইংরেজি / এমবিবিএস" value="${escHtml(tp.department || '')}" />
+              </div>
+              <div class="profile-field">
+                <label for="pfAcademicYear">শিক্ষাবর্ষ / পাসের সন</label>
+                <input type="text" id="pfAcademicYear" name="academicYear" placeholder="যেমন: ৪র্থ বর্ষ / ২০২৫" value="${escHtml(tp.academicYear || '')}" />
+              </div>
+              <div class="profile-field">
+                <label for="pfHscBg">এইচএসসি / স্কুল ব্যাকগ্রাউন্ড</label>
+                <input type="text" id="pfHscBg" name="hscBackground" placeholder="যেমন: এইচএসসি (বিজ্ঞান) — চট্টগ্রাম কলেজ" value="${escHtml(tp.hscBackground || '')}" />
+              </div>
+              <div class="profile-field">
+                <label for="pfExpYears">পড়ানোর অভিজ্ঞতা (বছর)</label>
+                <input type="number" id="pfExpYears" name="experienceYears" min="0" max="40" placeholder="যেমন: 3" value="${escHtml(tp.experienceYears !== undefined ? tp.experienceYears : '')}" />
+              </div>
+              <div class="profile-field">
+                <label for="pfExpText">অভিজ্ঞতার সংক্ষিপ্ত বিবরণ</label>
+                <input type="text" id="pfExpText" name="experienceText" placeholder="যেমন: ৩ বছরের অভিজ্ঞতা (এসএসসি ও এইচএসসি বিজ্ঞান)" value="${escHtml(tp.experienceText || '')}" />
+              </div>
+              <div class="profile-field">
+                <label for="pfCurriculum">শিক্ষা মাধ্যম</label>
+                <select id="pfCurriculum" name="curriculum">
+                  ${optList(CURRICULUMS, tp.curriculum || '', 'মাধ্যম নির্বাচন করুন')}
+                </select>
+              </div>
+              <div class="profile-field">
+                <label for="pfMode">পড়ানোর ধরন</label>
+                <select id="pfMode" name="mode">
+                  ${optList(['হোম টিউশন', 'অনলাইন টিউশন', 'হোম ও অনলাইন'], tp.mode || '', 'ধরন নির্বাচন করুন')}
+                </select>
+              </div>
+              <div class="profile-field">
+                <label for="pfSalary">প্রত্যাশিত মাসিক সম্মানী (টাকা)</label>
+                <input type="number" id="pfSalary" name="salary" min="1000" step="500" placeholder="যেমন: 6000" value="${escHtml(tp.salary || '')}" />
+              </div>
+              <div class="profile-field profile-field--full">
+                <label>পড়ানোর বিষয়সমূহ (একাধিক নির্বাচন করুন)</label>
+                <div class="profile-chips-wrap" data-chip-group="subjects">
+                  ${SUBJECTS.map(
+                    (subj) =>
+                      `<button type="button" class="profile-chip ${selectedSubjects.has(subj) ? 'is-selected' : ''}" data-chip-val="${escHtml(subj)}" aria-pressed="${selectedSubjects.has(subj)}">${escHtml(subj)}</button>`
+                  ).join('')}
+                </div>
+              </div>
+              <div class="profile-field profile-field--full">
+                <label>যেসব শ্রেণি পড়ান (একাধিক নির্বাচন করুন)</label>
+                <div class="profile-chips-wrap" data-chip-group="classes">
+                  ${CLASSES.map(
+                    (cls) =>
+                      `<button type="button" class="profile-chip ${selectedClasses.has(cls) ? 'is-selected' : ''}" data-chip-val="${escHtml(cls)}" aria-pressed="${selectedClasses.has(cls)}">${escHtml(cls)}</button>`
+                  ).join('')}
+                </div>
+              </div>
+              <div class="profile-field profile-field--full">
+                <label>পছন্দের পড়ানোর এলাকা (চট্টগ্রাম)</label>
+                <div class="profile-chips-wrap" data-chip-group="preferredAreas">
+                  ${AREAS.map(
+                    (ar) =>
+                      `<button type="button" class="profile-chip ${selectedAreas.has(ar) ? 'is-selected' : ''}" data-chip-val="${escHtml(ar)}" aria-pressed="${selectedAreas.has(ar)}">${escHtml(ar)}</button>`
+                  ).join('')}
+                </div>
+              </div>
+            </div>
+          `
+              : `
+            <div class="profile-section-label">অভিভাবক ও শিক্ষার্থীর তথ্য</div>
+            <div class="profile-form-grid">
+              <div class="profile-field">
+                <label for="pfGuardianType">অ্যাকাউন্টের ধরন</label>
+                <select id="pfGuardianType" name="guardianType">
+                  ${optList(['অভিভাবক', 'শিক্ষার্থী নিজে'], sp.guardianType || 'অভিভাবক', 'নির্বাচন করুন')}
+                </select>
+              </div>
+              <div class="profile-field">
+                <label for="pfStudentClass">শিক্ষার্থীর শ্রেণি</label>
+                <select id="pfStudentClass" name="studentClass">
+                  ${optList(CLASSES, sp.studentClass || '', 'শ্রেণি নির্বাচন করুন')}
+                </select>
+              </div>
+              <div class="profile-field">
+                <label for="pfSchoolName">স্কুল / কলেজ</label>
+                <input type="text" id="pfSchoolName" name="schoolName" placeholder="যেমন: চট্টগ্রাম কলেজিয়েট স্কুল / ক্যান্টনমেন্ট পাবলিক" value="${escHtml(sp.schoolName || '')}" />
+              </div>
+              <div class="profile-field">
+                <label for="pfStudentCurriculum">শিক্ষা মাধ্যম</label>
+                <select id="pfStudentCurriculum" name="curriculum">
+                  ${optList(CURRICULUMS, sp.curriculum || '', 'মাধ্যম নির্বাচন করুন')}
+                </select>
+              </div>
+              <div class="profile-field">
+                <label for="pfPrefGender">পছন্দের টিউটর</label>
+                <select id="pfPrefGender" name="preferredTutorGender">
+                  ${optList(['যেকোনো', 'পুরুষ টিউটর', 'নারী টিউটর'], sp.preferredTutorGender || 'যেকোনো', 'নির্বাচন করুন')}
+                </select>
+              </div>
+              <div class="profile-field">
+                <label for="pfAltPhone">বিকল্প মোবাইল নম্বর (ঐচ্ছিক)</label>
+                <input type="tel" id="pfAltPhone" name="altPhone" placeholder="০১৮XX-XXXXXX" value="${escHtml(sp.altPhone || '')}" />
+              </div>
+            </div>
+          `
+          }
+
+          <div class="profile-section-label">সংক্ষিপ্ত পরিচিতি</div>
+          <div class="profile-form-grid">
+            <div class="profile-field profile-field--full">
+              <label for="pfBio">${isTutor ? 'আপনার পড়ানোর ধরন ও পরিচিতি' : 'অতিরিক্ত তথ্য / চাহিদা (ঐচ্ছিক)'}</label>
+              <textarea id="pfBio" name="bio" placeholder="${isTutor ? 'যেমন: ধারণাভিত্তিক পড়ানো, নিয়মিত মডেল টেস্ট ও হ্যান্ডনোট প্রদান...' : 'যেমন: বাসায় এসে সপ্তাহে ৪ দিন পড়ানোর জন্য অভিজ্ঞ টিউটর খুঁজছি...'}">${escHtml(u.bio || '')}</textarea>
+            </div>
+          </div>
+
+          ${
+            isTutor
+              ? `
+            <div class="profile-checks-row">
+              <label class="profile-check-item">
+                <input type="checkbox" name="available" ${availableChecked ? 'checked' : ''} />
+                <span>এখন টিউশন নিতে আগ্রহী (Available)</span>
+              </label>
+              <label class="profile-check-item">
+                <input type="checkbox" name="publishToDirectory" ${publishChecked ? 'checked' : ''} />
+                <span>টিউটর ডিরেক্টরিতে আমার প্রোফাইল প্রকাশ ও আপডেট করুন</span>
+              </label>
+            </div>
+          `
+              : ''
+          }
+
+          <div class="profile-save-bar">
+            <span class="profile-saved-note">${u.updatedAt ? `সর্বশেষ আপডেট: ${escHtml(u.updatedAt)}` : 'সব তথ্য নিরাপদে আপনার ব্রাউজারে সংরক্ষিত থাকবে'}</span>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              ${isTutor && u.tutorId ? `<button type="button" class="btn btn-outline btn-sm" data-open-tutor="${escHtml(u.tutorId)}">আমার পাবলিক প্রোফাইল দেখুন</button>` : ''}
+              <button type="submit" class="btn btn-primary">${isTutor ? 'টিউটর প্রোফাইল সংরক্ষণ করুন' : 'প্রোফাইল সংরক্ষণ করুন'}</button>
+            </div>
+          </div>
+        </form>
+      </article>
+    `;
+  };
+
   const renderDashboardView = () => {
+    const userRole = currentUser ? (currentUser.role === 'tutor' ? 'tutor' : 'student') : null;
+    if (userRole) {
+      state.dashTab = userRole;
+    } else if (state.dashTab !== 'student' && state.dashTab !== 'tutor') {
+      state.dashTab = 'student';
+    }
     const tab = state.dashTab;
-    const pendingTuitions = tuitions.filter((t) => t.status === 'পর্যালোচনায় আছে');
+    const activeCompletion = getProfileCompletion(currentUser, tab === 'tutor' ? 'tutor' : 'student');
 
     let tabBody = '';
     if (tab === 'student') {
@@ -6463,6 +7331,7 @@ button, a, .subject-card, .tutor-mini-card, .tuition-strip-card, .role-radio-car
           <div class="dash-kpi"><strong>${toBn(messages.length)}</strong><span>পাঠানো মেসেজ</span></div>
           <div class="dash-kpi"><strong>${toBn(savedTutors.size)}</strong><span>সংরক্ষিত টিউটর</span></div>
         </div>
+        ${renderProfileUpdateForm('student')}
         <article class="info-card">
           <h2>আমার টিউশন পোস্ট ও স্ট্যাটাস</h2>
           ${tuitions
@@ -6486,8 +7355,9 @@ button, a, .subject-card, .tutor-mini-card, .tuition-strip-card, .role-radio-car
         <div class="dash-kpi-grid">
           <div class="dash-kpi"><strong>${toBn(applications.length)}</strong><span>আবেদনকৃত টিউশন</span></div>
           <div class="dash-kpi"><strong>${toBn(savedTuitions.size)}</strong><span>সংরক্ষিত টিউশন</span></div>
-          <div class="dash-kpi"><strong>✓</strong><span>OTP যাচাইকৃত</span></div>
+          <div class="dash-kpi"><strong>${toBn(activeCompletion)}%</strong><span>প্রোফাইল সম্পূর্ণ</span></div>
         </div>
+        ${renderProfileUpdateForm('tutor')}
         <article class="info-card">
           <h2>আমার আবেদনসমূহ</h2>
           ${
@@ -6509,43 +7379,13 @@ button, a, .subject-card, .tutor-mini-card, .tuition-strip-card, .role-radio-car
           }
         </article>
       `;
-    } else {
-      tabBody = `
-        <div class="dash-kpi-grid">
-          <div class="dash-kpi"><strong>${toBn(pendingTuitions.length)}</strong><span>অনুমোদনের অপেক্ষায়</span></div>
-          <div class="dash-kpi"><strong>${toBn(tutors.length)}</strong><span>মোট টিউটর</span></div>
-          <div class="dash-kpi"><strong>${toBn(tuitions.filter((x) => x.status === 'প্রকাশিত').length)}</strong><span>প্রকাশিত টিউশন</span></div>
-        </div>
-        <article class="info-card">
-          <h2>অ্যাডমিন মডারেশন কিউ (টিউশন পোস্ট)</h2>
-          ${tuitions
-            .map(
-              (item) => `
-              <div class="dash-row">
-                <div>
-                  <strong>${item.classLevel} · ${item.subjects.join(', ')} (${item.id})</strong>
-                  <div style="font-size:0.84rem;color:var(--ink-muted);">${item.area}, চট্টগ্রাম · পোস্টদাতা: ${item.guardianName}</div>
-                </div>
-                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                  <span class="badge ${statusClass(item.status)}">${item.status}</span>
-                  ${
-                    item.status !== 'প্রকাশিত'
-                      ? `<button type="button" class="btn btn-primary btn-sm" data-admin-status="${item.id}:প্রকাশিত">অনুমোদন</button>`
-                      : ''
-                  }
-                  ${
-                    item.status !== 'প্রত্যাখ্যাত'
-                      ? `<button type="button" class="btn btn-outline btn-sm" data-admin-status="${item.id}:প্রত্যাখ্যাত">বাতিল</button>`
-                      : ''
-                  }
-                </div>
-              </div>
-            `
-            )
-            .join('')}
-        </article>
-      `;
     }
+
+    const summarySubtitle = currentUser
+      ? [currentUser.phone || currentUser.email, currentUser.area ? `${currentUser.area}, চট্টগ্রাম` : 'চট্টগ্রাম', currentUser.tutorProfile?.institution || currentUser.studentProfile?.schoolName]
+          .filter(Boolean)
+          .join(' · ')
+      : 'নিচের ফর্ম থেকে আপনার প্রোফাইল তথ্য ও ছবি যুক্ত করুন';
 
     appMain.innerHTML = `
       <section class="page-wrap">
@@ -6553,7 +7393,7 @@ button, a, .subject-card, .tutor-mini-card, .tuition-strip-card, .role-radio-car
           <div class="section-bar">
             <div>
               <h1 style="font-size:1.85rem;color:var(--deep-navy);">আমার ড্যাশবোর্ড</h1>
-              <p class="sec-sub">${currentUser ? `${currentUser.name} (${currentUser.phone}) · চট্টগ্রাম` : 'অভিভাবক, টিউটর এবং অ্যাডমিন প্যানেল'}</p>
+              <p class="sec-sub">${currentUser ? `${escHtml(currentUser.name)} (${escHtml(currentUser.phone || currentUser.email || 'যাচাইকৃত')}) · চট্টগ্রাম` : 'অভিভাবক / শিক্ষার্থী এবং টিউটর প্যানেল'}</p>
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
               <button type="button" class="btn btn-primary btn-sm" data-nav="post-tuition">টিউশন পোস্ট করুন</button>
@@ -6561,16 +7401,221 @@ button, a, .subject-card, .tutor-mini-card, .tuition-strip-card, .role-radio-car
             </div>
           </div>
 
-          <div class="dash-tabs-bar" role="tablist">
-            <button type="button" class="dash-tab-btn ${tab === 'student' ? 'is-active' : ''}" data-set-dash="student">অভিভাবক / শিক্ষার্থী</button>
-            <button type="button" class="dash-tab-btn ${tab === 'tutor' ? 'is-active' : ''}" data-set-dash="tutor">টিউটর</button>
-            <button type="button" class="dash-tab-btn ${tab === 'admin' ? 'is-active' : ''}" data-set-dash="admin">অ্যাডমিন প্যানেল</button>
+          <div class="profile-summary-strip">
+            <div class="profile-summary-left">
+              <div class="profile-summary-avatar">${renderAvatarInner(currentUser?.avatar, getInitial(currentUser?.name || (tab === 'tutor' ? 'টি' : 'অ')))}</div>
+              <div class="profile-summary-meta">
+                <h2>${escHtml(currentUser?.name || (tab === 'tutor' ? 'নতুন টিউটর প্রোফাইল' : 'নতুন অভিভাবক / শিক্ষার্থী প্রোফাইল'))}</h2>
+                <p>${escHtml(summarySubtitle)}</p>
+              </div>
+            </div>
+            <span class="profile-completion-pill">সম্পূর্ণতা: ${toBn(activeCompletion)}%</span>
           </div>
+
+          ${
+            !userRole
+              ? `<div class="dash-tabs-bar" role="tablist">
+                  <button type="button" class="dash-tab-btn ${tab === 'student' ? 'is-active' : ''}" data-set-dash="student">অভিভাবক / শিক্ষার্থী</button>
+                  <button type="button" class="dash-tab-btn ${tab === 'tutor' ? 'is-active' : ''}" data-set-dash="tutor">টিউটর</button>
+                </div>`
+              : ''
+          }
 
           ${tabBody}
         </div>
       </section>
     `;
+
+    const form = document.getElementById('profileUpdateForm');
+    if (!form) return;
+
+    const avatarInput = document.getElementById('profileAvatarInput');
+    const avatarPreview = document.getElementById('profileAvatarPreview');
+    const removeAvatarBtn = document.getElementById('removeAvatarBtn');
+
+    if (avatarInput) {
+      avatarInput.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          const dataUrl = await compressAvatarFile(file, 200);
+          form.dataset.avatar = dataUrl;
+          if (avatarPreview) avatarPreview.innerHTML = renderAvatarInner(dataUrl, 'ই');
+          if (removeAvatarBtn) removeAvatarBtn.style.display = '';
+          showToast('ছবি প্রস্তুত হয়েছে — সংরক্ষণ বাটনে ক্লিক করুন');
+        } catch {
+          showToast('সঠিক JPG বা PNG ছবি নির্বাচন করুন');
+        }
+      });
+    }
+
+    if (removeAvatarBtn) {
+      removeAvatarBtn.addEventListener('click', () => {
+        form.dataset.avatar = '';
+        if (avatarPreview) {
+          const nameVal = (form.querySelector('[name="name"]')?.value || '').trim();
+          avatarPreview.innerHTML = escHtml(getInitial(nameVal || 'ই'));
+        }
+        if (avatarInput) avatarInput.value = '';
+        removeAvatarBtn.style.display = 'none';
+        showToast('প্রোফাইল ছবি সরানো হয়েছে — সংরক্ষণ করুন');
+      });
+    }
+
+    form.querySelectorAll('.profile-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const active = chip.classList.toggle('is-selected');
+        chip.setAttribute('aria-pressed', String(active));
+      });
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const roleKey = form.dataset.profileRole;
+      const name = String(fd.get('name') || '').trim();
+      const phone = String(fd.get('phone') || '').trim();
+      if (!name || !phone) {
+        showToast('অনুগ্রহ করে নাম এবং মোবাইল নম্বর লিখুন');
+        return;
+      }
+
+      const avatar = form.dataset.avatar || '';
+      const nowStr = new Date().toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' });
+      const baseUser = currentUser ? { ...currentUser } : { role: roleKey, verified: true };
+
+      baseUser.name = name;
+      baseUser.phone = phone;
+      baseUser.email = String(fd.get('email') || '').trim();
+      baseUser.gender = String(fd.get('gender') || '').trim();
+      baseUser.thana = String(fd.get('thana') || '').trim();
+      baseUser.area = String(fd.get('area') || '').trim();
+      baseUser.address = String(fd.get('address') || '').trim();
+      baseUser.bio = String(fd.get('bio') || '').trim();
+      baseUser.avatar = avatar;
+      baseUser.updatedAt = nowStr;
+      if (!baseUser.role) baseUser.role = roleKey;
+
+      if (roleKey === 'tutor') {
+        const getChips = (group) =>
+          Array.from(form.querySelectorAll(`[data-chip-group="${group}"] .profile-chip.is-selected`)).map((el) => el.dataset.chipVal);
+        const institution = String(fd.get('institution') || '').trim();
+        const department = String(fd.get('department') || '').trim();
+        const academicYear = String(fd.get('academicYear') || '').trim();
+        const hscBackground = String(fd.get('hscBackground') || '').trim();
+        const expYearsRaw = String(fd.get('experienceYears') || '').trim();
+        const experienceYears = expYearsRaw === '' ? 0 : Math.max(0, Number(expYearsRaw) || 0);
+        const experienceText = String(fd.get('experienceText') || '').trim() || `${toBn(experienceYears)} বছরের অভিজ্ঞতা`;
+        const curriculum = String(fd.get('curriculum') || '').trim() || 'বাংলা মাধ্যম';
+        const mode = String(fd.get('mode') || '').trim() || 'হোম ও অনলাইন';
+        const salary = Math.max(1000, Number(fd.get('salary')) || 5000);
+        const subjects = getChips('subjects');
+        const classes = getChips('classes');
+        const preferredAreas = getChips('preferredAreas');
+        const available = Boolean(fd.get('available'));
+        const publishToDirectory = Boolean(fd.get('publishToDirectory'));
+
+        baseUser.tutorProfile = {
+          institution,
+          department,
+          academicYear,
+          hscBackground,
+          experienceYears,
+          experienceText,
+          curriculum,
+          mode,
+          salary,
+          subjects,
+          classes,
+          preferredAreas,
+          available,
+          publishToDirectory
+        };
+
+        if (publishToDirectory) {
+          const tutorId = baseUser.tutorId || `t-user-${Date.now()}`;
+          baseUser.tutorId = tutorId;
+          const instHeadline = [institution, department].filter(Boolean).join(' · ') || 'চট্টগ্রাম টিউটর';
+          const eduLines = [];
+          if (institution || department) {
+            eduLines.push(`${[department, institution].filter(Boolean).join(' — ')}${academicYear ? `, ${academicYear}` : ''}`);
+          }
+          if (hscBackground) eduLines.push(hscBackground);
+          const existingIdx = tutors.findIndex((t) => t.id === tutorId);
+          const existingTutor = existingIdx >= 0 ? tutors[existingIdx] : null;
+          const tutorRecord = {
+            id: tutorId,
+            name,
+            initials: getInitial(name),
+            avatar,
+            verified: true,
+            institution: instHeadline,
+            education: eduLines.length ? eduLines : ['শিক্ষাগত তথ্য আপডেট করা হয়েছে'],
+            experienceYears,
+            experienceText,
+            subjects: subjects.length ? subjects : ['সকল বিষয়'],
+            classes: classes.length ? classes : ['নবম-দশম (এসএসসি)'],
+            curriculum,
+            thana: baseUser.thana || 'পাঁচলাইশ',
+            area: baseUser.area || preferredAreas[0] || 'চট্টগ্রাম',
+            preferredAreas: preferredAreas.length ? preferredAreas : [baseUser.area || 'চট্টগ্রাম'],
+            gender: baseUser.gender || 'পুরুষ',
+            mode,
+            salary,
+            phone,
+            available,
+            rating: existingTutor ? existingTutor.rating : 5.0,
+            bio: baseUser.bio || `${instHeadline}-এর অভিজ্ঞ টিউটর।`,
+            reviews: existingTutor ? existingTutor.reviews : []
+          };
+          if (existingIdx >= 0) {
+            tutors[existingIdx] = tutorRecord;
+          } else {
+            tutors.unshift(tutorRecord);
+          }
+          saveJSON(K_TUTORS, tutors);
+          pushToSheets('upsertTutor', tutorRecord);
+        }
+      } else {
+        baseUser.studentProfile = {
+          guardianType: String(fd.get('guardianType') || 'অভিভাবক').trim(),
+          studentClass: String(fd.get('studentClass') || '').trim(),
+          schoolName: String(fd.get('schoolName') || '').trim(),
+          curriculum: String(fd.get('curriculum') || '').trim(),
+          preferredTutorGender: String(fd.get('preferredTutorGender') || 'যেকোনো').trim(),
+          altPhone: String(fd.get('altPhone') || '').trim()
+        };
+      }
+
+      currentUser = baseUser;
+      let postsUpdated = false;
+      tuitions.forEach((post) => {
+        if ((currentUser.id && post.authorId === currentUser.id) || (currentUser.phone && post.guardianPhone === currentUser.phone)) {
+          post.authorAvatar = currentUser.avatar || '';
+          post.guardianName = currentUser.name;
+          postsUpdated = true;
+        }
+      });
+      const uIdx = users.findIndex((x) => (currentUser.id && x.id === currentUser.id) || (currentUser.phone && x.phone === currentUser.phone));
+      if (uIdx >= 0) {
+        users[uIdx] = currentUser;
+      } else {
+        users.push(currentUser);
+      }
+      try {
+        saveJSON(K_USER, currentUser);
+        saveJSON(K_USERS, users);
+        if (postsUpdated) saveJSON(K_TUITIONS, tuitions);
+        pushToSheets('upsertUser', currentUser);
+      } catch {
+        showToast('স্টোরেজ পূর্ণ হয়ে গেছে — ছোট ছবি ব্যবহার করুন');
+        return;
+      }
+
+      syncHeader();
+      renderDashboardView();
+      showToast(roleKey === 'tutor' ? 'টিউটর প্রোফাইল সফলভাবে আপডেট হয়েছে!' : 'অভিভাবক / শিক্ষার্থী প্রোফাইল সফলভাবে আপডেট হয়েছে!');
+    });
   };
 
   /* ---------- Master Render ---------- */
@@ -6718,21 +7763,10 @@ button, a, .subject-card, .tutor-mini-card, .tuition-strip-card, .role-radio-car
 
     const dashTabBtn = e.target.closest('[data-set-dash]');
     if (dashTabBtn) {
-      state.dashTab = dashTabBtn.getAttribute('data-set-dash');
+      const nextTab = dashTabBtn.getAttribute('data-set-dash');
+      const userRole = currentUser ? (currentUser.role === 'tutor' ? 'tutor' : 'student') : null;
+      state.dashTab = userRole || (nextTab === 'tutor' ? 'tutor' : 'student');
       renderDashboardView();
-      return;
-    }
-
-    const adminAct = e.target.closest('[data-admin-status]');
-    if (adminAct) {
-      const [id, newStatus] = adminAct.getAttribute('data-admin-status').split(':');
-      const target = tuitions.find((x) => x.id === id);
-      if (target) {
-        target.status = newStatus;
-        saveJSON(K_TUITIONS, tuitions);
-        showToast(`${id} পোস্টের স্ট্যাটাস "${newStatus}" করা হয়েছে`);
-        renderDashboardView();
-      }
       return;
     }
 
@@ -6746,6 +7780,7 @@ button, a, .subject-card, .tutor-mini-card, .tuition-strip-card, .role-radio-car
 
   /* ---------- Boot ---------- */
   render();
+  hydrateFromSheets();
 })();
 
   </script>

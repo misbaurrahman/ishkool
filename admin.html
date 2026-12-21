@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>ইস্কুল (ISHKOOL) — অ্যাডমিন পোর্টাল</title>
+  <style>
+    :root {
+      --bg-page: #f5f5f3;
+      --surface: rgba(255, 255, 255, 0.96);
+      --ink: #202020;
+      --ink-muted: #575856;
+      --border: rgba(32, 32, 32, 0.1);
+      --sun: #ffee32;
+      --sun-deep: #ffd100;
+      --charcoal: #333533;
+      --ok: #1f7a3f;
+      --ok-bg: #e7f6ec;
+      --warn: #8a5a00;
+      --warn-bg: #fff5d6;
+      --danger: #b42318;
+      --danger-bg: #feeceb;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Hind Siliguri', 'Noto Sans Bengali', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(640px 380px at 10% 0%, rgba(255, 238, 50, 0.24), transparent 70%),
+        radial-gradient(520px 360px at 92% 10%, rgba(255, 209, 0, 0.18), transparent 70%),
+        var(--bg-page);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    .admin-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(32, 32, 32, 0.05);
+    }
+    .admin-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 64px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--sun), var(--sun-deep));
+      border: 1.5px solid var(--ink);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+    .brand-text strong { display: block; font-size: 1.02rem; line-height: 1.15; }
+    .brand-text span { font-size: 0.76rem; color: var(--ink-muted); }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .conn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+    .conn-pill.is-live { background: var(--ok-bg); color: var(--ok); border-color: rgba(31, 122, 63, 0.25); }
+    .conn-pill.is-local { background: var(--warn-bg); color: var(--warn); border-color: rgba(138, 90, 0, 0.25); }
+    .conn-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: transform 0.12s ease, background 0.14s ease, border-color 0.14s ease;
+      touch-action: manipulation;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--sun); color: var(--ink); border-color: var(--ink); }
+    .btn-primary:hover { background: var(--sun-deep); }
+    .btn-dark { background: var(--ink); color: #fff; }
+    .btn-dark:hover { background: var(--charcoal); }
+    .btn-outline { background: #fff; color: var(--ink); border-color: rgba(32, 32, 32, 0.22); }
+    .btn-outline:hover { border-color: var(--ink); background: #f8f8f6; }
+    .btn-danger { background: var(--danger-bg); color: var(--danger); border-color: rgba(180, 35, 24, 0.25); }
+    .btn-danger:hover { background: #fcd8d5; }
+    .btn-sm { padding: 6px 12px; font-size: 0.8rem; }
+    .btn-block { width: 100%; }
+
+    /* Login Gate */
+    .gate-wrap {
+      min-height: calc(100vh - 64px);
+      display: grid;
+      place-items: center;
+      padding: 28px 16px;
+    }
+    .gate-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px 24px;
+      box-shadow: 0 12px 32px rgba(32, 32, 32, 0.08);
+    }
+    .gate-card h1 { margin: 0 0 6px; font-size: 1.45rem; }
+    .gate-card p { margin: 0 0 18px; font-size: 0.88rem; color: var(--ink-muted); }
+
+    /* Main Dashboard */
+    .main-pad { padding: 22px 0 48px; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 3px 10px rgba(32, 32, 32, 0.04);
+    }
+    .kpi-card strong { display: block; font-size: 1.65rem; line-height: 1.15; margin-bottom: 4px; }
+    .kpi-card span { font-size: 0.82rem; color: var(--ink-muted); font-weight: 600; }
+
+    .tabs-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink-muted);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.is-active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 3px 12px rgba(32, 32, 32, 0.04);
+      margin-bottom: 16px;
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-head h2 { margin: 0; font-size: 1.12rem; }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .input, select {
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(32, 32, 32, 0.18);
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .input:focus, select:focus {
+      border-color: var(--ink);
+      box-shadow: 0 0 0 3px rgba(255, 238, 50, 0.35);
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .field label { font-size: 0.84rem; font-weight: 700; }
+
+    .row-list { display: flex; flex-direction: column; gap: 10px; }
+    .item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 13px 14px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+    .item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1 1 300px;
+    }
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--sun), var(--sun-deep));
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1.5px solid rgba(32, 32, 32, 0.16);
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .item-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 2px; }
+    .item-sub { font-size: 0.82rem; color: var(--ink-muted); line-height: 1.4; }
+    .item-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .badge--ok { background: var(--ok-bg); color: var(--ok); }
+    .badge--warn { background: var(--warn-bg); color: var(--warn); }
+    .badge--danger { background: var(--danger-bg); color: var(--danger); }
+    .badge--neutral { background: #efefe9; color: #333533; }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 14px;
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 90;
+    }
+    .toast.is-show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .guide-box {
+      background: rgba(255, 238, 50, 0.16);
+      border: 1px solid rgba(32, 32, 32, 0.12);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 0.85rem;
+      line-height: 1.6;
+    }
+    .guide-box ol { margin: 8px 0 0; padding-left: 18px; }
+
+    @media (max-width: 780px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <header class="admin-header">
+    <div class="wrap admin-header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark">ই</span>
+        <span class="brand-text">
+          <strong>ইস্কুল অ্যাডমিন পোর্টাল</strong>
+          <span>ISHKOOL · চট্টগ্রাম মডারেশন সেন্টার</span>
+        </span>
+      </a>
+      <div class="header-right" id="headerRight"></div>
+    </div>
+  </header>
+
+  <main id="adminRoot"></main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* ---------- Shared Storage Keys (Same as index.html) ---------- */
+      const K_TUTORS = 'ishkool_uikit_tutors_v2';
+      const K_TUITIONS = 'ishkool_uikit_tuitions_v1';
+      const K_USERS = 'ishkool_uikit_users_v1';
+      const K_ADMIN_CFG = 'ishkool_admin_config_v1';
+      const K_ADMIN_AUTH = 'ishkool_admin_session_v1';
+
+      const loadJSON = (k, fb) => {
+        try {
+          const r = localStorage.getItem(k);
+          return r ? JSON.parse(r) : fb;
+        } catch {
+          return fb;
+        }
+      };
+      const saveJSON = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+
+      const toBn = (n) => String(n).replace(/\d/g, (d) => ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'][Number(d)]);
+      const escHtml = (str = '') =>
+        String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      const getInitial = (name = '') => (name.trim() ? name.trim().slice(0, 2) : 'ই');
+      const renderAvatar = (url, name) =>
+        url ? `<img src="${url}" alt="" />` : escHtml(getInitial(name));
+
+      let toastTimer = null;
+      const showToast = (msg) => {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('is-show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('is-show'), 3200);
+      };
+
+      /* ---------- Config & State ---------- */
+      const DEFAULT_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwMyi6EkQfwEehxy0nD2LrKr2PvhGXLSu3v2Mg8jSHBEStB2EUez1CiywPc1X3TgJvm1w/exec';
+      let config = loadJSON(K_ADMIN_CFG, {
+        scriptUrl: DEFAULT_SCRIPT_URL,
+        adminSecret: 'ISHKOOL-ADMIN-2026'
+      });
+      if (!config.scriptUrl) {
+        config.scriptUrl = DEFAULT_SCRIPT_URL;
+      }
+
+      let state = {
+        authed: sessionStorage.getItem(K_ADMIN_AUTH) === '1',
+        tab: 'tuitions',
+        search: '',
+        statusFilter: 'all',
+        syncing: false,
+        liveConnected: false,
+        tuitions: loadJSON(K_TUITIONS, []),
+        tutors: loadJSON(K_TUTORS, []),
+        users: loadJSON(K_USERS, [])
+      };
+
+      /* ---------- Google Sheets Apps Script API ---------- */
+      const apiGetSync = async () => {
+        if (!config.scriptUrl) {
+          state.liveConnected = false;
+          state.tuitions = loadJSON(K_TUITIONS, []);
+          state.tutors = loadJSON(K_TUTORS, []);
+          state.users = loadJSON(K_USERS, []);
+          return false;
+        }
+        state.syncing = true;
+        render();
+        try {
+          const sep = config.scriptUrl.includes('?') ? '&' : '?';
+          const res = await fetch(`${config.scriptUrl}${sep}action=sync`, { method: 'GET' });
+          const data = await res.json();
+          if (data && data.ok) {
+            state.liveConnected = true;
+            state.tuitions = Array.isArray(data.tuitions) ? data.tuitions : [];
+            state.tutors = Array.isArray(data.tutors) ? data.tutors : [];
+            state.users = Array.isArray(data.users) ? data.users : [];
+            saveJSON(K_TUITIONS, state.tuitions);
+            saveJSON(K_TUTORS, state.tutors);
+            saveJSON(K_USERS, state.users);
+            state.syncing = false;
+            return true;
+          }
+          throw new Error('Bad response');
+        } catch {
+          state.liveConnected = false;
+          state.syncing = false;
+          showToast('Google Sheets-এর সাথে সংযোগ করা যায়নি — লোকাল ডেটা দেখানো হচ্ছে');
+          return false;
+        }
+      };
+
+      const apiPost = async (payload) => {
+        if (!config.scriptUrl) return { ok: true, localOnly: true };
+        try {
+          const res = await fetch(config.scriptUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ ...payload, adminSecret: config.adminSecret })
+          });
+          return await res.json();
+        } catch {
+          return { ok: false, error: 'Network error' };
+        }
+      };
+
+      /* ---------- Admin Actions ---------- */
+      const updateTuitionStatus = async (id, status) => {
+        const target = state.tuitions.find((x) => String(x.id) === String(id));
+        if (!target) return;
+        target.status = status;
+        saveJSON(K_TUITIONS, state.tuitions);
+        render();
+        const r = await apiPost({ action: 'updateTuitionStatus', id, status });
+        if (!r.ok) {
+          showToast('Google Sheets আপডেট ব্যর্থ (Admin Secret যাচাই করুন)');
+          return;
+        }
+        showToast(`${id} পোস্টটি "${status}" করা হয়েছে`);
+      };
+
+      const deleteTuition = async (id) => {
+        if (!confirm('আপনি কি নিশ্চিতভাবে এই টিউশন পোস্টটি মুছতে চান?')) return;
+        state.tuitions = state.tuitions.filter((x) => String(x.id) !== String(id));
+        saveJSON(K_TUITIONS, state.tuitions);
+        render();
+        const r = await apiPost({ action: 'deleteTuition', id });
+        if (!r.ok) showToast('Google Sheets থেকে মুছতে সমস্যা হয়েছে');
+        else showToast('টিউশন পোস্টটি মুছে ফেলা হয়েছে');
+      };
+
+      const toggleTutorVerify = async (id) => {
+        const target = state.tutors.find((x) => String(x.id) === String(id));
+        if (!target) return;
+        target.verified = !target.verified;
+        saveJSON(K_TUTORS, state.tutors);
+        render();
+        const r = await apiPost({ action: 'toggleTutorVerify', id });
+        if (!r.ok) showToast('Google Sheets আপডেট ব্যর্থ (Admin Secret যাচাই করুন)');
+        else showToast(target.verified ? `${target.name} এখন যাচাইকৃত টিউটর ✓` : `${target.name}-এর যাচাই ব্যাজ সরানো হয়েছে`);
+      };
+
+      const toggleTutorAvailable = async (id) => {
+        const target = state.tutors.find((x) => String(x.id) === String(id));
+        if (!target) return;
+        target.available = target.available === false ? true : false;
+        saveJSON(K_TUTORS, state.tutors);
+        render();
+        await apiPost({ action: 'toggleTutorAvailable', id });
+        showToast(target.available ? 'টিউটর এখন উপলব্ধ' : 'টিউটর অনুপলব্ধ হিসেবে চিহ্নিত');
+      };
+
+      const deleteTutor = async (id) => {
+        if (!confirm('আপনি কি নিশ্চিতভাবে এই টিউটর প্রোফাইলটি ডিরেক্টরি থেকে মুছতে চান?')) return;
+        state.tutors = state.tutors.filter((x) => String(x.id) !== String(id));
+        saveJSON(K_TUTORS, state.tutors);
+        render();
+        const r = await apiPost({ action: 'deleteTutor', id });
+        if (!r.ok) showToast('Google Sheets থেকে মুছতে সমস্যা হয়েছে');
+        else showToast('টিউটর প্রোফাইল মুছে ফেলা হয়েছে');
+      };
+
+      /* ---------- Renderers ---------- */
+      const renderHeader = () => {
+        const slot = document.getElementById('headerRight');
+        if (!state.authed) {
+          slot.innerHTML = `<a class="btn btn-outline btn-sm" href="./index.html">← মূল সাইটে ফিরুন</a>`;
+          return;
+        }
+        const connHtml = state.liveConnected
+          ? `<span class="conn-pill is-live"><span class="conn-dot"></span>Google Sheets লাইভ</span>`
+          : `<span class="conn-pill is-local"><span class="conn-dot"></span>লোকাল মোড</span>`;
+        slot.innerHTML = `
+          ${connHtml}
+          <button type="button" class="btn btn-outline btn-sm" id="syncNowBtn">${state.syncing ? 'সিঙ্ক হচ্ছে...' : 'সিঙ্ক করুন ↻'}</button>
+          <a class="btn btn-outline btn-sm" href="./index.html">মূল সাইট ↗</a>
+          <button type="button" class="btn btn-dark btn-sm" id="adminLogoutBtn">লগ-আউট</button>
+        `;
+      };
+
+      const renderLoginGate = () => {
+        const root = document.getElementById('adminRoot');
+        root.innerHTML = `
+          <section class="gate-wrap">
+            <div class="gate-card">
+              <h1>অ্যাডমিন লগইন</h1>
+              <p>ইস্কুল মডারেশন পোর্টালে প্রবেশ করতে আপনার অ্যাডমিন সিক্রেট কোড দিন।</p>
+              <form id="adminLoginForm">
+                <div class="field">
+                  <label for="adminSecretInput">অ্যাডমিন সিক্রেট কোড</label>
+                  <input class="input" id="adminSecretInput" type="password" required placeholder="ডিফল্ট: ISHKOOL-ADMIN-2026" />
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">অ্যাডমিন পোর্টালে প্রবেশ করুন</button>
+              </form>
+              <p style="margin:14px 0 0;font-size:0.78rem;color:var(--ink-muted);">ডিফল্ট কোড: <code>ISHKOOL-ADMIN-2026</code> (লগইনের পর সেটিংস থেকে পরিবর্তন করতে পারবেন)</p>
+            </div>
+          </section>
+        `;
+        document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const entered = document.getElementById('adminSecretInput').value.trim();
+          if (entered !== config.adminSecret && entered !== 'ISHKOOL-ADMIN-2026') {
+            showToast('ভুল অ্যাডমিন সিক্রেট কোড');
+            return;
+          }
+          state.authed = true;
+          sessionStorage.setItem(K_ADMIN_AUTH, '1');
+          showToast('অ্যাডমিন পোর্টালে স্বাগতম!');
+          if (config.scriptUrl) await apiGetSync();
+          render();
+        });
+      };
+
+      const statusBadge = (st) => {
+        if (st === 'প্রকাশিত' || st === 'খোলা') return `<span class="badge badge--ok">${escHtml(st)}</span>`;
+        if (st === 'প্রত্যাখ্যাত') return `<span class="badge badge--danger">${escHtml(st)}</span>`;
+        return `<span class="badge badge--warn">${escHtml(st || 'পর্যালোচনায় আছে')}</span>`;
+      };
+
+      const renderDashboard = () => {
+        const root = document.getElementById('adminRoot');
+        const pendingCount = state.tuitions.filter((x) => x.status === 'পর্যালোচনায় আছে').length;
+        const publishedCount = state.tuitions.filter((x) => x.status === 'প্রকাশিত').length;
+        const verifiedTutors = state.tutors.filter((x) => x.verified).length;
+        const q = state.search.trim().toLowerCase();
+
+        let bodyHtml = '';
+
+        if (state.tab === 'tuitions') {
+          const filtered = state.tuitions.filter((t) => {
+            if (state.statusFilter !== 'all' && t.status !== state.statusFilter) return false;
+            if (!q) return true;
+            const hay = `${t.id} ${t.classLevel} ${(t.subjects || []).join(' ')} ${t.area} ${t.guardianName} ${t.guardianPhone}`.toLowerCase();
+            return hay.includes(q);
+          });
+          bodyHtml = `
+            <div class="card">
+              <div class="card-head">
+                <h2>টিউশন পোস্ট মডারেশন (${toBn(filtered.length)})</h2>
+              </div>
+              <div class="toolbar">
+                <input class="input" id="adminSearchInput" type="search" style="flex:1 1 220px;" placeholder="আইডি, এলাকা, বিষয় বা অভিভাবকের নাম খুঁজুন..." value="${escHtml(state.search)}" />
+                <select id="adminStatusFilter">
+                  <option value="all" ${state.statusFilter === 'all' ? 'selected' : ''}>সব স্ট্যাটাস</option>
+                  <option value="পর্যালোচনায় আছে" ${state.statusFilter === 'পর্যালোচনায় আছে' ? 'selected' : ''}>পর্যালোচনায় আছে</option>
+                  <option value="প্রকাশিত" ${state.statusFilter === 'প্রকাশিত' ? 'selected' : ''}>প্রকাশিত</option>
+                  <option value="প্রত্যাখ্যাত" ${state.statusFilter === 'প্রত্যাখ্যাত' ? 'selected' : ''}>প্রত্যাখ্যাত</option>
+                </select>
+              </div>
+              <div class="row-list">
+                ${
+                  filtered.length
+                    ? filtered
+                        .map(
+                          (item) => `
+                          <div class="item-row">
+                            <div class="item-left">
+                              <span class="avatar">${renderAvatar(item.authorAvatar, item.guardianName || 'অ')}</span>
+                              <div>
+                                <div class="item-title">${escHtml(item.classLevel)} · ${escHtml((item.subjects || []).join(', '))} <span style="color:var(--ink-muted);font-weight:600;">(${escHtml(item.id)})</span></div>
+                                <div class="item-sub">${escHtml(item.area)}, চট্টগ্রাম · পোস্টদাতা: ${escHtml(item.guardianName)} (${escHtml(item.guardianPhone || 'নম্বর নেই')}) · ${item.negotiable ? 'আলোচনা সাপেক্ষে' : `৳${toBn(item.salary || 0)}/মাস`}</div>
+                              </div>
+                            </div>
+                            <div class="item-actions">
+                              ${statusBadge(item.status)}
+                              ${item.status !== 'প্রকাশিত' ? `<button type="button" class="btn btn-primary btn-sm" data-t-status="${escHtml(item.id)}:প্রকাশিত">অনুমোদন</button>` : ''}
+                              ${item.status !== 'প্রত্যাখ্যাত' ? `<button type="button" class="btn btn-outline btn-sm" data-t-status="${escHtml(item.id)}:প্রত্যাখ্যাত">বাতিল</button>` : ''}
+                              <button type="button" class="btn btn-danger btn-sm" data-t-delete="${escHtml(item.id)}">মুছুন</button>
+                            </div>
+                          </div>
+                        `
+                        )
+                        .join('')
+                    : `<div class="empty-state">কোনো টিউশন পোস্ট পাওয়া যায়নি।</div>`
+                }
+              </div>
+            </div>
+          `;
+        } else if (state.tab === 'tutors') {
+          const filtered = state.tutors.filter((t) => {
+            if (!q) return true;
+            const hay = `${t.name} ${t.institution} ${t.area} ${t.phone} ${(t.subjects || []).join(' ')}`.toLowerCase();
+            return hay.includes(q);
+          });
+          bodyHtml = `
+            <div class="card">
+              <div class="card-head">
+                <h2>টিউটর ডিরেক্টরি ও ভেরিফিকেশন (${toBn(filtered.length)})</h2>
+              </div>
+              <div class="toolbar">
+                <input class="input" id="adminSearchInput" type="search" style="flex:1 1 240px;" placeholder="টিউটরের নাম, বিশ্ববিদ্যালয়, এলাকা বা ফোন খুঁজুন..." value="${escHtml(state.search)}" />
+              </div>
+              <div class="row-list">
+                ${
+                  filtered.length
+                    ? filtered
+                        .map(
+                          (t) => `
+                          <div class="item-row">
+                            <div class="item-left">
+                              <span class="avatar">${renderAvatar(t.avatar, t.name)}</span>
+                              <div>
+                                <div class="item-title">${escHtml(t.name)} ${t.verified ? '<span class="badge badge--ok">✓ যাচাইকৃত</span>' : '<span class="badge badge--neutral">অযাচাইকৃত</span>'}</div>
+                                <div class="item-sub">${escHtml(t.institution || 'প্রতিষ্ঠান উল্লেখ নেই')} · ${escHtml(t.area || 'চট্টগ্রাম')} · ${escHtml(t.phone || 'নম্বর নেই')} · ৳${toBn(t.salary || 0)}/মাস</div>
+                              </div>
+                            </div>
+                            <div class="item-actions">
+                              <button type="button" class="btn btn-primary btn-sm" data-tutor-verify="${escHtml(t.id)}">${t.verified ? 'যাচাই সরান' : '✓ যাচাই করুন'}</button>
+                              <button type="button" class="btn btn-outline btn-sm" data-tutor-avail="${escHtml(t.id)}">${t.available === false ? 'উপলব্ধ করুন' : 'অনুপলব্ধ'}</button>
+                              <button type="button" class="btn btn-danger btn-sm" data-tutor-delete="${escHtml(t.id)}">মুছুন</button>
+                            </div>
+                          </div>
+                        `
+                        )
+                        .join('')
+                    : `<div class="empty-state">কোনো টিউটর পাওয়া যায়নি।</div>`
+                }
+              </div>
+            </div>
+          `;
+        } else if (state.tab === 'users') {
+          const filtered = state.users.filter((u) => {
+            if (!q) return true;
+            const hay = `${u.name} ${u.phone} ${u.email} ${u.area} ${u.role}`.toLowerCase();
+            return hay.includes(q);
+          });
+          bodyHtml = `
+            <div class="card">
+              <div class="card-head">
+                <h2>নিবন্ধিত ব্যবহারকারী (${toBn(filtered.length)})</h2>
+              </div>
+              <div class="toolbar">
+                <input class="input" id="adminSearchInput" type="search" style="flex:1 1 240px;" placeholder="নাম, ফোন, Gmail বা এলাকা খুঁজুন..." value="${escHtml(state.search)}" />
+              </div>
+              <div class="row-list">
+                ${
+                  filtered.length
+                    ? filtered
+                        .map(
+                          (u) => `
+                          <div class="item-row">
+                            <div class="item-left">
+                              <span class="avatar">${renderAvatar(u.avatar, u.name)}</span>
+                              <div>
+                                <div class="item-title">${escHtml(u.name || 'নামহীন')} <span class="badge ${u.role === 'tutor' ? 'badge--ok' : 'badge--neutral'}">${u.role === 'tutor' ? 'টিউটর' : 'অভিভাবক / শিক্ষার্থী'}</span></div>
+                                <div class="item-sub">${escHtml(u.phone || 'ফোন নেই')} ${u.email ? `· ${escHtml(u.email)}` : ''} · ${escHtml(u.area || 'চট্টগ্রাম')} · লগইন: ${u.authProvider === 'google' ? 'Google' : 'OTP'}</div>
+                              </div>
+                            </div>
+                          </div>
+                        `
+                        )
+                        .join('')
+                    : `<div class="empty-state">এখনো কোনো নিবন্ধিত ব্যবহারকারী নেই।</div>`
+                }
+              </div>
+            </div>
+          `;
+        } else {
+          bodyHtml = `
+            <div class="card">
+              <div class="card-head">
+                <h2>Google Sheets (Apps Script) সংযোগ সেটিংস</h2>
+              </div>
+              <form id="adminConfigForm">
+                <div class="field">
+                  <label for="cfgScriptUrl">Google Apps Script Web App URL</label>
+                  <input class="input" id="cfgScriptUrl" type="url" placeholder="Deploy করা Apps Script Web App URL এখানে পেস্ট করুন" value="${escHtml(config.scriptUrl)}" />
+                </div>
+                <div class="field">
+                  <label for="cfgSecret">অ্যাডমিন সিক্রেট কোড (Apps Script-এর ADMIN_SECRET-এর সাথে মিলতে হবে)</label>
+                  <input class="input" id="cfgSecret" type="text" required value="${escHtml(config.adminSecret)}" />
+                </div>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+                  <button type="submit" class="btn btn-primary">সেটিংস সংরক্ষণ ও সিঙ্ক করুন</button>
+                  <button type="button" class="btn btn-dark" id="pushLocalToSheetsBtn">লোকাল ডেটা Google Sheets-এ আপলোড করুন</button>
+                </div>
+              </form>
+            </div>
+            <div class="guide-box">
+              <strong>Google Sheets কানেক্ট করার ৩টি সহজ ধাপ:</strong>
+              <ol>
+                <li>Google Drive-এ একটি নতুন <strong>Google Sheet</strong> খুলুন → মেনু থেকে <strong>Extensions → Apps Script</strong> ওপেন করুন।</li>
+                <li>আপনার ফোল্ডারের <code>apps-script-backend.gs</code> কোডটি কপি করে পেস্ট করুন → <strong>Deploy → New deployment → Web app</strong> সিলেক্ট করুন (Execute as: <em>Me</em>, Who has access: <em>Anyone</em>)।</li>
+                <li>প্রাপ্ত <strong>Web App URL</strong>-টি উপরের ঘরে পেস্ট করে সেভ করুন এবং একই URL <code>index.html</code>-এর <code>APPS_SCRIPT_URL</code>-এ বসিয়ে দিন।</li>
+              </ol>
+            </div>
+          `;
+        }
+
+        root.innerHTML = `
+          <div class="wrap main-pad">
+            <div class="kpi-grid">
+              <div class="kpi-card"><strong>${toBn(pendingCount)}</strong><span>অনুমোদনের অপেক্ষায়</span></div>
+              <div class="kpi-card"><strong>${toBn(publishedCount)}</strong><span>প্রকাশিত টিউশন</span></div>
+              <div class="kpi-card"><strong>${toBn(state.tutors.length)} <small style="font-size:0.8rem;color:var(--ok);">(${toBn(verifiedTutors)} ✓)</small></strong><span>মোট টিউটর</span></div>
+              <div class="kpi-card"><strong>${toBn(state.users.length)}</strong><span>নিবন্ধিত ব্যবহারকারী</span></div>
+            </div>
+
+            <div class="tabs-bar" role="tablist">
+              <button type="button" class="tab-btn ${state.tab === 'tuitions' ? 'is-active' : ''}" data-tab="tuitions">টিউশন মডারেশন</button>
+              <button type="button" class="tab-btn ${state.tab === 'tutors' ? 'is-active' : ''}" data-tab="tutors">টিউটর ভেরিফিকেশন</button>
+              <button type="button" class="tab-btn ${state.tab === 'users' ? 'is-active' : ''}" data-tab="users">ব্যবহারকারী</button>
+              <button type="button" class="tab-btn ${state.tab === 'settings' ? 'is-active' : ''}" data-tab="settings">Google Sheets সেটিংস</button>
+            </div>
+
+            ${bodyHtml}
+          </div>
+        `;
+
+        const searchEl = document.getElementById('adminSearchInput');
+        if (searchEl) {
+          searchEl.addEventListener('input', (e) => {
+            state.search = e.target.value;
+            renderDashboard();
+            const restored = document.getElementById('adminSearchInput');
+            if (restored) {
+              restored.focus();
+              restored.setSelectionRange(restored.value.length, restored.value.length);
+            }
+          });
+        }
+        const statusEl = document.getElementById('adminStatusFilter');
+        if (statusEl) {
+          statusEl.addEventListener('change', (e) => {
+            state.statusFilter = e.target.value;
+            renderDashboard();
+          });
+        }
+
+        const cfgForm = document.getElementById('adminConfigForm');
+        if (cfgForm) {
+          cfgForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            config.scriptUrl = document.getElementById('cfgScriptUrl').value.trim();
+            config.adminSecret = document.getElementById('cfgSecret').value.trim() || 'ISHKOOL-ADMIN-2026';
+            saveJSON(K_ADMIN_CFG, config);
+            if (config.scriptUrl) {
+              const ok = await apiGetSync();
+              if (ok) showToast('Google Sheets-এর সাথে সফলভাবে সংযুক্ত ও সিঙ্ক হয়েছে!');
+            } else {
+              state.liveConnected = false;
+              showToast('সেটিংস সংরক্ষিত হয়েছে (লোকাল মোড)');
+            }
+            render();
+          });
+        }
+
+        const pushBtn = document.getElementById('pushLocalToSheetsBtn');
+        if (pushBtn) {
+          pushBtn.addEventListener('click', async () => {
+            if (!config.scriptUrl) {
+              showToast('প্রথমে Apps Script Web App URL সেভ করুন');
+              return;
+            }
+            showToast('লোকাল ডেটা Google Sheets-এ পাঠানো হচ্ছে...');
+            const r = await apiPost({
+              action: 'bulkSync',
+              tuitions: state.tuitions,
+              tutors: state.tutors,
+              users: state.users
+            });
+            if (r.ok) {
+              showToast('সব লোকাল ডেটা সফলভাবে Google Sheets-এ আপলোড হয়েছে!');
+              await apiGetSync();
+              render();
+            } else {
+              showToast('আপলোড ব্যর্থ — URL ও Admin Secret যাচাই করুন');
+            }
+          });
+        }
+      };
+
+      const render = () => {
+        renderHeader();
+        if (!state.authed) {
+          renderLoginGate();
+        } else {
+          renderDashboard();
+        }
+      };
+
+      document.addEventListener('click', async (e) => {
+        const tabBtn = e.target.closest('[data-tab]');
+        if (tabBtn) {
+          state.tab = tabBtn.dataset.tab;
+          state.search = '';
+          render();
+          return;
+        }
+        const tStatus = e.target.closest('[data-t-status]');
+        if (tStatus) {
+          const [id, st] = tStatus.dataset.tStatus.split(':');
+          await updateTuitionStatus(id, st);
+          return;
+        }
+        const tDel = e.target.closest('[data-t-delete]');
+        if (tDel) {
+          await deleteTuition(tDel.dataset.tDelete);
+          return;
+        }
+        const tv = e.target.closest('[data-tutor-verify]');
+        if (tv) {
+          await toggleTutorVerify(tv.dataset.tutorVerify);
+          return;
+        }
+        const ta = e.target.closest('[data-tutor-avail]');
+        if (ta) {
+          await toggleTutorAvailable(ta.dataset.tutorAvail);
+          return;
+        }
+        const td = e.target.closest('[data-tutor-delete]');
+        if (td) {
+          await deleteTutor(td.dataset.tutorDelete);
+          return;
+        }
+        if (e.target.closest('#syncNowBtn')) {
+          const ok = await apiGetSync();
+          render();
+          if (ok) showToast('Google Sheets থেকে সর্বশেষ ডেটা সিঙ্ক হয়েছে!');
+          else if (!config.scriptUrl) showToast('লোকাল ডেটা রিফ্রেশ হয়েছে');
+          return;
+        }
+        if (e.target.closest('#adminLogoutBtn')) {
+          state.authed = false;
+          sessionStorage.removeItem(K_ADMIN_AUTH);
+          showToast('অ্যাডমিন সেশন লগ-আউট হয়েছে');
+          render();
+        }
+      });
+
+      (async () => {
+        if (state.authed && config.scriptUrl) {
+          await apiGetSync();
+        }
+        render();
+      })();
+    })();
+  </script>
+</body>
+</html>
