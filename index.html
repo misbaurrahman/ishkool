@@ -4393,68 +4393,6 @@ button, a, .subject-card, .tutor-mini-card, .tuition-strip-card, .role-radio-car
   font-weight: 600;
   color: var(--ink-muted, #444);
 }
-.auth-divider {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 14px 0 12px;
-  color: var(--ink-muted, #666);
-  font-size: 0.8rem;
-  font-weight: 600;
-}
-.auth-divider::before,
-.auth-divider::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: rgba(32, 32, 32, 0.12);
-}
-.btn-google {
-  width: 100%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 10px 16px;
-  border-radius: 999px;
-  border: 1px solid rgba(32, 32, 32, 0.18);
-  background: #ffffff;
-  color: #202020;
-  font-family: inherit;
-  font-size: 0.92rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-  touch-action: manipulation;
-}
-.btn-google:hover {
-  background: #f8f8f6;
-  border-color: #202020;
-  box-shadow: 0 3px 10px rgba(32, 32, 32, 0.08);
-}
-.google-saved-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-bottom: 14px;
-}
-.google-account-row {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  width: 100%;
-  text-align: left;
-  padding: 10px 12px;
-  border-radius: 12px;
-  border: 1px solid rgba(32, 32, 32, 0.14);
-  background: #ffffff;
-  cursor: pointer;
-  font-family: inherit;
-}
-.google-account-row:hover {
-  border-color: #202020;
-  background: rgba(255, 238, 50, 0.16);
-}
   </style>
 </head>
 <body>
@@ -5071,7 +5009,7 @@ button, a, .subject-card, .tutor-mini-card, .tuition-strip-card, .role-radio-car
     const filled = all.filter((v) => Boolean(v)).length;
     return Math.round((filled / all.length) * 100);
   };
-  const GOOGLE_CLIENT_ID = '';
+  const toEnDigits = (s = '') => String(s).replace(/[০-৯]/g, (d) => '০১২৩৪৫৬৭৮৯'.indexOf(d));
   const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwMyi6EkQfwEehxy0nD2LrKr2PvhGXLSu3v2Mg8jSHBEStB2EUez1CiywPc1X3TgJvm1w/exec';
   const getActiveScriptUrl = () => {
     if (APPS_SCRIPT_URL) return APPS_SCRIPT_URL;
@@ -5131,137 +5069,6 @@ button, a, .subject-card, .tutor-mini-card, .tuition-strip-card, .role-radio-car
       (t) => (item.guardianPhone && t.phone === item.guardianPhone) || (item.guardianName && t.name === item.guardianName)
     );
     return matchedTutor?.avatar || '';
-  };
-  const completeGoogleAuth = ({ name, email, avatar = '', role }) => {
-    const cleanEmail = String(email || '').trim().toLowerCase();
-    const cleanName = String(name || '').trim() || cleanEmail.split('@')[0] || 'ইস্কুল ব্যবহারকারী';
-    const existing = users.find((u) => (u.email || '').toLowerCase() === cleanEmail);
-    const resolvedRole = existing ? existing.role : role || state.authRole || 'student';
-    const user = existing
-      ? { ...existing, name: existing.name || cleanName, email: cleanEmail, avatar: existing.avatar || avatar, authProvider: 'google', verified: true }
-      : {
-          id: `u-g-${Date.now()}`,
-          name: cleanName,
-          email: cleanEmail,
-          phone: '',
-          role: resolvedRole,
-          avatar,
-          authProvider: 'google',
-          verified: true,
-          area: 'খুলশী'
-        };
-    users = [user, ...users.filter((u) => u.id !== user.id && (u.email || '').toLowerCase() !== cleanEmail)];
-    currentUser = user;
-    state.dashTab = user.role === 'tutor' ? 'tutor' : 'student';
-    saveJSON(K_USERS, users);
-    saveJSON(K_USER, user);
-    pushToSheets('upsertUser', user);
-    state.authGateMsg = '';
-    closeModal();
-    showToast(`Google অ্যাকাউন্টে স্বাগতম, ${user.name}!`);
-    if (state.pendingAction) {
-      const fn = state.pendingAction;
-      state.pendingAction = null;
-      fn();
-    } else {
-      navigate('home');
-    }
-  };
-  const openGoogleAuthModal = () => {
-    const googleUsers = users.filter((u) => u.email);
-    const defaultRole = state.authRole || 'tutor';
-    openModal(`
-      <div class="modal-head">
-        <div style="display:flex;align-items:center;gap:10px;">
-          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>
-          <h2 style="margin:0;font-size:1.15rem;">Google দিয়ে চালিয়ে যান</h2>
-        </div>
-        <button type="button" class="modal-close" data-close-modal aria-label="বন্ধ করুন">✕</button>
-      </div>
-      ${
-        googleUsers.length
-          ? `<p style="font-size:0.84rem;color:var(--ink-muted);margin:0 0 10px;">আগের Google অ্যাকাউন্ট নির্বাচন করুন:</p>
-             <div class="google-saved-list">
-               ${googleUsers
-                 .slice(0, 4)
-                 .map(
-                   (gu) => `
-                   <button type="button" class="google-account-row" data-pick-google-email="${escHtml(gu.email)}">
-                     <span class="post-author-avatar post-author-avatar--md">${renderAvatarInner(gu.avatar, getInitial(gu.name))}</span>
-                     <div>
-                       <div style="font-weight:700;font-size:0.9rem;color:#202020;">${escHtml(gu.name)}</div>
-                       <div style="font-size:0.8rem;color:var(--ink-muted);">${escHtml(gu.email)} · ${gu.role === 'tutor' ? 'টিউটর' : 'অভিভাবক / শিক্ষার্থী'}</div>
-                     </div>
-                   </button>`
-                 )
-                 .join('')}
-             </div>`
-          : ''
-      }
-      <form id="googleContinueForm" class="form-grid">
-        <div class="field">
-          <label for="gAccountRole">অ্যাকাউন্টের ধরন</label>
-          <select id="gAccountRole" required>
-            <option value="tutor" ${defaultRole === 'tutor' ? 'selected' : ''}>টিউটর হিসেবে</option>
-            <option value="student" ${defaultRole === 'student' ? 'selected' : ''}>অভিভাবক / শিক্ষার্থী হিসেবে</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="gAccountName">আপনার নাম (Google অ্যাকাউন্ট)</label>
-          <input id="gAccountName" type="text" required placeholder="যেমন: মিসবাউর রহমান" />
-        </div>
-        <div class="field">
-          <label for="gAccountEmail">Gmail ঠিকানা</label>
-          <input id="gAccountEmail" type="email" required placeholder="আপনার Gmail ঠিকানা লিখুন" />
-        </div>
-        <button type="submit" class="btn btn-dark btn-block">Google অ্যাকাউন্ট দিয়ে চালিয়ে যান</button>
-      </form>
-    `);
-    modalPanel.querySelectorAll('[data-pick-google-email]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const picked = users.find((u) => (u.email || '').toLowerCase() === btn.dataset.pickGoogleEmail.toLowerCase());
-        if (picked) completeGoogleAuth(picked);
-      });
-    });
-    const gForm = document.getElementById('googleContinueForm');
-    if (gForm) {
-      gForm.addEventListener('submit', (ev) => {
-        ev.preventDefault();
-        const name = document.getElementById('gAccountName').value.trim();
-        const email = document.getElementById('gAccountEmail').value.trim();
-        const role = document.getElementById('gAccountRole').value;
-        if (!email || !email.includes('@')) {
-          showToast('সঠিক Gmail ঠিকানা দিন');
-          return;
-        }
-        completeGoogleAuth({ name, email, role });
-      });
-    }
-  };
-  const startGoogleAuthFlow = () => {
-    const gObj = window['google'];
-    const gId = gObj && gObj['accounts'] && gObj['accounts']['id'];
-    if (GOOGLE_CLIENT_ID && gId) {
-      gId.initialize({
-        client_id: GOOGLE_CLIENT_ID,
-        callback: (resp) => {
-          try {
-            const payload = JSON.parse(atob(resp.credential.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
-            completeGoogleAuth({
-              name: payload.name,
-              email: payload.email,
-              avatar: payload.picture || '',
-              role: state.authRole || 'student'
-            });
-          } catch {
-            openGoogleAuthModal();
-          }
-        }
-      });
-      gId.prompt();
-      return;
-    }
-    openGoogleAuthModal();
   };
   const statusClass = (st) => {
     if (st === 'প্রকাশিত' || st === 'খোলা') return 'badge--published';
@@ -5738,12 +5545,6 @@ button, a, .subject-card, .tutor-mini-card, .tuition-strip-card, .role-radio-car
               `
             }
 
-            <div class="auth-divider"><span>অথবা</span></div>
-            <button type="button" class="btn-google" id="continueWithGoogleBtn">
-              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>
-              <span>Google দিয়ে চালিয়ে যান</span>
-            </button>
-
             <div class="auth-bottom-links">
               <span>${isSignup ? 'ইতিমধ্যে অ্যাকাউন্ট আছে?' : 'নতুন ব্যবহারকারী?'}
                 <button type="button" class="text-link" data-set-auth-mode="${isSignup ? 'login' : 'signup'}">${isSignup ? 'লগইন করুন' : 'রেজিস্ট্রেশন করুন'}</button>
@@ -5789,12 +5590,16 @@ button, a, .subject-card, .tutor-mini-card, .tuition-strip-card, .role-radio-car
 
       try {
         if (scriptUrl) {
-          const res = await fetch(scriptUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action: 'sendEmailOtp', email, name: nameVal })
-          });
-          const data = await res.json();
+          const sep = scriptUrl.includes('?') ? '&' : '?';
+          const reqUrl = `${scriptUrl}${sep}action=sendEmailOtp&email=${encodeURIComponent(email)}&name=${encodeURIComponent(nameVal)}&_t=${Date.now()}`;
+          const res = await fetch(reqUrl, { method: 'GET', redirect: 'follow' });
+          const rawText = await res.text();
+          let data = null;
+          try {
+            data = JSON.parse(rawText);
+          } catch {
+            data = null;
+          }
           if (data && data.ok) {
             generatedOTP = '__REMOTE_EMAIL_OTP__';
             if (slot) {
@@ -5802,8 +5607,13 @@ button, a, .subject-card, .tutor-mini-card, .tuition-strip-card, .role-radio-car
             }
             showToast('আপনার Gmail-এ ৬ সংখ্যার OTP পাঠানো হয়েছে!');
             startOtpCooldown();
+          } else if (data && data.error) {
+            if (slot) slot.innerHTML = `<div class="otp-hint-box">${escHtml(data.error)}</div>`;
+            showToast(data.error);
           } else {
-            showToast((data && data.error) || 'OTP পাঠানো যায়নি — Apps Script রি-ডিপ্লয় করা হয়েছে কি না দেখুন');
+            const hint = 'Apps Script নতুন ভার্সনে রি-ডিপ্লয় করুন এবং authorizeMailPermission রান করে Mail পারমিশন Allow করুন।';
+            if (slot) slot.innerHTML = `<div class="otp-hint-box">${hint}</div>`;
+            showToast(hint);
           }
         } else {
           generatedOTP = String(Math.floor(100000 + Math.random() * 900000));
@@ -5816,7 +5626,9 @@ button, a, .subject-card, .tutor-mini-card, .tuition-strip-card, .role-radio-car
           startOtpCooldown();
         }
       } catch {
-        showToast('সার্ভারের সাথে সংযোগ করা যায়নি — ইন্টারনেট ও Apps Script চেক করুন');
+        const errMsg = 'সার্ভারের সাথে সংযোগ করা যায়নি — Apps Script-এ Who has access: Anyone ও নতুন ভার্সন Deploy নিশ্চিত করুন';
+        if (slot) slot.innerHTML = `<div class="otp-hint-box">${errMsg}</div>`;
+        showToast(errMsg);
       } finally {
         if (sendBtnEl) {
           sendBtnEl.disabled = false;
@@ -5825,15 +5637,19 @@ button, a, .subject-card, .tutor-mini-card, .tuition-strip-card, .role-radio-car
       }
     };
 
-    const verifySubmittedOtp = async (email, code) => {
+    const verifySubmittedOtp = async (email, rawCode) => {
+      const code = toEnDigits(rawCode).trim();
       const scriptUrl = getActiveScriptUrl();
       if (scriptUrl && generatedOTP === '__REMOTE_EMAIL_OTP__') {
-        const res = await fetch(scriptUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'verifyEmailOtp', email, code })
-        });
-        return await res.json();
+        const sep = scriptUrl.includes('?') ? '&' : '?';
+        const reqUrl = `${scriptUrl}${sep}action=verifyEmailOtp&email=${encodeURIComponent(email)}&code=${encodeURIComponent(code)}&_t=${Date.now()}`;
+        const res = await fetch(reqUrl, { method: 'GET', redirect: 'follow' });
+        const rawText = await res.text();
+        try {
+          return JSON.parse(rawText);
+        } catch {
+          return { ok: false, error: 'Apps Script থেকে সঠিক উত্তর পাওয়া যায়নি' };
+        }
       }
       if (generatedOTP && code === generatedOTP) {
         return { ok: true, verified: true, existingUser: null };
@@ -5956,9 +5772,6 @@ button, a, .subject-card, .tutor-mini-card, .tuition-strip-card, .role-radio-car
         }
       });
     }
-
-    const googleBtn = document.getElementById('continueWithGoogleBtn');
-    if (googleBtn) googleBtn.addEventListener('click', startGoogleAuthFlow);
   };
 
   /* ---------- View 2: Homepage (Pages 1 & 2) ---------- */
