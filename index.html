@@ -5502,6 +5502,90 @@ body {
     max-width: 88%;
   }
 }
+
+/* Compact Subject Chip Cloud (Home) */
+.home-section--compact {
+  padding-top: 38px;
+  padding-bottom: 38px;
+}
+.subject-chip-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.subject-chip {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(32, 32, 32, 0.11);
+  color: var(--ink-main, #202020);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(32, 32, 32, 0.04);
+  transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.subject-chip:hover {
+  transform: translateY(-1.5px);
+  background: rgba(255, 238, 50, 0.28);
+  border-color: rgba(32, 32, 32, 0.28);
+  box-shadow: 0 6px 14px rgba(32, 32, 32, 0.08);
+}
+.subject-chip:active {
+  transform: scale(0.97);
+}
+.subject-chip-ico {
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #333533;
+  flex-shrink: 0;
+}
+.subject-chip-ico svg {
+  width: 17px;
+  height: 17px;
+  display: block;
+}
+.subject-chip--toggle {
+  background: #202020;
+  color: #ffee32;
+  border-color: #202020;
+  font-weight: 700;
+}
+.subject-chip--toggle:hover {
+  background: #333533;
+  color: #ffee32;
+  border-color: #333533;
+}
+@media (max-width: 640px) {
+  .home-section--compact {
+    padding-top: 28px;
+    padding-bottom: 28px;
+  }
+  .subject-chip-cloud {
+    gap: 8px;
+  }
+  .subject-chip {
+    padding: 8px 13px;
+    font-size: 0.85rem;
+    gap: 6px;
+  }
+  .subject-chip-ico, .subject-chip-ico svg {
+    width: 15px;
+    height: 15px;
+  }
+}
   </style>
 </head>
 <body>
@@ -7708,31 +7792,30 @@ body {
         </div>
       </section>
 
-      <!-- 3. Browse Tutors by Subject (All 24 Subjects) -->
-      <section class="home-section home-section--white">
+      <!-- 3. Browse Tutors by Subject (Compact Chip Cloud) -->
+      <section class="home-section home-section--white home-section--compact">
         <div class="wrap">
           <div class="section-bar reveal">
             <div class="section-head-copy">
               <h2 class="sec-title">বিষয় অনুযায়ী টিউটর খুঁজুন</h2>
-              <p class="sec-sub">সকল ২৪টি বিষয়ে আপনার পছন্দের শিক্ষক বেছে নিন</p>
+              <p class="sec-sub">এক ক্লিকেই পছন্দের বিষয়ের টিউটর দেখুন</p>
             </div>
-            <button type="button" class="see-all-btn" data-nav="tutors">সব বিষয় ফিল্টার করুন ↗</button>
+            <button type="button" class="see-all-btn" data-nav="tutors">সব টিউটর ↗</button>
           </div>
-          <div class="subject-grid">
-            ${SUBJECTS.map(
-              (s, idx) => `
-              <button type="button" class="subject-card reveal" data-home-subject="${s}">
-                <span class="subject-card-left">
-                  <span class="ed-icon-tile ed-icon-tile--sm" aria-hidden="true">${ED_ICONS.subject(s)}</span>
-                  <span class="subject-name">${s}</span>
-                </span>
-                <span class="subject-card-right">
-                  <span class="pf-num">${toBn(String(idx + 1).padStart(2, '0'))}</span>
-                  <span class="pf-go" aria-hidden="true">↗</span>
-                </span>
+          <div class="subject-chip-cloud" id="homeSubjectCloud">
+            ${(state.showAllHomeSubjects ? SUBJECTS : SUBJECTS.slice(0, 10))
+              .map(
+                (s) => `
+              <button type="button" class="subject-chip" data-home-subject="${s}">
+                <span class="subject-chip-ico" aria-hidden="true">${ED_ICONS.subject(s)}</span>
+                <span>${s}</span>
               </button>
             `
-            ).join('')}
+              )
+              .join('')}
+            <button type="button" class="subject-chip subject-chip--toggle" data-toggle-all-subjects>
+              ${state.showAllHomeSubjects ? 'কম দেখুন −' : `আরও ${toBn(SUBJECTS.length - 10)}টি বিষয় +`}
+            </button>
           </div>
         </div>
       </section>
@@ -9745,6 +9828,31 @@ body {
       state.authRole = roleBtn.getAttribute('data-set-role');
       renderAuthView();
       initRoleRotator();
+      return;
+    }
+
+    const toggleSubjs = e.target.closest('[data-toggle-all-subjects]');
+    if (toggleSubjs) {
+      state.showAllHomeSubjects = !state.showAllHomeSubjects;
+      const cloud = document.getElementById('homeSubjectCloud');
+      if (cloud) {
+        const list = state.showAllHomeSubjects ? SUBJECTS : SUBJECTS.slice(0, 10);
+        cloud.innerHTML = `
+          ${list
+            .map(
+              (s) => `
+            <button type="button" class="subject-chip" data-home-subject="${s}">
+              <span class="subject-chip-ico" aria-hidden="true">${ED_ICONS.subject(s)}</span>
+              <span>${s}</span>
+            </button>
+          `
+            )
+            .join('')}
+          <button type="button" class="subject-chip subject-chip--toggle" data-toggle-all-subjects>
+            ${state.showAllHomeSubjects ? 'কম দেখুন −' : `আরও ${toBn(SUBJECTS.length - 10)}টি বিষয় +`}
+          </button>
+        `;
+      }
       return;
     }
 
