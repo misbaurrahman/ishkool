@@ -5620,16 +5620,16 @@ button, a, .subject-card, .tutor-mini-card, .tuition-strip-card, .role-radio-car
               <span>ইস্কুল মানেই —</span>
               <span class="pf-role-rotator g-light" data-role-rotator>${HERO_ROLES[0]}</span>
             </div>
-            <p class="hero-sub hero-sub--light">মোবাইল নম্বর ও OTP দিয়ে বিনামূল্যে অ্যাকাউন্ট খুলুন এবং চট্টগ্রামের যাচাইকৃত শিক্ষার্থী, অভিভাবক ও টিউটরদের সঙ্গে যুক্ত হন।</p>
+            <p class="hero-sub hero-sub--light">Gmail ও OTP দিয়ে বিনামূল্যে অ্যাকাউন্ট খুলুন এবং চট্টগ্রামের যাচাইকৃত শিক্ষার্থী, অভিভাবক ও টিউটরদের সঙ্গে যুক্ত হন।</p>
             <div class="auth-trust-list auth-trust-list--light">
-              <div class="auth-trust-item auth-trust-item--light">${ED_ICONS.check}<span>OTP যাচাইকৃত নিরাপদ যোগাযোগ</span></div>
+              <div class="auth-trust-item auth-trust-item--light">${ED_ICONS.check}<span>Gmail OTP যাচাইকৃত নিরাপদ অ্যাকাউন্ট</span></div>
               <div class="auth-trust-item auth-trust-item--light">${ED_ICONS.check}<span>অ্যাডমিন অনুমোদিত আসল টিউশন পোস্ট</span></div>
               <div class="auth-trust-item auth-trust-item--light">${ED_ICONS.check}<span>চট্টগ্রামের সব থানা ও এলাকাভিত্তিক সার্চ</span></div>
             </div>
             <div class="hero-trust-strip">
               <div class="hero-stat-pill"><strong>২৪+</strong><span>সকল বিষয়</span></div>
               <div class="hero-stat-pill"><strong>১৬+</strong><span>চট্টগ্রামের থানা</span></div>
-              <div class="hero-stat-pill"><strong>১০০%</strong><span>OTP যাচাইকৃত</span></div>
+              <div class="hero-stat-pill"><strong>১০০%</strong><span>Gmail OTP যাচাইকৃত</span></div>
             </div>
           </div>
 
@@ -5638,7 +5638,7 @@ button, a, .subject-card, .tutor-mini-card, .tuition-strip-card, .role-radio-car
               <span class="ed-icon-tile ed-icon-tile--sm" aria-hidden="true">${ED_ICONS.step1}</span>
               <div>
                 <h2>${isSignup ? 'নতুন অ্যাকাউন্ট খুলুন' : 'অ্যাকাউন্টে লগইন করুন'}</h2>
-                <p class="qs-subtitle">${isSignup ? 'মোবাইল নম্বর ও OTP দিয়ে মাত্র ৩০ সেকেন্ডে শুরু করুন' : 'আপনার নিবন্ধিত মোবাইল নম্বর ও OTP দিয়ে প্রবেশ করুন'}</p>
+                <p class="qs-subtitle">${isSignup ? 'আপনার Gmail-এ ৬ সংখ্যার OTP নিয়ে ৩০ সেকেন্ডে শুরু করুন' : 'আপনার নিবন্ধিত Gmail ও OTP কোড দিয়ে প্রবেশ করুন'}</p>
               </div>
             </div>
 
@@ -5674,14 +5674,19 @@ button, a, .subject-card, .tutor-mini-card, .tuition-strip-card, .role-radio-car
                   </div>
 
                   <div class="field">
-                    <label for="authName">আপনার নাম</label>
+                    <label for="authName">আপনার পূর্ণ নাম</label>
                     <input id="authName" type="text" required placeholder="পুরো নাম লিখুন" />
+                  </div>
+
+                  <div class="field">
+                    <label for="authPhone">মোবাইল নম্বর</label>
+                    <input id="authPhone" type="tel" required placeholder="01XXXXXXXXX" />
                   </div>
 
                   <div class="otp-row">
                     <div class="field">
-                      <label for="authPhone">মোবাইল নম্বর</label>
-                      <input id="authPhone" type="tel" required placeholder="01XXXXXXXXX" />
+                      <label for="authEmail">Gmail ঠিকানা</label>
+                      <input id="authEmail" type="email" required placeholder="আপনার Gmail ঠিকানা লিখুন" />
                     </div>
                     <button type="button" class="btn btn-dark auth-otp-btn" id="sendOtpBtn">OTP পাঠান</button>
                   </div>
@@ -5689,8 +5694,8 @@ button, a, .subject-card, .tutor-mini-card, .tuition-strip-card, .role-radio-car
                   <div id="otpNoticeSlot"></div>
 
                   <div class="field">
-                    <label for="authOtp">OTP কোড</label>
-                    <input id="authOtp" type="text" inputmode="numeric" maxlength="6" required placeholder="৬ সংখ্যার কোড" />
+                    <label for="authOtp">Gmail OTP কোড</label>
+                    <input id="authOtp" type="text" inputmode="numeric" maxlength="6" required placeholder="Gmail-এ প্রাপ্ত ৬ সংখ্যার কোড" />
                   </div>
 
                   <div class="auth-resend-row">
@@ -5703,15 +5708,15 @@ button, a, .subject-card, .tutor-mini-card, .tuition-strip-card, .role-radio-car
                     <span>আমি শর্তাবলী ও গোপনীয়তা নীতি পড়েছি এবং মেনে নিচ্ছি</span>
                   </label>
 
-                  <button type="submit" class="btn btn-accent btn-block hero-cta-pill">যাচাই করে শুরু করুন ↗</button>
+                  <button type="submit" class="btn btn-accent btn-block hero-cta-pill" id="authSubmitBtn">যাচাই করে শুরু করুন ↗</button>
                 </form>
               `
                 : `
                 <form id="otpLoginForm" class="form-grid auth-form-grid">
                   <div class="otp-row">
                     <div class="field">
-                      <label for="loginPhone">মোবাইল নম্বর</label>
-                      <input id="loginPhone" type="tel" required placeholder="01XXXXXXXXX" />
+                      <label for="loginEmail">নিবন্ধিত Gmail ঠিকানা</label>
+                      <input id="loginEmail" type="email" required placeholder="আপনার Gmail ঠিকানা লিখুন" />
                     </div>
                     <button type="button" class="btn btn-dark auth-otp-btn" id="sendOtpBtn">OTP পাঠান</button>
                   </div>
@@ -5719,8 +5724,8 @@ button, a, .subject-card, .tutor-mini-card, .tuition-strip-card, .role-radio-car
                   <div id="otpNoticeSlot"></div>
 
                   <div class="field">
-                    <label for="loginOtp">OTP কোড</label>
-                    <input id="loginOtp" type="text" inputmode="numeric" maxlength="6" required placeholder="৬ সংখ্যার কোড" />
+                    <label for="loginOtp">Gmail OTP কোড</label>
+                    <input id="loginOtp" type="text" inputmode="numeric" maxlength="6" required placeholder="Gmail-এ প্রাপ্ত ৬ সংখ্যার কোড" />
                   </div>
 
                   <div class="auth-resend-row">
@@ -5728,7 +5733,7 @@ button, a, .subject-card, .tutor-mini-card, .tuition-strip-card, .role-radio-car
                     <span id="otpCountdownText"></span>
                   </div>
 
-                  <button type="submit" class="btn btn-accent btn-block hero-cta-pill">যাচাই করে লগইন করুন ↗</button>
+                  <button type="submit" class="btn btn-accent btn-block hero-cta-pill" id="authSubmitBtn">যাচাই করে লগইন করুন ↗</button>
                 </form>
               `
             }
@@ -5750,23 +5755,8 @@ button, a, .subject-card, .tutor-mini-card, .tuition-strip-card, .role-radio-car
       </section>
     `;
 
-    const triggerOtp = () => {
-      const phoneEl = document.getElementById(isSignup ? 'authPhone' : 'loginPhone');
-      const phone = phoneEl ? phoneEl.value.trim() : '';
-      if (phone.length < 10) {
-        showToast('অনুগ্রহ করে সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন');
-        return;
-      }
-      generatedOTP = String(Math.floor(100000 + Math.random() * 900000));
+    const startOtpCooldown = () => {
       otpCountdown = 60;
-      const slot = document.getElementById('otpNoticeSlot');
-      if (slot) {
-        slot.innerHTML = `<div class="otp-hint-box">আপনার নম্বরে যাচাইকরণ OTP পাঠানো হয়েছে (ডেমো কোড: ${generatedOTP})</div>`;
-      }
-      const otpInput = document.getElementById(isSignup ? 'authOtp' : 'loginOtp');
-      if (otpInput) otpInput.value = generatedOTP;
-      showToast(`OTP পাঠানো হয়েছে — ডেমো কোড: ${generatedOTP}`);
-
       clearInterval(otpTimer);
       otpTimer = setInterval(() => {
         otpCountdown = Math.max(0, otpCountdown - 1);
@@ -5776,6 +5766,81 @@ button, a, .subject-card, .tutor-mini-card, .tuition-strip-card, .role-radio-car
       }, 1000);
     };
 
+    const triggerOtp = async () => {
+      if (otpCountdown > 0) {
+        showToast(`অনুগ্রহ করে ${toBn(otpCountdown)} সেকেন্ড পর আবার চেষ্টা করুন`);
+        return;
+      }
+      const emailEl = document.getElementById(isSignup ? 'authEmail' : 'loginEmail');
+      const email = emailEl ? emailEl.value.trim().toLowerCase() : '';
+      if (!email || !email.includes('@') || !email.includes('.')) {
+        showToast('অনুগ্রহ করে সঠিক Gmail ঠিকানা দিন');
+        return;
+      }
+      const nameVal = isSignup ? (document.getElementById('authName')?.value.trim() || '') : '';
+      const slot = document.getElementById('otpNoticeSlot');
+      const sendBtnEl = document.getElementById('sendOtpBtn');
+      const scriptUrl = getActiveScriptUrl();
+
+      if (sendBtnEl) {
+        sendBtnEl.disabled = true;
+        sendBtnEl.textContent = 'পাঠানো হচ্ছে...';
+      }
+
+      try {
+        if (scriptUrl) {
+          const res = await fetch(scriptUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'sendEmailOtp', email, name: nameVal })
+          });
+          const data = await res.json();
+          if (data && data.ok) {
+            generatedOTP = '__REMOTE_EMAIL_OTP__';
+            if (slot) {
+              slot.innerHTML = `<div class="otp-hint-box">আপনার <strong>${escHtml(email)}</strong> ঠিকানায় ৬ সংখ্যার OTP পাঠানো হয়েছে। ইনবক্স বা Spam ফোল্ডার চেক করুন।</div>`;
+            }
+            showToast('আপনার Gmail-এ ৬ সংখ্যার OTP পাঠানো হয়েছে!');
+            startOtpCooldown();
+          } else {
+            showToast((data && data.error) || 'OTP পাঠানো যায়নি — Apps Script রি-ডিপ্লয় করা হয়েছে কি না দেখুন');
+          }
+        } else {
+          generatedOTP = String(Math.floor(100000 + Math.random() * 900000));
+          if (slot) {
+            slot.innerHTML = `<div class="otp-hint-box">লোকাল ডেমো কোড: ${generatedOTP}</div>`;
+          }
+          const otpInput = document.getElementById(isSignup ? 'authOtp' : 'loginOtp');
+          if (otpInput) otpInput.value = generatedOTP;
+          showToast(`ডেমো OTP কোড: ${generatedOTP}`);
+          startOtpCooldown();
+        }
+      } catch {
+        showToast('সার্ভারের সাথে সংযোগ করা যায়নি — ইন্টারনেট ও Apps Script চেক করুন');
+      } finally {
+        if (sendBtnEl) {
+          sendBtnEl.disabled = false;
+          sendBtnEl.textContent = 'OTP পাঠান';
+        }
+      }
+    };
+
+    const verifySubmittedOtp = async (email, code) => {
+      const scriptUrl = getActiveScriptUrl();
+      if (scriptUrl && generatedOTP === '__REMOTE_EMAIL_OTP__') {
+        const res = await fetch(scriptUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'verifyEmailOtp', email, code })
+        });
+        return await res.json();
+      }
+      if (generatedOTP && code === generatedOTP) {
+        return { ok: true, verified: true, existingUser: null };
+      }
+      return { ok: false, error: 'সঠিক ৬ সংখ্যার OTP কোড দিন (প্রথমে "OTP পাঠান" ক্লিক করুন)' };
+    };
+
     const sendBtn = document.getElementById('sendOtpBtn');
     const resendBtn = document.getElementById('resendOtpBtn');
     if (sendBtn) sendBtn.addEventListener('click', triggerOtp);
@@ -5783,64 +5848,111 @@ button, a, .subject-card, .tutor-mini-card, .tuition-strip-card, .role-radio-car
 
     const signupForm = document.getElementById('otpSignupForm');
     if (signupForm) {
-      signupForm.addEventListener('submit', (e) => {
+      signupForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const name = document.getElementById('authName').value.trim();
         const phone = document.getElementById('authPhone').value.trim();
+        const email = document.getElementById('authEmail').value.trim().toLowerCase();
         const code = document.getElementById('authOtp').value.trim();
-        if (!generatedOTP || code !== generatedOTP) {
-          showToast('সঠিক ৬ সংখ্যার OTP কোড দিন (প্রথমে "OTP পাঠান" ক্লিক করুন)');
-          return;
+        const submitBtn = document.getElementById('authSubmitBtn');
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'যাচাই হচ্ছে...';
         }
-        const user = { id: `u-${Date.now()}`, name, phone, role: state.authRole, verified: true, area: 'খুলশী' };
-        users = [user, ...users.filter((u) => u.phone !== phone)];
-        currentUser = user;
-        state.dashTab = user.role === 'tutor' ? 'tutor' : 'student';
-        saveJSON(K_USERS, users);
-        saveJSON(K_USER, user);
-        generatedOTP = null;
-        state.authGateMsg = '';
-        showToast(`ইস্কুলে স্বাগতম, ${user.name}! OTP যাচাই সম্পন্ন হয়েছে`);
-        if (state.pendingAction) {
-          const fn = state.pendingAction;
-          state.pendingAction = null;
-          fn();
-        } else {
-          navigate('home');
+        try {
+          const v = await verifySubmittedOtp(email, code);
+          if (!v || !v.ok) {
+            showToast((v && v.error) || 'ভুল বা মেয়াদোত্তীর্ণ OTP কোড');
+            return;
+          }
+          const user = {
+            id: `u-${Date.now()}`,
+            name,
+            phone,
+            email,
+            role: state.authRole,
+            authProvider: 'gmail-otp',
+            verified: true,
+            area: 'খুলশী'
+          };
+          users = [user, ...users.filter((u) => (u.email || '').toLowerCase() !== email)];
+          currentUser = user;
+          state.dashTab = user.role === 'tutor' ? 'tutor' : 'student';
+          saveJSON(K_USERS, users);
+          saveJSON(K_USER, user);
+          pushToSheets('upsertUser', user);
+          generatedOTP = null;
+          state.authGateMsg = '';
+          showToast(`ইস্কুলে স্বাগতম, ${user.name}! Gmail OTP যাচাই সম্পন্ন হয়েছে`);
+          if (state.pendingAction) {
+            const fn = state.pendingAction;
+            state.pendingAction = null;
+            fn();
+          } else {
+            navigate('home');
+          }
+        } catch {
+          showToast('যাচাই করতে সমস্যা হয়েছে — আবার চেষ্টা করুন');
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'যাচাই করে শুরু করুন ↗';
+          }
         }
       });
     }
 
     const loginForm = document.getElementById('otpLoginForm');
     if (loginForm) {
-      loginForm.addEventListener('submit', (e) => {
+      loginForm.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const phone = document.getElementById('loginPhone').value.trim();
+        const email = document.getElementById('loginEmail').value.trim().toLowerCase();
         const code = document.getElementById('loginOtp').value.trim();
-        if (!generatedOTP || code !== generatedOTP) {
-          showToast('সঠিক ৬ সংখ্যার OTP কোড দিন');
-          return;
+        const submitBtn = document.getElementById('authSubmitBtn');
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'যাচাই হচ্ছে...';
         }
-        const found = users.find((u) => u.phone === phone) || {
-          id: `u-${Date.now()}`,
-          name: 'ইস্কুল ব্যবহারকারী',
-          phone,
-          role: 'student',
-          verified: true,
-          area: 'খুলশী'
-        };
-        currentUser = found;
-        state.dashTab = found.role === 'tutor' ? 'tutor' : 'student';
-        saveJSON(K_USER, found);
-        generatedOTP = null;
-        state.authGateMsg = '';
-        showToast(`স্বাগতম, ${found.name}!`);
-        if (state.pendingAction) {
-          const fn = state.pendingAction;
-          state.pendingAction = null;
-          fn();
-        } else {
-          navigate('home');
+        try {
+          const v = await verifySubmittedOtp(email, code);
+          if (!v || !v.ok) {
+            showToast((v && v.error) || 'ভুল বা মেয়াদোত্তীর্ণ OTP কোড');
+            return;
+          }
+          const found =
+            (v && v.existingUser) ||
+            users.find((u) => (u.email || '').toLowerCase() === email) || {
+              id: `u-${Date.now()}`,
+              name: email.split('@')[0] || 'ইস্কুল ব্যবহারকারী',
+              email,
+              phone: '',
+              role: 'student',
+              authProvider: 'gmail-otp',
+              verified: true,
+              area: 'খুলশী'
+            };
+          currentUser = found;
+          users = [found, ...users.filter((u) => u.id !== found.id && (u.email || '').toLowerCase() !== email)];
+          state.dashTab = found.role === 'tutor' ? 'tutor' : 'student';
+          saveJSON(K_USERS, users);
+          saveJSON(K_USER, found);
+          generatedOTP = null;
+          state.authGateMsg = '';
+          showToast(`স্বাগতম, ${found.name}!`);
+          if (state.pendingAction) {
+            const fn = state.pendingAction;
+            state.pendingAction = null;
+            fn();
+          } else {
+            navigate('home');
+          }
+        } catch {
+          showToast('যাচাই করতে সমস্যা হয়েছে — আবার চেষ্টা করুন');
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'যাচাই করে লগইন করুন ↗';
+          }
         }
       });
     }
