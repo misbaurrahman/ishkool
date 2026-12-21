@@ -2244,28 +2244,19 @@ body {
 body::before {
   content: '';
   position: fixed;
-  inset: -80px;
-  z-index: -2;
-  pointer-events: none;
-  background:
-    radial-gradient(540px circle at 12% 14%, rgba(255, 238, 50, 0.14), transparent 64%),
-    radial-gradient(620px circle at 88% 20%, rgba(214, 214, 214, 0.28), transparent 66%),
-    radial-gradient(580px circle at 22% 82%, rgba(214, 214, 214, 0.24), transparent 65%),
-    radial-gradient(520px circle at 84% 84%, rgba(255, 209, 0, 0.10), transparent 64%),
-    #FFFFFF;
-  filter: blur(72px);
-  transform: scale(1.08);
-}
-
-body::after {
-  content: '';
-  position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: rgba(255, 255, 255, 0.74);
-  backdrop-filter: blur(28px);
-  -webkit-backdrop-filter: blur(28px);
+  background:
+    radial-gradient(620px circle at 12% 14%, rgba(255, 238, 50, 0.13), transparent 68%),
+    radial-gradient(680px circle at 88% 20%, rgba(214, 214, 214, 0.24), transparent 70%),
+    radial-gradient(640px circle at 22% 82%, rgba(214, 214, 214, 0.20), transparent 70%),
+    radial-gradient(580px circle at 84% 84%, rgba(255, 209, 0, 0.09), transparent 68%),
+    #FFFFFF;
+}
+
+body::after {
+  display: none;
 }
 
 .home-section--white {
@@ -3997,6 +3988,108 @@ body {
   }
 }
 
+
+/* ==========================================================================
+   Low-End & Mid-Range Mobile 60FPS Performance Optimization Layer
+   ========================================================================== */
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button, a, .subject-card, .tutor-mini-card, .tuition-strip-card, .role-radio-card, .mbn-item {
+  touch-action: manipulation;
+}
+
+.home-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 460px;
+}
+
+@media (max-width: 960px), (hover: none) and (pointer: coarse) {
+  /* Replace expensive nested GPU backdrop-filter blurs with crisp frosted surfaces */
+  .site-header,
+  .mobile-drawer,
+  .mobile-bottom-nav,
+  .hero-pill,
+  .hero-pill--light,
+  .hero-stat-pill,
+  .quick-search-card,
+  .quick-search-card--hero,
+  .auth-card,
+  .auth-card--hero,
+  .auth-trust-item--light,
+  .step-box,
+  .why-card,
+  .tutor-mini-card,
+  .tuition-strip-card,
+  .subject-card,
+  .dir-card,
+  .info-card,
+  .post-form-card,
+  .filter-sidebar,
+  .modal-backdrop,
+  .modal-panel,
+  .toast,
+  .glass-shape {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .site-header {
+    background: rgba(255, 255, 255, 0.96) !important;
+    box-shadow: 0 2px 10px rgba(32, 32, 32, 0.06) !important;
+  }
+
+  .mobile-bottom-nav {
+    background: rgba(255, 255, 255, 0.98) !important;
+    box-shadow: 0 -2px 12px rgba(32, 32, 32, 0.07) !important;
+    transform: translateZ(0);
+  }
+
+  .quick-search-card--hero,
+  .auth-card--hero {
+    background: rgba(255, 255, 255, 0.97) !important;
+    box-shadow: 0 8px 22px rgba(32, 32, 32, 0.07), 0 0 0 1px rgba(32, 32, 32, 0.07) !important;
+  }
+
+  .hero-stat-pill,
+  .hero-pill--light,
+  .auth-trust-item--light,
+  .step-box,
+  .why-card,
+  .tutor-mini-card,
+  .tuition-strip-card,
+  .subject-card,
+  .dir-card,
+  .info-card,
+  .post-form-card,
+  .filter-sidebar {
+    background: rgba(255, 255, 255, 0.95) !important;
+    box-shadow: 0 3px 10px rgba(32, 32, 32, 0.05) !important;
+  }
+
+  /* Stop continuous background & SVG animations that drain CPU/GPU while scrolling */
+  .edtech-ambient,
+  .glass-shape,
+  .ed-float {
+    display: none !important;
+  }
+
+  .orbit-ring,
+  .atom-orbit,
+  .flask-bubble,
+  .live-dot,
+  .live-dot::after,
+  .ed-icon-pin {
+    animation: none !important;
+  }
+
+  /* Crisp, fast scroll reveal without frame drops */
+  .reveal {
+    transition: opacity 0.22s ease, transform 0.22s ease !important;
+    will-change: auto !important;
+  }
+}
   </style>
 </head>
 <body>
