@@ -4731,6 +4731,91 @@ body {
     max-width: 185px;
   }
 }
+
+/* Password input + OTP verified step styling */
+.pwd-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.pwd-input-wrap input {
+  width: 100%;
+  padding-right: 46px;
+}
+
+.pwd-toggle-btn {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  cursor: pointer;
+  padding: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+}
+
+.pwd-toggle-btn:hover {
+  color: var(--ink);
+  background: rgba(32, 32, 32, 0.06);
+}
+
+.otp-verified-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: rgba(22, 163, 74, 0.1);
+  border: 1px solid rgba(22, 163, 74, 0.28);
+  color: #166534;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.auth-step-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  margin-bottom: 2px;
+}
+
+.auth-step-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(32, 32, 32, 0.06);
+  font-weight: 600;
+}
+
+.auth-step-chip.is-active {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.auth-step-chip.is-done {
+  background: rgba(22, 163, 74, 0.14);
+  color: #166534;
+}
+
+.auth-forgot-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: -6px;
+  font-size: 0.86rem;
+}
   </style>
 </head>
 <body>
@@ -5170,6 +5255,10 @@ body {
     view: 'home',
     authMode: 'signup',
     authRole: 'tutor',
+    authSignupStep: 1,
+    resetStep: 1,
+    authVerifyToken: '',
+    authDraft: { name: '', phone: '', email: '' },
     authGateMsg: '',
     pendingAction: null,
     selectedTutorId: null,
@@ -5186,6 +5275,56 @@ body {
   let generatedOTP = null;
   let otpCountdown = 0;
   let otpTimer = null;
+
+  /* Deterministic pure-JS SHA-256 (works identically on file:/// and https://) */
+  const sha256Hex = (str) => {
+    const bytes = new TextEncoder().encode(str);
+    const K = [
+      0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+      0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+      0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+      0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+      0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+      0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+      0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+      0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+    ];
+    const H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+    const bitLen = bytes.length * 8;
+    const paddedLen = Math.ceil((bytes.length + 9) / 64) * 64;
+    const buf = new Uint8Array(paddedLen);
+    buf.set(bytes);
+    buf[bytes.length] = 0x80;
+    const view = new DataView(buf.buffer);
+    view.setUint32(paddedLen - 8, Math.floor(bitLen / 0x100000000), false);
+    view.setUint32(paddedLen - 4, bitLen >>> 0, false);
+    const W = new Uint32Array(64);
+    const rotr = (n, x) => (x >>> n) | (x << (32 - n));
+    for (let off = 0; off < paddedLen; off += 64) {
+      for (let i = 0; i < 16; i++) W[i] = view.getUint32(off + i * 4, false);
+      for (let i = 16; i < 64; i++) {
+        const s0 = rotr(7, W[i - 15]) ^ rotr(18, W[i - 15]) ^ (W[i - 15] >>> 3);
+        const s1 = rotr(17, W[i - 2]) ^ rotr(19, W[i - 2]) ^ (W[i - 2] >>> 10);
+        W[i] = (W[i - 16] + s0 + W[i - 7] + s1) >>> 0;
+      }
+      let [a, b, c, d, e, f, g, h] = H;
+      for (let i = 0; i < 64; i++) {
+        const S1 = rotr(6, e) ^ rotr(11, e) ^ rotr(25, e);
+        const ch = (e & f) ^ (~e & g);
+        const t1 = (h + S1 + ch + K[i] + W[i]) >>> 0;
+        const S0 = rotr(2, a) ^ rotr(13, a) ^ rotr(22, a);
+        const maj = (a & b) ^ (a & c) ^ (b & c);
+        const t2 = (S0 + maj) >>> 0;
+        h = g; g = f; f = e; e = (d + t1) >>> 0;
+        d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+      H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+    }
+    return H.map((x) => x.toString(16).padStart(8, '0')).join('');
+  };
+
+  const hashPassword = (email, password) => sha256Hex(`ishkool_v1:${String(email || '').trim().toLowerCase()}:${String(password || '')}`);
 
   /* ---------- DOM Elements ---------- */
   const appMain = document.getElementById('appMain');
@@ -5661,6 +5800,28 @@ body {
   /* ---------- View 1: OTP Registration & Login (Home-Matched Glassmorphic Hero) ---------- */
   const renderAuthView = () => {
     const isSignup = state.authMode === 'signup';
+    const isReset = state.authMode === 'reset';
+    const isLogin = !isSignup && !isReset;
+    const eyeIcon = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`;
+
+    const headTitle = isSignup
+      ? state.authSignupStep === 2
+        ? 'পাসওয়ার্ড সেট করুন'
+        : 'নতুন অ্যাকাউন্ট খুলুন'
+      : isReset
+        ? 'নতুন পাসওয়ার্ড সেট করুন'
+        : 'অ্যাকাউন্টে লগইন করুন';
+
+    const headSub = isSignup
+      ? state.authSignupStep === 2
+        ? 'একটি নিরাপদ পাসওয়ার্ড দিন — পরবর্তীতে সরাসরি Gmail ও পাসওয়ার্ড দিয়ে দ্রুত লগইন করতে পারবেন'
+        : 'প্রথমে আপনার Gmail OTP দিয়ে যাচাই করুন, এরপর পাসওয়ার্ড সেট করুন'
+      : isReset
+        ? state.resetStep === 2
+          ? 'Gmail যাচাই হয়েছে — এখন আপনার নতুন পাসওয়ার্ড দিন'
+          : 'আপনার Gmail-এ OTP নিয়ে নতুন পাসওয়ার্ড সেট করুন'
+        : 'আপনার নিবন্ধিত Gmail ও পাসওয়ার্ড দিয়ে দ্রুত প্রবেশ করুন';
+
     appMain.innerHTML = `
       <section class="hero-banner hero-banner--light auth-hero">
         ${ED_ICONS.ambient()}
@@ -5676,10 +5837,10 @@ body {
               <span>ইস্কুল মানেই —</span>
               <span class="pf-role-rotator g-light" data-role-rotator>${HERO_ROLES[0]}</span>
             </div>
-            <p class="hero-sub hero-sub--light">Gmail ও OTP দিয়ে বিনামূল্যে অ্যাকাউন্ট খুলুন এবং চট্টগ্রামের যাচাইকৃত শিক্ষার্থী, অভিভাবক ও টিউটরদের সঙ্গে যুক্ত হন।</p>
+            <p class="hero-sub hero-sub--light">প্রথমবার Gmail OTP দিয়ে যাচাই করে পাসওয়ার্ড সেট করুন, এরপর যেকোনো সময় দ্রুত Gmail ও পাসওয়ার্ড দিয়ে লগইন করুন।</p>
             <div class="auth-trust-list auth-trust-list--light">
-              <div class="auth-trust-item auth-trust-item--light">${ED_ICONS.check}<span>Gmail OTP যাচাইকৃত নিরাপদ অ্যাকাউন্ট</span></div>
-              <div class="auth-trust-item auth-trust-item--light">${ED_ICONS.check}<span>অ্যাডমিন অনুমোদিত আসল টিউশন পোস্ট</span></div>
+              <div class="auth-trust-item auth-trust-item--light">${ED_ICONS.check}<span>প্রথমবার Gmail OTP যাচাই + নিজস্ব পাসওয়ার্ড</span></div>
+              <div class="auth-trust-item auth-trust-item--light">${ED_ICONS.check}<span>পরবর্তীতে Gmail ও পাসওয়ার্ড দিয়ে তাৎক্ষণিক লগইন</span></div>
               <div class="auth-trust-item auth-trust-item--light">${ED_ICONS.check}<span>চট্টগ্রামের সব থানা ও এলাকাভিত্তিক সার্চ</span></div>
             </div>
             <div class="hero-trust-strip">
@@ -5693,8 +5854,8 @@ body {
             <div class="quick-search-head auth-card-head">
               <span class="ed-icon-tile ed-icon-tile--sm" aria-hidden="true">${ED_ICONS.step1}</span>
               <div>
-                <h2>${isSignup ? 'নতুন অ্যাকাউন্ট খুলুন' : 'অ্যাকাউন্টে লগইন করুন'}</h2>
-                <p class="qs-subtitle">${isSignup ? 'আপনার Gmail-এ ৬ সংখ্যার OTP নিয়ে ৩০ সেকেন্ডে শুরু করুন' : 'আপনার নিবন্ধিত Gmail ও OTP কোড দিয়ে প্রবেশ করুন'}</p>
+                <h2>${headTitle}</h2>
+                <p class="qs-subtitle">${headSub}</p>
               </div>
             </div>
 
@@ -5702,101 +5863,189 @@ body {
 
             <div class="qs-segment auth-segment" role="tablist" aria-label="অ্যাকাউন্ট মোড">
               <button type="button" class="qs-seg-btn ${isSignup ? 'is-active' : ''}" data-set-auth-mode="signup" role="tab" aria-selected="${isSignup}">রেজিস্ট্রেশন</button>
-              <button type="button" class="qs-seg-btn ${!isSignup ? 'is-active' : ''}" data-set-auth-mode="login" role="tab" aria-selected="${!isSignup}">লগইন</button>
+              <button type="button" class="qs-seg-btn ${isLogin ? 'is-active' : ''}" data-set-auth-mode="login" role="tab" aria-selected="${isLogin}">লগইন</button>
             </div>
 
             ${
               isSignup
-                ? `
-                <form id="otpSignupForm" class="form-grid auth-form-grid">
-                  <div>
-                    <label class="auth-role-label">আমি যোগ দিচ্ছি</label>
-                    <div class="role-radio-stack role-radio-stack--compact">
-                      <button type="button" class="role-radio-card ${state.authRole === 'tutor' ? 'is-selected' : ''}" data-set-role="tutor">
-                        <span class="radio-circle"></span>
-                        <div>
-                          <strong>টিউটর হিসেবে</strong>
-                          <span>টিউশন খুঁজব ও আবেদন করব</span>
-                        </div>
-                      </button>
-                      <button type="button" class="role-radio-card ${state.authRole === 'student' ? 'is-selected' : ''}" data-set-role="student">
-                        <span class="radio-circle"></span>
-                        <div>
-                          <strong>অভিভাবক / শিক্ষার্থী</strong>
-                          <span>টিউটর খুঁজব ও টিউশন পোস্ট করব</span>
-                        </div>
-                      </button>
+                ? state.authSignupStep === 1
+                  ? `
+                  <form id="otpSignupStep1Form" class="form-grid auth-form-grid">
+                    <div class="auth-step-bar">
+                      <span class="auth-step-chip is-active">ধাপ ১: Gmail OTP</span>
+                      <span>→</span>
+                      <span class="auth-step-chip">ধাপ ২: পাসওয়ার্ড সেট</span>
                     </div>
-                  </div>
 
-                  <div class="field">
-                    <label for="authName">আপনার পূর্ণ নাম</label>
-                    <input id="authName" type="text" required placeholder="পুরো নাম লিখুন" />
-                  </div>
+                    <div>
+                      <label class="auth-role-label">আমি যোগ দিচ্ছি</label>
+                      <div class="role-radio-stack role-radio-stack--compact">
+                        <button type="button" class="role-radio-card ${state.authRole === 'tutor' ? 'is-selected' : ''}" data-set-role="tutor">
+                          <span class="radio-circle"></span>
+                          <div>
+                            <strong>টিউটর হিসেবে</strong>
+                            <span>টিউশন খুঁজব ও আবেদন করব</span>
+                          </div>
+                        </button>
+                        <button type="button" class="role-radio-card ${state.authRole === 'student' ? 'is-selected' : ''}" data-set-role="student">
+                          <span class="radio-circle"></span>
+                          <div>
+                            <strong>অভিভাবক / শিক্ষার্থী</strong>
+                            <span>টিউটর খুঁজব ও টিউশন পোস্ট করব</span>
+                          </div>
+                        </button>
+                      </div>
+                    </div>
 
-                  <div class="field">
-                    <label for="authPhone">মোবাইল নম্বর</label>
-                    <input id="authPhone" type="tel" required placeholder="01XXXXXXXXX" />
-                  </div>
-
-                  <div class="otp-row">
                     <div class="field">
-                      <label for="authEmail">Gmail ঠিকানা</label>
-                      <input id="authEmail" type="email" required placeholder="আপনার Gmail ঠিকানা লিখুন" />
+                      <label for="authName">আপনার পূর্ণ নাম</label>
+                      <input id="authName" type="text" required value="${escHtml(state.authDraft.name || '')}" placeholder="পুরো নাম লিখুন" />
                     </div>
-                    <button type="button" class="btn btn-dark auth-otp-btn" id="sendOtpBtn">OTP পাঠান</button>
-                  </div>
 
-                  <div id="otpNoticeSlot"></div>
+                    <div class="field">
+                      <label for="authPhone">মোবাইল নম্বর</label>
+                      <input id="authPhone" type="tel" required value="${escHtml(state.authDraft.phone || '')}" placeholder="01XXXXXXXXX" />
+                    </div>
 
-                  <div class="field">
-                    <label for="authOtp">Gmail OTP কোড</label>
-                    <input id="authOtp" type="text" inputmode="numeric" maxlength="6" required placeholder="Gmail-এ প্রাপ্ত ৬ সংখ্যার কোড" />
-                  </div>
+                    <div class="otp-row">
+                      <div class="field">
+                        <label for="authEmail">Gmail ঠিকানা</label>
+                        <input id="authEmail" type="email" required value="${escHtml(state.authDraft.email || '')}" placeholder="আপনার Gmail ঠিকানা লিখুন" />
+                      </div>
+                      <button type="button" class="btn btn-dark auth-otp-btn" id="sendOtpBtn">OTP পাঠান</button>
+                    </div>
 
-                  <div class="auth-resend-row">
-                    কোড পাননি? <button type="button" class="text-link" id="resendOtpBtn">আবার পাঠান</button>
-                    <span id="otpCountdownText"></span>
-                  </div>
+                    <div id="otpNoticeSlot"></div>
 
-                  <label class="check-row">
-                    <input type="checkbox" id="authTerms" required checked />
-                    <span>আমি শর্তাবলী ও গোপনীয়তা নীতি পড়েছি এবং মেনে নিচ্ছি</span>
-                  </label>
+                    <div class="field">
+                      <label for="authOtp">Gmail OTP কোড</label>
+                      <input id="authOtp" type="text" inputmode="numeric" maxlength="6" required placeholder="Gmail-এ প্রাপ্ত ৬ সংখ্যার কোড" />
+                    </div>
 
-                  <button type="submit" class="btn btn-accent btn-block hero-cta-pill" id="authSubmitBtn">যাচাই করে শুরু করুন ↗</button>
-                </form>
-              `
-                : `
-                <form id="otpLoginForm" class="form-grid auth-form-grid">
-                  <div class="otp-row">
+                    <div class="auth-resend-row">
+                      কোড পাননি? <button type="button" class="text-link" id="resendOtpBtn">আবার পাঠান</button>
+                      <span id="otpCountdownText"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-accent btn-block hero-cta-pill" id="authSubmitBtn">OTP যাচাই করে পরবর্তী ধাপে যান ↗</button>
+                  </form>
+                `
+                  : `
+                  <form id="otpSignupStep2Form" class="form-grid auth-form-grid">
+                    <div class="auth-step-bar">
+                      <span class="auth-step-chip is-done">✓ ধাপ ১: OTP সম্পন্ন</span>
+                      <span>→</span>
+                      <span class="auth-step-chip is-active">ধাপ ২: পাসওয়ার্ড সেট</span>
+                    </div>
+
+                    <div class="otp-verified-pill">
+                      <span>✓ ${escHtml(state.authDraft.email)} যাচাই সম্পন্ন</span>
+                      <button type="button" class="text-link" id="changeSignupEmailBtn">পরিবর্তন</button>
+                    </div>
+
+                    <div class="field">
+                      <label for="signupPassword">নতুন পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)</label>
+                      <div class="pwd-input-wrap">
+                        <input id="signupPassword" type="password" minlength="6" required autocomplete="new-password" placeholder="কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন" />
+                        <button type="button" class="pwd-toggle-btn" data-toggle-pwd="signupPassword" aria-label="পাসওয়ার্ড দেখুন">${eyeIcon}</button>
+                      </div>
+                    </div>
+
+                    <div class="field">
+                      <label for="signupPasswordConfirm">পাসওয়ার্ড নিশ্চিত করুন</label>
+                      <div class="pwd-input-wrap">
+                        <input id="signupPasswordConfirm" type="password" minlength="6" required autocomplete="new-password" placeholder="একই পাসওয়ার্ড আবার লিখুন" />
+                        <button type="button" class="pwd-toggle-btn" data-toggle-pwd="signupPasswordConfirm" aria-label="পাসওয়ার্ড দেখুন">${eyeIcon}</button>
+                      </div>
+                    </div>
+
+                    <label class="check-row">
+                      <input type="checkbox" id="authTerms" required checked />
+                      <span>আমি শর্তাবলী ও গোপনীয়তা নীতি পড়েছি এবং মেনে নিচ্ছি</span>
+                    </label>
+
+                    <button type="submit" class="btn btn-accent btn-block hero-cta-pill" id="authSubmitBtn">পাসওয়ার্ড সেট করে অ্যাকাউন্ট খুলুন ↗</button>
+                  </form>
+                `
+                : isReset
+                  ? state.resetStep === 1
+                    ? `
+                    <form id="resetStep1Form" class="form-grid auth-form-grid">
+                      <div class="otp-row">
+                        <div class="field">
+                          <label for="resetEmail">নিবন্ধিত Gmail ঠিকানা</label>
+                          <input id="resetEmail" type="email" required value="${escHtml(state.authDraft.email || '')}" placeholder="আপনার Gmail ঠিকানা লিখুন" />
+                        </div>
+                        <button type="button" class="btn btn-dark auth-otp-btn" id="sendOtpBtn">OTP পাঠান</button>
+                      </div>
+
+                      <div id="otpNoticeSlot"></div>
+
+                      <div class="field">
+                        <label for="resetOtp">Gmail OTP কোড</label>
+                        <input id="resetOtp" type="text" inputmode="numeric" maxlength="6" required placeholder="Gmail-এ প্রাপ্ত ৬ সংখ্যার কোড" />
+                      </div>
+
+                      <div class="auth-resend-row">
+                        কোড পাননি? <button type="button" class="text-link" id="resendOtpBtn">আবার পাঠান</button>
+                        <span id="otpCountdownText"></span>
+                      </div>
+
+                      <button type="submit" class="btn btn-accent btn-block hero-cta-pill" id="authSubmitBtn">OTP যাচাই করুন ↗</button>
+                    </form>
+                  `
+                    : `
+                    <form id="resetStep2Form" class="form-grid auth-form-grid">
+                      <div class="otp-verified-pill">
+                        <span>✓ ${escHtml(state.authDraft.email)} যাচাই সম্পন্ন</span>
+                      </div>
+
+                      <div class="field">
+                        <label for="resetNewPassword">নতুন পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)</label>
+                        <div class="pwd-input-wrap">
+                          <input id="resetNewPassword" type="password" minlength="6" required autocomplete="new-password" placeholder="নতুন পাসওয়ার্ড লিখুন" />
+                          <button type="button" class="pwd-toggle-btn" data-toggle-pwd="resetNewPassword" aria-label="পাসওয়ার্ড দেখুন">${eyeIcon}</button>
+                        </div>
+                      </div>
+
+                      <div class="field">
+                        <label for="resetNewPasswordConfirm">পাসওয়ার্ড নিশ্চিত করুন</label>
+                        <div class="pwd-input-wrap">
+                          <input id="resetNewPasswordConfirm" type="password" minlength="6" required autocomplete="new-password" placeholder="একই পাসওয়ার্ড আবার লিখুন" />
+                          <button type="button" class="pwd-toggle-btn" data-toggle-pwd="resetNewPasswordConfirm" aria-label="পাসওয়ার্ড দেখুন">${eyeIcon}</button>
+                        </div>
+                      </div>
+
+                      <button type="submit" class="btn btn-accent btn-block hero-cta-pill" id="authSubmitBtn">নতুন পাসওয়ার্ড সেভ করে লগইন করুন ↗</button>
+                    </form>
+                  `
+                  : `
+                  <form id="passwordLoginForm" class="form-grid auth-form-grid">
                     <div class="field">
                       <label for="loginEmail">নিবন্ধিত Gmail ঠিকানা</label>
-                      <input id="loginEmail" type="email" required placeholder="আপনার Gmail ঠিকানা লিখুন" />
+                      <input id="loginEmail" type="email" required autocomplete="email" value="${escHtml(state.authDraft.email || '')}" placeholder="আপনার Gmail ঠিকানা লিখুন" />
                     </div>
-                    <button type="button" class="btn btn-dark auth-otp-btn" id="sendOtpBtn">OTP পাঠান</button>
-                  </div>
 
-                  <div id="otpNoticeSlot"></div>
+                    <div class="field">
+                      <label for="loginPassword">পাসওয়ার্ড</label>
+                      <div class="pwd-input-wrap">
+                        <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="আপনার পাসওয়ার্ড লিখুন" />
+                        <button type="button" class="pwd-toggle-btn" data-toggle-pwd="loginPassword" aria-label="পাসওয়ার্ড দেখুন">${eyeIcon}</button>
+                      </div>
+                    </div>
 
-                  <div class="field">
-                    <label for="loginOtp">Gmail OTP কোড</label>
-                    <input id="loginOtp" type="text" inputmode="numeric" maxlength="6" required placeholder="Gmail-এ প্রাপ্ত ৬ সংখ্যার কোড" />
-                  </div>
+                    <div class="auth-forgot-row">
+                      <button type="button" class="text-link" data-set-auth-mode="reset">পাসওয়ার্ড ভুলে গেছেন? / নতুন পাসওয়ার্ড সেট করুন</button>
+                    </div>
 
-                  <div class="auth-resend-row">
-                    কোড পাননি? <button type="button" class="text-link" id="resendOtpBtn">আবার পাঠান</button>
-                    <span id="otpCountdownText"></span>
-                  </div>
-
-                  <button type="submit" class="btn btn-accent btn-block hero-cta-pill" id="authSubmitBtn">যাচাই করে লগইন করুন ↗</button>
-                </form>
-              `
+                    <button type="submit" class="btn btn-accent btn-block hero-cta-pill" id="authSubmitBtn">লগইন করুন ↗</button>
+                  </form>
+                `
             }
 
             <div class="auth-bottom-links">
-              <span>${isSignup ? 'ইতিমধ্যে অ্যাকাউন্ট আছে?' : 'নতুন ব্যবহারকারী?'}
-                <button type="button" class="text-link" data-set-auth-mode="${isSignup ? 'login' : 'signup'}">${isSignup ? 'লগইন করুন' : 'রেজিস্ট্রেশন করুন'}</button>
+              <span>${isSignup ? 'ইতিমধ্যে অ্যাকাউন্ট আছে?' : isReset ? 'পাসওয়ার্ড মনে পড়েছে?' : 'নতুন ব্যবহারকারী?'}
+                <button type="button" class="text-link" data-set-auth-mode="${isSignup || isReset ? 'login' : 'signup'}">${isSignup || isReset ? 'লগইন করুন' : 'রেজিস্ট্রেশন করুন'}</button>
               </span>
               <button type="button" class="text-link" data-nav="home">হোমপেজ দেখুন →</button>
             </div>
@@ -5804,6 +6053,41 @@ body {
         </div>
       </section>
     `;
+
+    /* Toggle password visibility */
+    appMain.querySelectorAll('[data-toggle-pwd]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.getAttribute('data-toggle-pwd'));
+        if (!target) return;
+        target.type = target.type === 'password' ? 'text' : 'password';
+      });
+    });
+
+    const completeLoginSession = (userObj, toastMsg) => {
+      const safeUser = { ...userObj };
+      delete safeUser.passwordHash;
+      currentUser = safeUser;
+      const idx = users.findIndex((u) => (u.email || '').toLowerCase() === (userObj.email || '').toLowerCase());
+      const mergedLocal = idx >= 0 ? { ...users[idx], ...userObj } : userObj;
+      users = [mergedLocal, ...users.filter((u) => (u.email || '').toLowerCase() !== (userObj.email || '').toLowerCase())];
+      state.dashTab = safeUser.role === 'tutor' ? 'tutor' : 'student';
+      saveJSON(K_USERS, users);
+      saveJSON(K_USER, safeUser);
+      generatedOTP = null;
+      state.authSignupStep = 1;
+      state.resetStep = 1;
+      state.authVerifyToken = '';
+      state.authDraft = { name: '', phone: '', email: '' };
+      state.authGateMsg = '';
+      showToast(toastMsg);
+      if (state.pendingAction) {
+        const fn = state.pendingAction;
+        state.pendingAction = null;
+        fn();
+      } else {
+        navigate('home');
+      }
+    };
 
     const startOtpCooldown = () => {
       otpCountdown = 60;
@@ -5821,7 +6105,7 @@ body {
         showToast(`অনুগ্রহ করে ${toBn(otpCountdown)} সেকেন্ড পর আবার চেষ্টা করুন`);
         return;
       }
-      const emailEl = document.getElementById(isSignup ? 'authEmail' : 'loginEmail');
+      const emailEl = document.getElementById(isSignup ? 'authEmail' : 'resetEmail');
       const email = emailEl ? emailEl.value.trim().toLowerCase() : '';
       if (!email || !email.includes('@') || !email.includes('.')) {
         showToast('অনুগ্রহ করে সঠিক Gmail ঠিকানা দিন');
@@ -5869,7 +6153,7 @@ body {
           if (slot) {
             slot.innerHTML = `<div class="otp-hint-box">লোকাল ডেমো কোড: ${generatedOTP}</div>`;
           }
-          const otpInput = document.getElementById(isSignup ? 'authOtp' : 'loginOtp');
+          const otpInput = document.getElementById(isSignup ? 'authOtp' : 'resetOtp');
           if (otpInput) otpInput.value = generatedOTP;
           showToast(`ডেমো OTP কোড: ${generatedOTP}`);
           startOtpCooldown();
@@ -5901,7 +6185,7 @@ body {
         }
       }
       if (generatedOTP && code === generatedOTP) {
-        return { ok: true, verified: true, existingUser: null };
+        return { ok: true, verified: true, verifyToken: 'local-demo-token', existingUser: null };
       }
       return { ok: false, error: 'সঠিক ৬ সংখ্যার OTP কোড দিন (প্রথমে "OTP পাঠান" ক্লিক করুন)' };
     };
@@ -5911,9 +6195,20 @@ body {
     if (sendBtn) sendBtn.addEventListener('click', triggerOtp);
     if (resendBtn) resendBtn.addEventListener('click', triggerOtp);
 
-    const signupForm = document.getElementById('otpSignupForm');
-    if (signupForm) {
-      signupForm.addEventListener('submit', async (e) => {
+    const changeEmailBtn = document.getElementById('changeSignupEmailBtn');
+    if (changeEmailBtn) {
+      changeEmailBtn.addEventListener('click', () => {
+        state.authSignupStep = 1;
+        state.authVerifyToken = '';
+        renderAuthView();
+        initRoleRotator();
+      });
+    }
+
+    /* Signup Step 1: Verify Gmail OTP */
+    const signupStep1Form = document.getElementById('otpSignupStep1Form');
+    if (signupStep1Form) {
+      signupStep1Form.addEventListener('submit', async (e) => {
         e.preventDefault();
         const name = document.getElementById('authName').value.trim();
         const phone = document.getElementById('authPhone').value.trim();
@@ -5922,7 +6217,7 @@ body {
         const submitBtn = document.getElementById('authSubmitBtn');
         if (submitBtn) {
           submitBtn.disabled = true;
-          submitBtn.textContent = 'যাচাই হচ্ছে...';
+          submitBtn.textContent = 'OTP যাচাই হচ্ছে...';
         }
         try {
           const v = await verifySubmittedOtp(email, code);
@@ -5930,49 +6225,164 @@ body {
             showToast((v && v.error) || 'ভুল বা মেয়াদোত্তীর্ণ OTP কোড');
             return;
           }
-          const user = {
-            id: `u-${Date.now()}`,
-            name,
-            phone,
-            email,
-            role: state.authRole,
-            authProvider: 'gmail-otp',
-            verified: true,
-            area: 'খুলশী'
-          };
-          users = [user, ...users.filter((u) => (u.email || '').toLowerCase() !== email)];
-          currentUser = user;
-          state.dashTab = user.role === 'tutor' ? 'tutor' : 'student';
-          saveJSON(K_USERS, users);
-          saveJSON(K_USER, user);
-          pushToSheets('upsertUser', user);
-          generatedOTP = null;
-          state.authGateMsg = '';
-          showToast(`ইস্কুলে স্বাগতম, ${user.name}! Gmail OTP যাচাই সম্পন্ন হয়েছে`);
-          if (state.pendingAction) {
-            const fn = state.pendingAction;
-            state.pendingAction = null;
-            fn();
-          } else {
-            navigate('home');
-          }
+          state.authDraft = { name, phone, email };
+          state.authVerifyToken = v.verifyToken || 'local-demo-token';
+          state.authSignupStep = 2;
+          showToast('Gmail যাচাই সম্পন্ন! এখন আপনার পাসওয়ার্ড সেট করুন');
+          renderAuthView();
+          initRoleRotator();
         } catch {
           showToast('যাচাই করতে সমস্যা হয়েছে — আবার চেষ্টা করুন');
         } finally {
           if (submitBtn) {
             submitBtn.disabled = false;
-            submitBtn.textContent = 'যাচাই করে শুরু করুন ↗';
+            submitBtn.textContent = 'OTP যাচাই করে পরবর্তী ধাপে যান ↗';
           }
         }
       });
     }
 
-    const loginForm = document.getElementById('otpLoginForm');
-    if (loginForm) {
-      loginForm.addEventListener('submit', async (e) => {
+    /* Signup Step 2: Set Password & Complete Registration */
+    const signupStep2Form = document.getElementById('otpSignupStep2Form');
+    if (signupStep2Form) {
+      signupStep2Form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const pwd = document.getElementById('signupPassword').value;
+        const confirmPwd = document.getElementById('signupPasswordConfirm').value;
+        if (pwd.length < 6) {
+          showToast('পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে');
+          return;
+        }
+        if (pwd !== confirmPwd) {
+          showToast('দুটি পাসওয়ার্ড মেলেনি — আবার লিখুন');
+          return;
+        }
+        const submitBtn = document.getElementById('authSubmitBtn');
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'অ্যাকাউন্ট তৈরি হচ্ছে...';
+        }
+        try {
+          const email = state.authDraft.email;
+          const pwdHash = hashPassword(email, pwd);
+          const newUser = {
+            id: `u-${Date.now()}`,
+            name: state.authDraft.name,
+            phone: state.authDraft.phone,
+            email,
+            role: state.authRole,
+            authProvider: 'gmail-password',
+            passwordHash: pwdHash,
+            verified: true,
+            area: 'খুলশী'
+          };
+          const scriptUrl = getActiveScriptUrl();
+          if (scriptUrl) {
+            const sep = scriptUrl.includes('?') ? '&' : '?';
+            const reqUrl = `${scriptUrl}${sep}action=completeSignup&email=${encodeURIComponent(email)}&passwordHash=${encodeURIComponent(pwdHash)}&verifyToken=${encodeURIComponent(state.authVerifyToken)}&name=${encodeURIComponent(newUser.name)}&phone=${encodeURIComponent(newUser.phone)}&role=${encodeURIComponent(newUser.role)}&area=${encodeURIComponent(newUser.area)}&_t=${Date.now()}`;
+            const res = await fetch(reqUrl, { method: 'GET', redirect: 'follow' });
+            const rawText = await res.text();
+            let data = null;
+            try {
+              data = JSON.parse(rawText);
+            } catch {
+              data = null;
+            }
+            if (data && data.ok && data.user) {
+              completeLoginSession({ ...data.user, passwordHash: pwdHash }, `ইস্কুলে স্বাগতম, ${data.user.name}! এখন থেকে Gmail ও পাসওয়ার্ড দিয়ে দ্রুত লগইন করতে পারবেন`);
+              return;
+            }
+            if (data && data.error) {
+              showToast(data.error);
+              return;
+            }
+            // Fallback if Apps Script not yet redeployed with completeSignup
+            pushToSheets('upsertUser', newUser);
+          }
+          completeLoginSession(newUser, `ইস্কুলে স্বাগতম, ${newUser.name}! এখন থেকে Gmail ও পাসওয়ার্ড দিয়ে দ্রুত লগইন করতে পারবেন`);
+        } catch {
+          showToast('অ্যাকাউন্ট তৈরি করতে সমস্যা হয়েছে — আবার চেষ্টা করুন');
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'পাসওয়ার্ড সেট করে অ্যাকাউন্ট খুলুন ↗';
+          }
+        }
+      });
+    }
+
+    /* Fast Login: Gmail + Password */
+    const pwdLoginForm = document.getElementById('passwordLoginForm');
+    if (pwdLoginForm) {
+      pwdLoginForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const email = document.getElementById('loginEmail').value.trim().toLowerCase();
-        const code = document.getElementById('loginOtp').value.trim();
+        const pwd = document.getElementById('loginPassword').value;
+        if (!email || !pwd) {
+          showToast('অনুগ্রহ করে Gmail ও পাসওয়ার্ড লিখুন');
+          return;
+        }
+        const submitBtn = document.getElementById('authSubmitBtn');
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'লগইন হচ্ছে...';
+        }
+        try {
+          const pwdHash = hashPassword(email, pwd);
+          const scriptUrl = getActiveScriptUrl();
+          if (scriptUrl) {
+            const sep = scriptUrl.includes('?') ? '&' : '?';
+            const reqUrl = `${scriptUrl}${sep}action=loginWithPassword&email=${encodeURIComponent(email)}&passwordHash=${encodeURIComponent(pwdHash)}&_t=${Date.now()}`;
+            const res = await fetch(reqUrl, { method: 'GET', redirect: 'follow' });
+            const rawText = await res.text();
+            let data = null;
+            try {
+              data = JSON.parse(rawText);
+            } catch {
+              data = null;
+            }
+            if (data && data.ok && data.user) {
+              completeLoginSession({ ...data.user, passwordHash: pwdHash }, `স্বাগতম, ${data.user.name}!`);
+              return;
+            }
+            if (data && data.error) {
+              showToast(data.error);
+              return;
+            }
+          }
+          // Local fallback
+          const localFound = users.find((u) => (u.email || '').toLowerCase() === email);
+          if (!localFound) {
+            showToast('এই Gmail দিয়ে কোনো অ্যাকাউন্ট পাওয়া যায়নি');
+            return;
+          }
+          if (!localFound.passwordHash) {
+            showToast('এই অ্যাকাউন্টে এখনো পাসওয়ার্ড সেট করা হয়নি — নিচের "পাসওয়ার্ড ভুলে গেছেন?" থেকে সেট করুন');
+            return;
+          }
+          if (localFound.passwordHash !== pwdHash) {
+            showToast('পাসওয়ার্ড সঠিক নয় — আবার চেষ্টা করুন');
+            return;
+          }
+          completeLoginSession(localFound, `স্বাগতম, ${localFound.name}!`);
+        } catch {
+          showToast('লগইন করতে সমস্যা হয়েছে — ইন্টারনেট বা Apps Script সংযোগ চেক করুন');
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'লগইন করুন ↗';
+          }
+        }
+      });
+    }
+
+    /* Reset Password Step 1: Verify Gmail OTP */
+    const resetStep1Form = document.getElementById('resetStep1Form');
+    if (resetStep1Form) {
+      resetStep1Form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('resetEmail').value.trim().toLowerCase();
+        const code = document.getElementById('resetOtp').value.trim();
         const submitBtn = document.getElementById('authSubmitBtn');
         if (submitBtn) {
           submitBtn.disabled = true;
@@ -5984,39 +6394,84 @@ body {
             showToast((v && v.error) || 'ভুল বা মেয়াদোত্তীর্ণ OTP কোড');
             return;
           }
-          const found =
-            (v && v.existingUser) ||
-            users.find((u) => (u.email || '').toLowerCase() === email) || {
-              id: `u-${Date.now()}`,
-              name: email.split('@')[0] || 'ইস্কুল ব্যবহারকারী',
-              email,
-              phone: '',
-              role: 'student',
-              authProvider: 'gmail-otp',
-              verified: true,
-              area: 'খুলশী'
-            };
-          currentUser = found;
-          users = [found, ...users.filter((u) => u.id !== found.id && (u.email || '').toLowerCase() !== email)];
-          state.dashTab = found.role === 'tutor' ? 'tutor' : 'student';
-          saveJSON(K_USERS, users);
-          saveJSON(K_USER, found);
-          generatedOTP = null;
-          state.authGateMsg = '';
-          showToast(`স্বাগতম, ${found.name}!`);
-          if (state.pendingAction) {
-            const fn = state.pendingAction;
-            state.pendingAction = null;
-            fn();
-          } else {
-            navigate('home');
-          }
+          state.authDraft.email = email;
+          state.authVerifyToken = v.verifyToken || 'local-demo-token';
+          state.resetStep = 2;
+          showToast('Gmail যাচাই সম্পন্ন! এখন নতুন পাসওয়ার্ড সেট করুন');
+          renderAuthView();
+          initRoleRotator();
         } catch {
           showToast('যাচাই করতে সমস্যা হয়েছে — আবার চেষ্টা করুন');
         } finally {
           if (submitBtn) {
             submitBtn.disabled = false;
-            submitBtn.textContent = 'যাচাই করে লগইন করুন ↗';
+            submitBtn.textContent = 'OTP যাচাই করুন ↗';
+          }
+        }
+      });
+    }
+
+    /* Reset Password Step 2: Save New Password */
+    const resetStep2Form = document.getElementById('resetStep2Form');
+    if (resetStep2Form) {
+      resetStep2Form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const pwd = document.getElementById('resetNewPassword').value;
+        const confirmPwd = document.getElementById('resetNewPasswordConfirm').value;
+        if (pwd.length < 6) {
+          showToast('পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে');
+          return;
+        }
+        if (pwd !== confirmPwd) {
+          showToast('দুটি পাসওয়ার্ড মেলেনি — আবার লিখুন');
+          return;
+        }
+        const submitBtn = document.getElementById('authSubmitBtn');
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'সেভ হচ্ছে...';
+        }
+        try {
+          const email = state.authDraft.email;
+          const pwdHash = hashPassword(email, pwd);
+          const scriptUrl = getActiveScriptUrl();
+          if (scriptUrl) {
+            const sep = scriptUrl.includes('?') ? '&' : '?';
+            const reqUrl = `${scriptUrl}${sep}action=resetPassword&email=${encodeURIComponent(email)}&passwordHash=${encodeURIComponent(pwdHash)}&verifyToken=${encodeURIComponent(state.authVerifyToken)}&_t=${Date.now()}`;
+            const res = await fetch(reqUrl, { method: 'GET', redirect: 'follow' });
+            const rawText = await res.text();
+            let data = null;
+            try {
+              data = JSON.parse(rawText);
+            } catch {
+              data = null;
+            }
+            if (data && data.ok && data.user) {
+              completeLoginSession({ ...data.user, passwordHash: pwdHash }, 'নতুন পাসওয়ার্ড সেভ হয়েছে এবং লগইন সম্পন্ন!');
+              return;
+            }
+            if (data && data.error) {
+              showToast(data.error);
+              return;
+            }
+          }
+          const existing = users.find((u) => (u.email || '').toLowerCase() === email) || {
+            id: `u-${Date.now()}`,
+            name: email.split('@')[0] || 'ইস্কুল ব্যবহারকারী',
+            email,
+            phone: '',
+            role: 'student',
+            area: 'খুলশী'
+          };
+          const updated = { ...existing, passwordHash: pwdHash, authProvider: 'gmail-password', verified: true };
+          pushToSheets('upsertUser', updated);
+          completeLoginSession(updated, 'নতুন পাসওয়ার্ড সেভ হয়েছে এবং লগইন সম্পন্ন!');
+        } catch {
+          showToast('পাসওয়ার্ড সেভ করতে সমস্যা হয়েছে — আবার চেষ্টা করুন');
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'নতুন পাসওয়ার্ড সেভ করে লগইন করুন ↗';
           }
         }
       });
@@ -7855,7 +8310,12 @@ body {
 
     const authModeBtn = e.target.closest('[data-set-auth-mode]');
     if (authModeBtn) {
+      const loginEmailVal = document.getElementById('loginEmail')?.value.trim().toLowerCase() || '';
+      if (loginEmailVal) state.authDraft.email = loginEmailVal;
       state.authMode = authModeBtn.getAttribute('data-set-auth-mode');
+      state.authSignupStep = 1;
+      state.resetStep = 1;
+      state.authVerifyToken = '';
       renderAuthView();
       initRoleRotator();
       return;
@@ -7863,6 +8323,11 @@ body {
 
     const roleBtn = e.target.closest('[data-set-role]');
     if (roleBtn) {
+      state.authDraft = {
+        name: document.getElementById('authName')?.value || state.authDraft.name,
+        phone: document.getElementById('authPhone')?.value || state.authDraft.phone,
+        email: document.getElementById('authEmail')?.value || state.authDraft.email
+      };
       state.authRole = roleBtn.getAttribute('data-set-role');
       renderAuthView();
       initRoleRotator();

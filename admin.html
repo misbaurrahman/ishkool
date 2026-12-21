@@ -716,7 +716,7 @@
                               <span class="avatar">${renderAvatar(u.avatar, u.name)}</span>
                               <div>
                                 <div class="item-title">${escHtml(u.name || 'নামহীন')} <span class="badge ${u.role === 'tutor' ? 'badge--ok' : 'badge--neutral'}">${u.role === 'tutor' ? 'টিউটর' : 'অভিভাবক / শিক্ষার্থী'}</span></div>
-                                <div class="item-sub">${escHtml(u.phone || 'ফোন নেই')} ${u.email ? `· ${escHtml(u.email)}` : ''} · ${escHtml(u.area || 'চট্টগ্রাম')} · লগইন: ${u.authProvider === 'google' ? 'Google' : 'OTP'}</div>
+                                <div class="item-sub">${escHtml(u.phone || 'ফোন নেই')} ${u.email ? `· ${escHtml(u.email)}` : ''} · ${escHtml(u.area || 'চট্টগ্রাম')} · লগইন: ${u.authProvider === 'gmail-password' ? 'Gmail ও পাসওয়ার্ড' : 'Gmail OTP'}</div>
                               </div>
                             </div>
                           </div>
