@@ -408,16 +408,15 @@
 
       /* ---------- Config & State ---------- */
       const DEFAULT_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwMyi6EkQfwEehxy0nD2LrKr2PvhGXLSu3v2Mg8jSHBEStB2EUez1CiywPc1X3TgJvm1w/exec';
-      let config = loadJSON(K_ADMIN_CFG, {
-        scriptUrl: DEFAULT_SCRIPT_URL,
-        adminSecret: 'ISHKOOL-ADMIN-2026'
-      });
+      let config = loadJSON(K_ADMIN_CFG, { scriptUrl: DEFAULT_SCRIPT_URL });
+      delete config.adminSecret; // never keep the secret in localStorage
+      config.adminSecret = sessionStorage.getItem(K_ADMIN_AUTH) || '';
       if (!config.scriptUrl) {
         config.scriptUrl = DEFAULT_SCRIPT_URL;
       }
 
       let state = {
-        authed: sessionStorage.getItem(K_ADMIN_AUTH) === '1',
+        authed: Boolean(sessionStorage.getItem(K_ADMIN_AUTH)),
         tab: 'tuitions',
         search: '',
         statusFilter: 'all',
@@ -440,8 +439,11 @@
         state.syncing = true;
         render();
         try {
-          const sep = config.scriptUrl.includes('?') ? '&' : '?';
-          const res = await fetch(`${config.scriptUrl}${sep}action=sync`, { method: 'GET' });
+          const res = await fetch(config.scriptUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'adminSync', adminSecret: config.adminSecret })
+          });
           const data = await res.json();
           if (data && data.ok) {
             state.liveConnected = true;
@@ -561,23 +563,26 @@
               <form id="adminLoginForm">
                 <div class="field">
                   <label for="adminSecretInput">অ্যাডমিন সিক্রেট কোড</label>
-                  <input class="input" id="adminSecretInput" type="password" required placeholder="ডিফল্ট: ISHKOOL-ADMIN-2026" />
+                  <input class="input" id="adminSecretInput" type="password" required autocomplete="current-password" />
                 </div>
                 <button type="submit" class="btn btn-primary btn-block">অ্যাডমিন পোর্টালে প্রবেশ করুন</button>
               </form>
-              <p style="margin:14px 0 0;font-size:0.78rem;color:var(--ink-muted);">ডিফল্ট কোড: <code>ISHKOOL-ADMIN-2026</code> (লগইনের পর সেটিংস থেকে পরিবর্তন করতে পারবেন)</p>
             </div>
           </section>
         `;
         document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
           e.preventDefault();
           const entered = document.getElementById('adminSecretInput').value.trim();
-          if (entered !== config.adminSecret && entered !== 'ISHKOOL-ADMIN-2026') {
-            showToast('ভুল অ্যাডমিন সিক্রেট কোড');
+          if (!entered) return;
+          config.adminSecret = entered;
+          const check = await apiPost({ action: 'verifyAdmin' });
+          if (!check || !check.ok) {
+            config.adminSecret = '';
+            showToast(check && check.localOnly ? 'Apps Script URL সেট করা নেই' : 'ভুল অ্যাডমিন সিক্রেট কোড');
             return;
           }
           state.authed = true;
-          sessionStorage.setItem(K_ADMIN_AUTH, '1');
+          sessionStorage.setItem(K_ADMIN_AUTH, entered);
           showToast('অ্যাডমিন পোর্টালে স্বাগতম!');
           if (config.scriptUrl) await apiGetSync();
           render();
@@ -593,7 +598,7 @@
       const renderDashboard = () => {
         const root = document.getElementById('adminRoot');
         const pendingCount = state.tuitions.filter((x) => x.status === 'পর্যালোচনায় আছে').length;
-        const publishedCount = state.tuitions.filter((x) => x.status === 'প্রকাশিত').length;
+        const publishedCount = state.tuitions.filter((x) => x.status === 'প্রকাশিত' || x.status === 'খোলা').length;
         const verifiedTutors = state.tutors.filter((x) => x.verified).length;
         const q = state.search.trim().toLowerCase();
 
@@ -741,7 +746,7 @@
                 </div>
                 <div class="field">
                   <label for="cfgSecret">অ্যাডমিন সিক্রেট কোড (Apps Script-এর ADMIN_SECRET-এর সাথে মিলতে হবে)</label>
-                  <input class="input" id="cfgSecret" type="text" required value="${escHtml(config.adminSecret)}" />
+                  <input class="input" id="cfgSecret" type="password" autocomplete="new-password" placeholder="অপরিবর্তিত রাখতে ফাঁকা রাখুন" />
                 </div>
                 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
                   <button type="submit" class="btn btn-primary">সেটিংস সংরক্ষণ ও সিঙ্ক করুন</button>
@@ -805,8 +810,9 @@
           cfgForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             config.scriptUrl = document.getElementById('cfgScriptUrl').value.trim();
-            config.adminSecret = document.getElementById('cfgSecret').value.trim() || 'ISHKOOL-ADMIN-2026';
-            saveJSON(K_ADMIN_CFG, config);
+            const newSecret = document.getElementById('cfgSecret').value.trim();
+            if (newSecret) { config.adminSecret = newSecret; sessionStorage.setItem(K_ADMIN_AUTH, newSecret); }
+            saveJSON(K_ADMIN_CFG, { scriptUrl: config.scriptUrl });
             if (config.scriptUrl) {
               const ok = await apiGetSync();
               if (ok) showToast('Google Sheets-এর সাথে সফলভাবে সংযুক্ত ও সিঙ্ক হয়েছে!');
@@ -896,6 +902,7 @@
         if (e.target.closest('#adminLogoutBtn')) {
           state.authed = false;
           sessionStorage.removeItem(K_ADMIN_AUTH);
+        config.adminSecret = '';
           showToast('অ্যাডমিন সেশন লগ-আউট হয়েছে');
           render();
         }

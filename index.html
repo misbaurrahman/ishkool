@@ -5423,18 +5423,45 @@ body {
   const K_SAVED_TUTORS = 'ishkool_uikit_saved_tutors_v1';
   const K_SAVED_TUITIONS = 'ishkool_uikit_saved_tuitions_v1';
 
+  /* Neutralises HTML/attribute injection in any data that comes from storage or the server */
+  function sanitizeDeep(v) {
+    if (typeof v === 'string') {
+      return v
+        .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '')
+        .replace(/[<>]/g, '')
+        .replace(/["'`]/g, (c) => (c === '"' ? '\u201D' : '\u2019'));
+    }
+    if (Array.isArray(v)) return v.map(sanitizeDeep);
+    if (v && typeof v === 'object') {
+      const o = {};
+      Object.keys(v).forEach((k) => {
+        if (k === '__proto__' || k === 'constructor' || k === 'prototype') return;
+        o[k] = sanitizeDeep(v[k]);
+      });
+      return o;
+    }
+    return v;
+  }
+  const asArr = (v) => (Array.isArray(v) ? v : v ? [String(v)] : []);
+  const normTutor = (t) => ({
+    ...t,
+    education: asArr(t.education), subjects: asArr(t.subjects), classes: asArr(t.classes),
+    preferredAreas: asArr(t.preferredAreas), reviews: asArr(t.reviews).filter((r) => r && typeof r === 'object')
+  });
+  const normTuition = (t) => ({ ...t, subjects: asArr(t.subjects) });
+  const normList = (arr, fn) => (Array.isArray(arr) ? arr.filter((x) => x && typeof x === 'object').map(fn) : arr);
   const loadJSON = (k, fb) => {
     try {
       const r = localStorage.getItem(k);
-      return r ? JSON.parse(r) : fb;
+      return r ? sanitizeDeep(JSON.parse(r)) : fb;
     } catch {
       return fb;
     }
   };
   const saveJSON = (k, v) => localStorage.setItem(k, JSON.stringify(v));
 
-  let tutors = loadJSON(K_TUTORS, DEFAULT_TUTORS);
-  let tuitions = loadJSON(K_TUITIONS, DEFAULT_TUITIONS);
+  let tutors = normList(loadJSON(K_TUTORS, DEFAULT_TUTORS), normTutor);
+  let tuitions = normList(loadJSON(K_TUITIONS, DEFAULT_TUITIONS), normTuition);
   let users = loadJSON(K_USERS, []);
   let currentUser = loadJSON(K_USER, null);
   let applications = loadJSON(K_APPS, []);
@@ -5597,33 +5624,42 @@ body {
   const pushToSheets = (action, data) => {
     const url = getActiveScriptUrl();
     if (!url || !data) return;
+    const payload = sanitizeDeep(data);
+    delete payload.passwordHash;
+    delete payload.sessionToken;
     fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ action, data })
-    }).catch(() => {});
+      body: JSON.stringify({ action, data: payload, sessionToken: (currentUser && currentUser.sessionToken) || '' })
+    })
+      .then((r) => r.json())
+      .then((d) => {
+        if (d && d.ok === false && d.error) showToast(d.error);
+      })
+      .catch(() => {});
   };
   const hydrateFromSheets = async () => {
     const url = getActiveScriptUrl();
     if (!url) return;
     try {
       const sep = url.includes('?') ? '&' : '?';
-      const res = await fetch(`${url}${sep}action=sync`);
+      const tok = currentUser && currentUser.sessionToken ? `&sessionToken=${encodeURIComponent(currentUser.sessionToken)}` : '';
+      const res = await fetch(`${url}${sep}action=sync${tok}`);
       const d = await res.json();
       if (!d || !d.ok) return;
       let changed = false;
       if (Array.isArray(d.tuitions) && d.tuitions.length) {
-        tuitions = d.tuitions;
+        tuitions = normList(sanitizeDeep(d.tuitions), normTuition);
         saveJSON(K_TUITIONS, tuitions);
         changed = true;
       }
       if (Array.isArray(d.tutors) && d.tutors.length) {
-        tutors = d.tutors;
+        tutors = normList(sanitizeDeep(d.tutors), normTutor);
         saveJSON(K_TUTORS, tutors);
         changed = true;
       }
       if (Array.isArray(d.users) && d.users.length) {
-        users = d.users;
+        users = sanitizeDeep(d.users);
         saveJSON(K_USERS, users);
         changed = true;
       }
@@ -5734,7 +5770,7 @@ body {
       `;
       if (mobileAuthSlot) {
         mobileAuthSlot.innerHTML = `
-          <button type="button" class="btn btn-dark btn-block" data-nav="dashboard">আমার ড্যাশবোর্ড (${currentUser.name})</button>
+          <button type="button" class="btn btn-dark btn-block" data-nav="dashboard">আমার ড্যাশবোর্ড (${escHtml(currentUser.name)})</button>
           <button type="button" class="btn btn-outline btn-block" data-logout>লগ-আউট</button>
         `;
       }
@@ -6269,11 +6305,14 @@ body {
       delete safeUser.passwordHash;
       currentUser = safeUser;
       const idx = users.findIndex((u) => (u.email || '').toLowerCase() === (userObj.email || '').toLowerCase());
-      const mergedLocal = idx >= 0 ? { ...users[idx], ...userObj } : userObj;
+      const mergedLocal = { ...(idx >= 0 ? users[idx] : {}), ...userObj };
+      delete mergedLocal.passwordHash;
+      delete mergedLocal.sessionToken;
       users = [mergedLocal, ...users.filter((u) => (u.email || '').toLowerCase() !== (userObj.email || '').toLowerCase())];
       state.dashTab = safeUser.role === 'tutor' ? 'tutor' : 'student';
       saveJSON(K_USERS, users);
       saveJSON(K_USER, safeUser);
+      hydrateFromSheets();
       generatedOTP = null;
       state.authSignupStep = 1;
       state.resetStep = 1;
@@ -6350,14 +6389,7 @@ body {
             showToast(hint);
           }
         } else {
-          generatedOTP = String(Math.floor(100000 + Math.random() * 900000));
-          if (slot) {
-            slot.innerHTML = `<div class="otp-hint-box">লোকাল ডেমো কোড: ${generatedOTP}</div>`;
-          }
-          const otpInput = document.getElementById(isSignup ? 'authOtp' : 'resetOtp');
-          if (otpInput) otpInput.value = generatedOTP;
-          showToast(`ডেমো OTP কোড: ${generatedOTP}`);
-          startOtpCooldown();
+          showToast('সার্ভার সংযোগ কনফিগার করা নেই — অ্যাডমিনের সাথে যোগাযোগ করুন');
         }
       } catch {
         const errMsg = 'সার্ভারের সাথে সংযোগ করা যায়নি — Apps Script-এ Who has access: Anyone ও নতুন ভার্সন Deploy নিশ্চিত করুন';
@@ -6497,8 +6529,8 @@ body {
               showToast(data.error);
               return;
             }
-            // Fallback if Apps Script not yet redeployed with completeSignup
-            pushToSheets('upsertUser', newUser);
+            showToast('সার্ভারের সাথে সংযোগ করা যায়নি — আবার চেষ্টা করুন');
+            return;
           }
           completeLoginSession(newUser, `ইস্কুলে স্বাগতম, ${newUser.name}! এখন থেকে Gmail ও পাসওয়ার্ড দিয়ে দ্রুত লগইন করতে পারবেন`);
         } catch {
@@ -6551,21 +6583,7 @@ body {
               return;
             }
           }
-          // Local fallback
-          const localFound = users.find((u) => (u.email || '').toLowerCase() === email);
-          if (!localFound) {
-            showToast('এই Gmail দিয়ে কোনো অ্যাকাউন্ট পাওয়া যায়নি');
-            return;
-          }
-          if (!localFound.passwordHash) {
-            showToast('এই অ্যাকাউন্টে এখনো পাসওয়ার্ড সেট করা হয়নি — নিচের "পাসওয়ার্ড ভুলে গেছেন?" থেকে সেট করুন');
-            return;
-          }
-          if (localFound.passwordHash !== pwdHash) {
-            showToast('পাসওয়ার্ড সঠিক নয় — আবার চেষ্টা করুন');
-            return;
-          }
-          completeLoginSession(localFound, `স্বাগতম, ${localFound.name}!`);
+          showToast('সার্ভারের সাথে সংযোগ করা যায়নি — আবার চেষ্টা করুন');
         } catch {
           showToast('লগইন করতে সমস্যা হয়েছে — ইন্টারনেট বা Apps Script সংযোগ চেক করুন');
         } finally {
@@ -6655,6 +6673,8 @@ body {
               showToast(data.error);
               return;
             }
+            showToast('সার্ভারের সাথে সংযোগ করা যায়নি — আবার চেষ্টা করুন');
+            return;
           }
           const existing = users.find((u) => (u.email || '').toLowerCase() === email) || {
             id: `u-${Date.now()}`,
@@ -6774,14 +6794,14 @@ body {
                   <div class="tutor-mini-head">
                     <span class="avatar">${renderAvatarInner(t.avatar, t.initials)}</span>
                     <div class="tutor-mini-info">
-                      <h3>${t.name}</h3>
-                      <p>${t.institution}</p>
+                      <h3>${escHtml(t.name)}</h3>
+                      <p>${escHtml(t.institution)}</p>
                     </div>
                   </div>
                   <div class="chip-row">
                     <span class="chip-tag">${t.subjects[0]}</span>
                     <span class="chip-tag">${t.classes[0]}</span>
-                    <span class="chip-tag">${t.area}</span>
+                    <span class="chip-tag">${escHtml(t.area)}</span>
                   </div>
                   <div class="card-foot-row">
                     <span class="salary-strong">${fmtMoney(t.salary)}</span>
@@ -6819,7 +6839,7 @@ body {
                 <article class="tuition-strip-card reveal">
                   <div class="tuition-strip-info">
                     <h3>${item.classLevel} · ${item.subjects.join(', ')}</h3>
-                    <p>${item.area}, চট্টগ্রাম · সপ্তাহে ${toBn(item.daysPerWeek)} দিন</p>
+                    <p>${escHtml(item.area)}, চট্টগ্রাম · সপ্তাহে ${toBn(item.daysPerWeek)} দিন</p>
                     <div class="post-author-row">
                       <span class="post-author-avatar">${renderAvatarInner(getPostAvatar(item), getInitial(item.guardianName || 'ই'))}</span>
                       <span class="post-author-name">${escHtml(item.guardianName || 'পোস্টদাতা')}</span>
@@ -7141,13 +7161,13 @@ body {
                             <span class="avatar">${renderAvatarInner(t.avatar, t.initials)}</span>
                             <div class="dir-card-info">
                               <div class="dir-title-row">
-                                <h3>${t.name}</h3>
+                                <h3>${escHtml(t.name)}</h3>
                                 ${t.verified ? `<span class="badge badge--verified">✓ যাচাইকৃত টিউটর</span>` : ''}
                               </div>
-                              <p class="dir-meta-sub">${t.institution} · ${toBn(t.experienceYears)} বছরের অভিজ্ঞতা</p>
+                              <p class="dir-meta-sub">${escHtml(t.institution)} · ${toBn(t.experienceYears)} বছরের অভিজ্ঞতা</p>
                               <div class="chip-row">
                                 ${t.subjects.map((s) => `<span class="chip-tag">${s}</span>`).join('')}
-                                <span class="chip-tag">${t.area}</span>
+                                <span class="chip-tag">${escHtml(t.area)}</span>
                                 <span class="chip-tag">${t.mode}</span>
                               </div>
                             </div>
@@ -7243,7 +7263,7 @@ body {
           <div class="breadcrumb">
             <button type="button" data-nav="tutors">টিউটর খুঁজুন</button>
             <span>›</span>
-            <span>${t.name}</span>
+            <span>${escHtml(t.name)}</span>
           </div>
 
           <div class="profile-hero-card">
@@ -7251,10 +7271,10 @@ body {
               <span class="avatar avatar--xl">${renderAvatarInner(t.avatar, t.initials)}</span>
               <div>
                 <div class="dir-title-row">
-                  <h1 style="font-size:1.5rem;color:var(--deep-navy);">${t.name}</h1>
+                  <h1 style="font-size:1.5rem;color:var(--deep-navy);">${escHtml(t.name)}</h1>
                   ${t.verified ? `<span class="badge badge--verified">✓ যাচাইকৃত টিউটর</span>` : ''}
                 </div>
-                <p style="color:var(--ink-muted);font-size:0.94rem;">${t.institution} · ${t.area}, চট্টগ্রাম</p>
+                <p style="color:var(--ink-muted);font-size:0.94rem;">${escHtml(t.institution)} · ${escHtml(t.area)}, চট্টগ্রাম</p>
                 <p style="font-weight:700;color:var(--deep-navy);font-size:0.9rem;margin-top:4px;">
                   <span class="review-star">★</span> ${toBn(t.rating)} · ${toBn(t.reviews.length)} টি রিভিউ
                 </p>
@@ -7276,7 +7296,7 @@ body {
             <div class="detail-stack">
               <article class="info-card">
                 <h2>পরিচিতি</h2>
-                <p>${t.bio}</p>
+                <p>${escHtml(t.bio)}</p>
               </article>
 
               <article class="info-card">
@@ -7308,7 +7328,7 @@ body {
                           (r) => `
                         <div class="review-item">
                           <div class="review-head"><span class="review-star">★ ${toBn(r.rating)}</span> — ${r.author}</div>
-                          <p>${r.text}</p>
+                          <p>${escHtml(r.text)}</p>
                           <div class="review-meta">যে অভিভাবক এই টিউটরের সঙ্গে যোগাযোগ করেছেন তাঁর রিভিউ</div>
                         </div>
                       `
@@ -7350,7 +7370,7 @@ body {
       requireAuth('টিউটরকে মেসেজ পাঠাতে প্রথমে জিমেইল দিয়ে লগইন বা রেজিস্ট্রেশন করুন।', () => {
         openModal(`
           <div class="modal-head">
-            <h2 style="font-size:1.2rem;color:var(--deep-navy);">${t.name}-কে মেসেজ পাঠান</h2>
+            <h2 style="font-size:1.2rem;color:var(--deep-navy);">${escHtml(t.name)}-কে মেসেজ পাঠান</h2>
             <button type="button" class="modal-close" data-close-modal aria-label="বন্ধ করুন">✕</button>
           </div>
           <form id="sendMsgForm" class="form-grid">
@@ -7380,7 +7400,7 @@ body {
       requireAuth('রিভিউ লিখতে প্রথমে লগইন করুন।', () => {
         openModal(`
           <div class="modal-head">
-            <h2 style="font-size:1.2rem;color:var(--deep-navy);">${t.name} সম্পর্কে রিভিউ লিখুন</h2>
+            <h2 style="font-size:1.2rem;color:var(--deep-navy);">${escHtml(t.name)} সম্পর্কে রিভিউ লিখুন</h2>
             <button type="button" class="modal-close" data-close-modal aria-label="বন্ধ করুন">✕</button>
           </div>
           <form id="reviewForm" class="form-grid">
@@ -7556,7 +7576,7 @@ body {
                               <h3>${item.classLevel} · ${item.subjects.join(', ')}</h3>
                               <span class="badge badge--open">খোলা</span>
                             </div>
-                            <p class="dir-meta-sub">${item.area}, চট্টগ্রাম · ${item.postedAt} পোস্ট করা হয়েছে</p>
+                            <p class="dir-meta-sub">${escHtml(item.area)}, চট্টগ্রাম · ${item.postedAt} পোস্ট করা হয়েছে</p>
                             <div class="post-author-row" style="margin:2px 0 8px;">
                               <span class="post-author-avatar">${renderAvatarInner(getPostAvatar(item), getInitial(item.guardianName || 'ই'))}</span>
                               <span class="post-author-name">${escHtml(item.guardianName || 'পোস্টদাতা')}</span>
@@ -7668,7 +7688,7 @@ body {
                   <h1 style="font-size:1.55rem;color:var(--deep-navy);">${item.classLevel} · ${item.subjects.join(', ')}</h1>
                   <span class="badge ${statusClass(item.status)}">${item.status === 'প্রকাশিত' ? 'খোলা' : item.status}</span>
                 </div>
-                <p style="color:var(--ink-muted);font-size:0.92rem;margin-top:6px;">${item.area}, চট্টগ্রাম · ${item.postedAt} পোস্ট করা হয়েছে (${item.id})</p>
+                <p style="color:var(--ink-muted);font-size:0.92rem;margin-top:6px;">${escHtml(item.area)}, চট্টগ্রাম · ${item.postedAt} পোস্ট করা হয়েছে (${item.id})</p>
               </article>
 
               <article class="info-card">
@@ -7678,7 +7698,7 @@ body {
                   <div class="spec-item"><small>কারিকুলাম</small><strong>${item.curriculum}</strong></div>
                   <div class="spec-item"><small>বিষয়</small><strong>${item.subjects.join(', ')}</strong></div>
                   <div class="spec-item"><small>টিউশনের ধরন</small><strong>${item.mode}</strong></div>
-                  <div class="spec-item"><small>এলাকা</small><strong>${item.area}, ${item.thana}</strong></div>
+                  <div class="spec-item"><small>এলাকা</small><strong>${escHtml(item.area)}, ${item.thana}</strong></div>
                   <div class="spec-item"><small>সপ্তাহে কত দিন</small><strong>${toBn(item.daysPerWeek)} দিন</strong></div>
                   <div class="spec-item"><small>বেতন</small><strong>${item.negotiable ? 'আলোচনা সাপেক্ষে' : fmtMoney(item.salary)}</strong></div>
                   <div class="spec-item"><small>টিউটরের লিঙ্গ পছন্দ</small><strong>${item.genderPref}</strong></div>
@@ -8197,7 +8217,7 @@ body {
               <div class="dash-row">
                 <div>
                   <strong>${item.classLevel} · ${item.subjects.join(', ')}</strong>
-                  <div style="font-size:0.84rem;color:var(--ink-muted);">${item.area}, চট্টগ্রাম · ${item.id}</div>
+                  <div style="font-size:0.84rem;color:var(--ink-muted);">${escHtml(item.area)}, চট্টগ্রাম · ${item.id}</div>
                 </div>
                 <span class="badge ${statusClass(item.status)}">${item.status}</span>
               </div>
@@ -8224,7 +8244,7 @@ body {
                     <div class="dash-row">
                       <div>
                         <strong>${a.title}</strong>
-                        <div style="font-size:0.84rem;color:var(--ink-muted);">${a.area}, চট্টগ্রাম · ${a.time}</div>
+                        <div style="font-size:0.84rem;color:var(--ink-muted);">${escHtml(a.area)}, চট্টগ্রাম · ${a.time}</div>
                       </div>
                       <span class="badge ${statusClass(a.status)}">${a.status}</span>
                     </div>
@@ -8480,6 +8500,13 @@ body {
 
   /* ---------- Master Render ---------- */
   const render = () => {
+    try {
+      renderInner();
+    } catch (err) {
+      appMain.innerHTML = '<section class="wrap" style="padding:64px 0;text-align:center"><h2>পেজটি লোড করা যায়নি</h2><p>অনুগ্রহ করে পেজ রিফ্রেশ করুন অথবা হোমে ফিরে যান।</p><a class="btn btn-dark" href="#home" data-nav="home">হোমে ফিরুন</a></section>';
+    }
+  };
+  const renderInner = () => {
     syncHeader();
     switch (state.view) {
       case 'auth':
