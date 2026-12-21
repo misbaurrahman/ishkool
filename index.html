@@ -4951,10 +4951,22 @@ body {
     padding: 0 12px;
     font-size: 0.87rem;
   }
+  #headerPostTuitionBtn {
+    grid-column: 1 / -1;
+  }
   .site-header .header-actions .btn,
   .site-header .user-account-pill {
     height: 38px;
   }
+}
+
+.quick-jump-btn--post {
+  background: linear-gradient(135deg, rgba(255, 238, 50, 0.42), rgba(255, 255, 255, 0.56));
+  border-color: rgba(255, 255, 255, 0.88);
+}
+
+.quick-jump-btn--post:hover {
+  background: linear-gradient(135deg, rgba(255, 238, 50, 0.72), rgba(255, 255, 255, 0.78));
 }
   </style>
 </head>
@@ -4972,6 +4984,7 @@ body {
         <div class="header-quick-jumps" role="navigation" aria-label="দ্রুত নেভিগেশন">
           <button type="button" class="quick-jump-btn" data-nav="tutors">টিউটর খুঁজুন</button>
           <button type="button" class="quick-jump-btn" data-nav="tuitions">টিউশন খুঁজুন</button>
+          <button type="button" class="quick-jump-btn quick-jump-btn--post" id="headerPostTuitionBtn" data-nav="post-tuition">টিউশন পোস্ট করুন</button>
         </div>
 
         <div class="header-actions" id="headerAuthSlot">
@@ -5654,6 +5667,10 @@ body {
           ? 'tuitions'
           : state.view;
 
+    const headerPostBtn = document.getElementById('headerPostTuitionBtn');
+    if (headerPostBtn) {
+      headerPostBtn.style.display = currentUser?.role === 'tutor' ? 'none' : '';
+    }
     document.querySelectorAll('.desktop-nav .nav-link, .header-quick-jumps .quick-jump-btn').forEach((link) => {
       const target = link.getAttribute('data-nav');
       link.classList.toggle('is-active', target === activeMobileKey);
