@@ -444,7 +444,8 @@ svg, img { display: block; max-width: 100%; }
   position: sticky;
   top: 0;
   z-index: 100;
-  height: var(--header-h);
+  height: auto;
+  min-height: var(--header-h);
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -453,7 +454,8 @@ svg, img { display: block; max-width: 100%; }
 }
 
 .header-inner {
-  height: 100%;
+  height: auto;
+  min-height: var(--header-h);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -4869,8 +4871,18 @@ body {
     0 0 0 1px rgba(32, 32, 32, 0.18);
 }
 
-.quick-jump-btn.is-active {
-  background: linear-gradient(135deg, rgba(255, 238, 50, 0.9), rgba(255, 209, 0, 0.78));
+.quick-jump-btn--post {
+  background: linear-gradient(135deg, rgba(255, 238, 50, 0.42), rgba(255, 255, 255, 0.56));
+  border-color: rgba(255, 255, 255, 0.88);
+}
+
+.quick-jump-btn--post:hover {
+  background: linear-gradient(135deg, rgba(255, 238, 50, 0.72), rgba(255, 255, 255, 0.78));
+}
+
+.quick-jump-btn.is-active,
+.quick-jump-btn--post.is-active {
+  background: linear-gradient(135deg, rgba(255, 238, 50, 0.92), rgba(255, 209, 0, 0.8));
   border-color: rgba(255, 255, 255, 0.82);
   color: var(--ink);
   box-shadow:
@@ -4888,6 +4900,7 @@ body {
 /* Smoked-glass Login button matching the header glass system */
 .site-header .header-actions .btn {
   height: 40px;
+  min-height: 0;
   padding: 0 20px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.24);
@@ -4913,6 +4926,7 @@ body {
 /* Frosted-glass User Account Pill */
 .site-header .user-account-pill {
   height: 40px;
+  min-height: 0;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.88);
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.46));
@@ -4924,11 +4938,17 @@ body {
     0 0 0 1px rgba(32, 32, 32, 0.09);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 860px) {
+  .site-header {
+    height: auto !important;
+    min-height: 0;
+  }
   .header-inner {
+    height: auto !important;
+    min-height: 0;
     flex-wrap: wrap;
     padding-top: 8px;
-    padding-bottom: 10px;
+    padding-bottom: 9px;
     gap: 8px 10px;
   }
   .header-right-cluster {
@@ -4941,32 +4961,45 @@ body {
   .header-quick-jumps {
     order: 3;
     width: 100%;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 6px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(32, 32, 32, 0.07);
   }
   .quick-jump-btn {
-    width: 100%;
-    height: 38px;
-    padding: 0 12px;
-    font-size: 0.87rem;
-  }
-  #headerPostTuitionBtn {
-    grid-column: 1 / -1;
+    flex: 1 1 auto;
+    width: auto;
+    height: 34px;
+    min-height: 0;
+    padding: 0 8px;
+    font-size: 0.78rem;
+    letter-spacing: -0.01em;
   }
   .site-header .header-actions .btn,
   .site-header .user-account-pill {
-    height: 38px;
+    height: 36px;
+    min-height: 0;
+    padding: 0 16px;
+    font-size: 0.85rem;
+  }
+  .site-header .user-account-pill {
+    padding: 3px 10px 3px 4px;
   }
 }
 
-.quick-jump-btn--post {
-  background: linear-gradient(135deg, rgba(255, 238, 50, 0.42), rgba(255, 255, 255, 0.56));
-  border-color: rgba(255, 255, 255, 0.88);
-}
-
-.quick-jump-btn--post:hover {
-  background: linear-gradient(135deg, rgba(255, 238, 50, 0.72), rgba(255, 255, 255, 0.78));
+@media (max-width: 355px) {
+  .header-quick-jumps {
+    flex-wrap: wrap;
+  }
+  .quick-jump-btn {
+    flex: 1 1 calc(50% - 4px);
+  }
+  #headerPostTuitionBtn {
+    flex: 1 1 100%;
+  }
 }
   </style>
 </head>
@@ -5667,10 +5700,14 @@ body {
           ? 'tuitions'
           : state.view;
 
+    const isTutorUser = currentUser?.role === 'tutor';
     const headerPostBtn = document.getElementById('headerPostTuitionBtn');
     if (headerPostBtn) {
-      headerPostBtn.style.display = currentUser?.role === 'tutor' ? 'none' : '';
+      headerPostBtn.style.display = isTutorUser ? 'none' : '';
     }
+    document.querySelectorAll('.site-footer [data-nav="post-tuition"]').forEach((el) => {
+      el.style.display = isTutorUser ? 'none' : '';
+    });
     document.querySelectorAll('.desktop-nav .nav-link, .header-quick-jumps .quick-jump-btn').forEach((link) => {
       const target = link.getAttribute('data-nav');
       link.classList.toggle('is-active', target === activeMobileKey);
@@ -6850,7 +6887,7 @@ body {
                 <span class="step-num-pill">০১</span>
               </div>
               <h3>রেজিস্ট্রেশন করুন</h3>
-              <p>মোবাইল নম্বর ও OTP দিয়ে যাচাই করে টিউটর বা অভিভাবক হিসেবে যোগ দিন।</p>
+              <p>জিমেইল OTP ও পাসওয়ার্ড দিয়ে যাচাই করে টিউটর বা অভিভাবক হিসেবে যোগ দিন।</p>
             </article>
             <article class="step-box reveal">
               <div class="step-head-row">
@@ -6887,8 +6924,8 @@ body {
                 <span class="ed-icon-tile" aria-hidden="true">${ED_ICONS.why1}</span>
                 <span class="pf-num">০১</span>
               </div>
-              <h3>যাচাইকৃত ফোন নম্বর</h3>
-              <p>OTP দিয়ে যাচাই করা ব্যবহারকারীরাই যোগাযোগের তথ্য দেখতে পান।</p>
+              <h3>যাচাইকৃত জিমেইল অ্যাকাউন্ট</h3>
+              <p>জিমেইল OTP দিয়ে যাচাই করা ব্যবহারকারীরাই যোগাযোগের তথ্য দেখতে পান।</p>
             </article>
             <article class="why-card reveal">
               <div class="step-head-row">
@@ -7303,14 +7340,14 @@ body {
     `;
 
     document.getElementById('revealTutorPhoneBtn').addEventListener('click', (e) => {
-      requireAuth('টিউটরের ফোন নম্বর দেখতে প্রথমে মোবাইল নম্বর ও OTP দিয়ে লগইন করুন।', () => {
+      requireAuth('টিউটরের ফোন নম্বর দেখতে প্রথমে জিমেইল দিয়ে লগইন বা রেজিস্ট্রেশন করুন।', () => {
         e.target.textContent = `📞 ${t.phone}`;
         showToast(`${t.name}-এর নম্বর: ${t.phone}`);
       });
     });
 
     document.getElementById('msgTutorBtn').addEventListener('click', () => {
-      requireAuth('টিউটরকে মেসেজ পাঠাতে প্রথমে OTP দিয়ে রেজিস্ট্রেশন বা লগইন করুন।', () => {
+      requireAuth('টিউটরকে মেসেজ পাঠাতে প্রথমে জিমেইল দিয়ে লগইন বা রেজিস্ট্রেশন করুন।', () => {
         openModal(`
           <div class="modal-head">
             <h2 style="font-size:1.2rem;color:var(--deep-navy);">${t.name}-কে মেসেজ পাঠান</h2>
@@ -7695,7 +7732,7 @@ body {
     document.getElementById('tuitionApplyForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const note = document.getElementById('applyMsg').value.trim();
-      requireAuth('টিউশনে আবেদন করতে প্রথমে মোবাইল নম্বর ও OTP দিয়ে লগইন করুন।', () => {
+      requireAuth('টিউশনে আবেদন করতে প্রথমে জিমেইল দিয়ে লগইন বা রেজিস্ট্রেশন করুন।', () => {
         applications.unshift({
           id: `app-${Date.now()}`,
           tuitionId: item.id,
@@ -7713,7 +7750,7 @@ body {
     });
 
     document.getElementById('revealGuardianPhone').addEventListener('click', (e) => {
-      requireAuth('অভিভাবকের ফোন নম্বর দেখতে প্রথমে OTP লগইন করুন।', () => {
+      requireAuth('অভিভাবকের ফোন নম্বর দেখতে প্রথমে জিমেইল দিয়ে লগইন করুন।', () => {
         e.target.textContent = `📞 ${item.guardianPhone}`;
         showToast(`অভিভাবকের নম্বর: ${item.guardianPhone}`);
       });
@@ -7868,7 +7905,7 @@ body {
 
     document.getElementById('postTuitionPageForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      requireAuth('টিউশন পোস্ট জমা দিতে প্রথমে মোবাইল নম্বর ও OTP দিয়ে অ্যাকাউন্ট খুলুন।', () => {
+      requireAuth('টিউশন পোস্ট জমা দিতে প্রথমে অভিভাবক / শিক্ষার্থী অ্যাকাউন্টে লগইন বা রেজিস্ট্রেশন করুন।', () => {
         const neg = document.getElementById('ptNeg').checked;
         const sal = Number(document.getElementById('ptSalary').value) || 6000;
         const newPost = {
@@ -8619,6 +8656,12 @@ body {
       localStorage.removeItem(K_USER);
       showToast('আপনি সফলভাবে লগ-আউট করেছেন');
       navigate('auth', { authMode: 'login' });
+      return;
+    }
+
+    if (e.target.closest('#backToTopLink')) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   });
 
